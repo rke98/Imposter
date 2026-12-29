@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Imposter</title>
-<meta name="claude:search" content="Nederlandstalig partyspel voor 3 tot 16 spelers op één gsm. Iedereen bekijkt om beurt zijn kaart: bondgenoten zien hetzelfde geheime woord, de verrader ziet geen woord. Daarna geven de spelers hints, stemmen ze in de app en volgt een scorebord. Rood theater met gekleurde figuurtjes in mantels. Lijkt op Undercover, Spyfall en andere imposter-woordspellen.">
+<meta name="claude:search" content="Nederlandstalig partyspel voor 3 tot 16 spelers op één gsm. Iedereen bekijkt om beurt zijn kaart: bondgenoten zien hetzelfde geheime woord, de verrader ziet geen woord. Daarna geven de spelers hints, stemmen ze in de app, mag een ontmaskerde verrader het woord raden en volgt een scorebord. Rood theater met gekleurde figuurtjes in mantels. Lijkt op Undercover, Spyfall en andere imposter-woordspellen.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b5153a">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap">
@@ -115,7 +115,7 @@ const CATS = Object.keys(WORDS);
 
 // ---------- Hulpjes ----------
 const MIN = 3, MAX = 16, KEY = 'imposter-v1';
-const PTS_VOTE = 1, PTS_ESCAPE = 2;
+const PTS_VOTE = 1, PTS_ESCAPE = 2, PTS_GUESS = 1;
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -134,7 +134,7 @@ const shuffle = a => {
 };
 
 // ---------- Toestand ----------
-// screen: setup | pass | card | talk | votepass | vote | tally | result
+// screen: setup | pass | card | talk | votepass | vote | tally | guess | judge | result
 let S = {
   screen: 'setup', nextId: 5,
   players: [1, 2, 3, 4].map(id => ({ id, name: '', score: 0 })),
@@ -154,7 +154,7 @@ function newRound() {
   const [cat, word] = fresh[rnd(fresh.length)];
   S.used.push(word);
   S.round = {
-    word, cat, hint: S.hint, turn: 0, picks: [], votes: {},
+    word, cat, hint: S.hint, turn: 0, picks: [], votes: {}, guess: {},
     traitors: shuffle(S.players.map(p => p.id)).slice(0, S.traitors),
     start: rnd(S.players.length)
   };
@@ -168,7 +168,7 @@ function settle(r, ids) {
   const accused = ids.filter(id => got[id] > 0 && ids.filter(o => got[o] >= got[id]).length <= r.traitors.length);
   const caught = r.traitors.filter(id => accused.includes(id));
   const gain = Object.fromEntries(ids.map(id => [id, r.traitors.includes(id)
-    ? (caught.includes(id) ? 0 : PTS_ESCAPE)
+    ? (!caught.includes(id) ? PTS_ESCAPE : r.guess?.[id] ? PTS_GUESS : 0)
     : r.votes[id].filter(v => r.traitors.includes(v)).length * PTS_VOTE]));
   return { got, caught, gain };
 }
@@ -250,22 +250,38 @@ ${S.players.some(p => p.score) ? `<section><h2>Scorebord</h2>${ranking()}<button
   tally: () => `<div class="stage solo"><div class="in"><h1 tabindex="-1">Alle stemmen zijn binnen</h1><p>Leg de gsm in het midden, zodat iedereen kan meekijken.</p>
 <div class="duo">${S.players.slice(0, 6).map(p => fig(p).replace('class="fig"', 'class="fig" style="width:min(27vw,110px)"')).join('')}</div></div></div>
 <div class="in" style="padding-block:18px 28px"><button class="go" data-a="reveal">Onthul ${S.round.traitors.length > 1 ? 'de verraders' : 'de verrader'}</button></div>`,
+  guess() {
+    const { caught } = settle(S.round, S.players.map(p => p.id)), many = caught.length > 1;
+    return `<div class="stage solo"><div class="in"><h1 tabindex="-1">${esc(list(caught.map(nm)))} ${many ? 'zijn' : 'is'} ontmaskerd</h1>
+<p>${many ? 'Jullie krijgen elk' : 'Je krijgt'} nog één kans: zeg hardop welk woord de anderen zagen.${S.round.hint ? ` De categorie is ${esc(S.round.cat)}.` : ''}</p>
+<div class="duo">${caught.map(id => fig(byId(id), true)).join('')}</div></div></div>
+<div class="in" style="padding-block:18px 28px"><button class="go" data-a="word">Toon het woord</button></div>`;
+  },
+  judge() {
+    const r = S.round, { caught } = settle(r, S.players.map(p => p.id)), open = caught.some(id => !(id in r.guess));
+    return `<div class="stage"><div class="in" style="text-align:center"><p style="margin-inline:auto">Het geheime woord was</p>
+<h1 class="fit" style="--n:${longest(r.word)}" tabindex="-1">${esc(cap(r.word))}</h1><div class="duo">${caught.map(id => fig(byId(id), true)).join('')}</div></div></div>
+<div class="body"><div class="in">${caught.map(id => `<section><h2>Heeft ${esc(nm(id))} het geraden?</h2><div class="opts">${press('mark', id + ':1', r.guess[id] === true, 'Juist geraden')}${press('mark', id + ':0', r.guess[id] === false, 'Fout')}</div></section>`).join('')}</div></div>
+<div class="dock"><div class="in"><button class="go" data-a="finish" ${open ? 'disabled' : ''}>Naar de uitslag</button></div></div>`;
+  },
   result() {
     const r = S.round, ids = S.players.map(p => p.id), { got, caught, gain } = settle(r, ids);
     const free = r.traitors.filter(id => !caught.includes(id)), many = r.traitors.length > 1;
     const line = !free.length ? `De bondgenoten hebben ${many ? 'alle verraders' : 'de verrader'} ontmaskerd.`
       : !caught.length ? `${many ? 'Alle verraders zijn' : 'De verrader is'} ontsnapt.`
       : `Ontmaskerd: ${list(caught.map(nm))}. Ontsnapt: ${list(free.map(nm))}.`;
+    const hit = caught.filter(id => r.guess?.[id]);
+    const extra = hit.length ? ` ${list(hit.map(nm))} ${hit.length > 1 ? 'raadden' : 'raadde'} wel het woord.` : '';
     const top = Math.max(...Object.values(got));
     return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${esc(list(r.traitors.map(nm)))} ${many ? 'waren de verraders' : 'was de verrader'}</h1>
-<p style="margin-inline:auto">${esc(line)}</p><div class="duo">${r.traitors.map(id => fig(byId(id), true)).join('')}</div></div></div>
+<p style="margin-inline:auto">${esc(line + extra)}</p><div class="duo">${r.traitors.map(id => fig(byId(id), true)).join('')}</div></div></div>
 <div class="body"><div class="in"><section><p>Het geheime woord was</p><p class="big" style="font-size:40px">${esc(cap(r.word))}</p></section>
 <div class="two" style="margin-top:30px"><section><h2>Stemmen</h2><ul class="rows">${[...S.players].sort((a, b) => got[b.id] - got[a.id]).map(p => {
       const by = ids.filter(id => r.votes[id].includes(p.id)).map(nm), bad = r.traitors.includes(p.id);
       return `<li>${fig(p, bad)}<div><b>${esc(nameOf(p))}</b> ${bad ? '<span class="tag">verrader</span>' : ''}${by.length ? `<div class="bar" style="width:${got[p.id] / top * 100}%"></div><small>van ${esc(list(by))}</small>` : ''}</div><span class="num">${got[p.id]}</span></li>`;
     }).join('')}</ul></section>
 <section><h2>Scorebord</h2>${ranking(gain)}
-<p class="note">Bondgenoten krijgen ${PTS_VOTE} punt per verrader die ze juist aanduiden. Een verrader die ontsnapt krijgt ${PTS_ESCAPE} punten. Bij gelijke stand ontsnapt de verrader.</p></section></div></div></div>
+<p class="note">Bondgenoten krijgen ${PTS_VOTE} punt per verrader die ze juist aanduiden. Een verrader die ontsnapt krijgt ${PTS_ESCAPE} punten, een ontmaskerde verrader die het woord raadt ${PTS_GUESS} punt. Bij gelijke stand ontsnapt de verrader.</p></section></div></div></div>
 <div class="dock"><div class="in"><button class="go" data-a="start">Volgende ronde</button><p style="text-align:center;margin:12px auto 0"><button class="link" data-a="home">Spelers en instellingen</button></p></div></div>`;
   }
 };
@@ -295,6 +311,7 @@ function ask(q, text, yes, fn) {
 document.getElementById('ask-no').onclick = () => dlg.close();
 
 const next = (again, done) => { const r = S.round; if (++r.turn < S.players.length) S.screen = again; else { r.turn = 0; S.screen = done; } };
+const finish = () => { const { gain } = settle(S.round, S.players.map(p => p.id)); S.players.forEach(p => p.score += gain[p.id]); S.screen = 'result'; };
 const DO = {
   add() { S.players.push({ id: S.nextId++, name: '', score: 0 }); },
   del(v) {
@@ -317,7 +334,10 @@ const DO = {
   ballot() { S.round.picks = []; S.screen = 'vote'; },
   pick(v) { const r = S.round, id = +v; r.picks = r.picks.includes(id) ? r.picks.filter(x => x !== id) : [...r.picks, id].slice(-r.traitors.length); },
   cast() { const r = S.round; r.votes[now().id] = r.picks; r.picks = []; next('votepass', 'tally'); },
-  reveal() { const { gain } = settle(S.round, S.players.map(p => p.id)); S.players.forEach(p => p.score += gain[p.id]); S.screen = 'result'; },
+  reveal() { S.round.guess = {}; if (settle(S.round, S.players.map(p => p.id)).caught.length) S.screen = 'guess'; else finish(); },
+  word() { S.screen = 'judge'; },
+  mark(v) { const [id, ok] = v.split(':'); S.round.guess[id] = ok === '1'; },
+  finish,
   stop() { ask('Ronde stoppen?', 'Het woord vervalt en er worden geen punten gegeven.', 'Stoppen', () => { S.round = null; S.screen = 'setup'; render(); }); },
   home() { S.round = null; S.screen = 'setup'; }
 };
@@ -328,7 +348,7 @@ app.addEventListener('click', e => {
   DO[a](v);
   render();
   if (a === 'add') document.getElementById('name-' + S.players.at(-1).id).focus();
-  else if (['traitors', 'hint', 'cat', 'pick'].includes(a)) app.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
+  else if (['traitors', 'hint', 'cat', 'pick', 'mark'].includes(a)) app.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
 });
 app.addEventListener('input', e => { const p = byId(+e.target.dataset.id); if (p) { p.name = e.target.value; save(); } });
 app.addEventListener('keydown', e => {

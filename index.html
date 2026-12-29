@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color-scheme:light;background:var(--red);color:#fff;font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,.big{font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,.big{font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:clamp(34px,8vw,52px)}h1:focus{outline:0}
 h2{font-size:24px;margin-bottom:12px}
 p{margin:0;max-width:60ch;text-wrap:pretty}
@@ -30,6 +30,7 @@ button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
 .fig{display:block;width:100%;height:auto;overflow:visible}
 
 .cast{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 10px}
+.cast li,.pick button,.rows small,p{overflow-wrap:anywhere}
 .cast li{position:relative;text-align:center;font-weight:800}
 .cast .fig,.pick .fig{max-width:92px;margin-inline:auto}
 .cast input{width:100%;min-height:44px;text-align:center;font-weight:800;padding:4px 6px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
@@ -50,6 +51,7 @@ button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .go:disabled{background:#d58a9c;box-shadow:none;cursor:default}
 .dock{position:sticky;bottom:0;background:var(--red);padding-block:12px 20px;border-top:2px solid var(--deep)}
+.dock p{margin:12px auto 0;text-align:center}
 
 /* Doorgeven en kaart */
 .solo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
@@ -77,12 +79,27 @@ button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
 @media(min-width:700px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .duo{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:14px}
 .duo .fig{width:min(38vw,150px)}
+.duo.small .fig{width:min(20vw,84px)}
 
 dialog{border:0;border-radius:18px;padding:22px;width:min(92vw,400px);color:var(--ink);background:#fff}
 dialog::backdrop{background:#240811cc}
 dialog .opts{margin-top:18px}
 dialog .opt{flex:1;background:var(--pink);color:var(--ink)}
 dialog .opt.yes{background:var(--red);color:#fff}
+/* Liggende gsm: alles lager, zodat de hoofdknop altijd in beeld blijft */
+@media(max-height:480px){
+ .stage::before{height:14px;background-position:50% -20px}
+ .dock{padding-block:8px 12px}
+ .dock .in{display:flex;align-items:center;gap:16px}
+ .dock p{margin:0;flex:none}
+ .go{min-height:48px;font-size:20px;padding-block:8px}
+ .solo .in{gap:4px}
+ .solo .fig{max-height:34vh}
+ .solo .duo{margin-top:4px}
+ .hand{padding-block:12px}
+ .judge .duo{display:none}
+ .card .fit{font-size:min(44px,calc(105vw / var(--n)))}
+}
 @media(prefers-reduced-motion:no-preference){
  .solo .fig,.duo .fig{animation:up .35s ease-out}
  @keyframes up{from{transform:translateY(30px)}}
@@ -198,12 +215,12 @@ ${HAT[(i + Math.floor(i / 12)) % HAT.length].replaceAll('"C"', `"${c}"`)}</svg>`
 
 // ---------- Schermen ----------
 const press = (a, v, on, label) => `<button class="opt" data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-const stop = '<p style="text-align:center;margin:12px auto 0"><button class="link" data-a="stop">Ronde stoppen</button></p>';
+const stop = '<p><button class="link" data-a="stop">Ronde stoppen</button></p>';
 const ranking = gain => `<ol class="rows">${[...S.players].sort((a, b) => b.score - a.score).map(p =>
   `<li>${fig(p)}<b>${esc(nameOf(p))}${gain ? `<small>${gain[p.id] ? '+' + gain[p.id] : 'geen punten'} deze ronde</small>` : ''}</b><span class="num">${p.score}</span></li>`).join('')}</ol>`;
 const passTo = (p, line, a, label) => `<div class="stage solo"><div class="in"><p>${line}</p>
 <h1 class="fit" style="--n:${longest(nameOf(p))}" tabindex="-1">${esc(nameOf(p))}</h1>${fig(p)}</div></div>
-<div class="in" style="padding-block:18px"><button class="go" data-a="${a}">${label}</button>${stop}</div>`;
+<div class="dock"><div class="in"><button class="go" data-a="${a}">${label}</button>${stop}</div></div>`;
 
 const VIEW = {
   setup() {
@@ -249,20 +266,20 @@ ${S.players.some(p => p.score) ? `<section><h2>Scorebord</h2>${ranking()}<button
   },
   tally: () => `<div class="stage solo"><div class="in"><h1 tabindex="-1">Alle stemmen zijn binnen</h1><p>Leg de gsm in het midden, zodat iedereen kan meekijken.</p>
 <div class="duo">${S.players.slice(0, 6).map(p => fig(p).replace('class="fig"', 'class="fig" style="width:min(27vw,110px)"')).join('')}</div></div></div>
-<div class="in" style="padding-block:18px 28px"><button class="go" data-a="reveal">Onthul ${S.round.traitors.length > 1 ? 'de verraders' : 'de verrader'}</button></div>`,
+<div class="dock"><div class="in"><button class="go" data-a="reveal">Onthul ${S.round.traitors.length > 1 ? 'de verraders' : 'de verrader'}</button></div></div>`,
   guess() {
     const { caught } = settle(S.round, S.players.map(p => p.id)), many = caught.length > 1;
     return `<div class="stage solo"><div class="in"><h1 tabindex="-1">${esc(list(caught.map(nm)))} ${many ? 'zijn' : 'is'} ontmaskerd</h1>
 <p>${many ? 'Jullie krijgen elk' : 'Je krijgt'} nog één kans: zeg hardop welk woord de anderen zagen.${S.round.hint ? ` De categorie is ${esc(S.round.cat)}.` : ''}</p>
-<div class="duo">${caught.map(id => fig(byId(id), true)).join('')}</div></div></div>
-<div class="in" style="padding-block:18px 28px"><button class="go" data-a="word">Toon het woord</button></div>`;
+<div class="duo ${caught.length > 2 ? 'small' : ''}">${caught.map(id => fig(byId(id), true)).join('')}</div></div></div>
+<div class="dock"><div class="in"><button class="go" data-a="word">Toon het woord</button></div></div>`;
   },
   judge() {
     const r = S.round, { caught } = settle(r, S.players.map(p => p.id)), open = caught.some(id => !(id in r.guess));
-    return `<div class="stage"><div class="in" style="text-align:center"><p style="margin-inline:auto">Het geheime woord was</p>
-<h1 class="fit" style="--n:${longest(r.word)}" tabindex="-1">${esc(cap(r.word))}</h1><div class="duo">${caught.map(id => fig(byId(id), true)).join('')}</div></div></div>
+    return `<div class="stage judge"><div class="in" style="text-align:center"><p style="margin-inline:auto">Het geheime woord was</p>
+<h1 class="fit" style="--n:${longest(r.word)}" tabindex="-1">${esc(cap(r.word))}</h1><div class="duo small">${caught.map(id => fig(byId(id), true)).join('')}</div></div></div>
 <div class="body"><div class="in">${caught.map(id => `<section><h2>Heeft ${esc(nm(id))} het geraden?</h2><div class="opts">${press('mark', id + ':1', r.guess[id] === true, 'Juist geraden')}${press('mark', id + ':0', r.guess[id] === false, 'Fout')}</div></section>`).join('')}</div></div>
-<div class="dock"><div class="in"><button class="go" data-a="finish" ${open ? 'disabled' : ''}>Naar de uitslag</button></div></div>`;
+<div class="dock"><div class="in"><button class="go" data-a="finish" ${open ? 'disabled' : ''}>${open ? 'Kies eerst juist of fout' : 'Naar de uitslag'}</button></div></div>`;
   },
   result() {
     const r = S.round, ids = S.players.map(p => p.id), { got, caught, gain } = settle(r, ids);
@@ -274,7 +291,7 @@ ${S.players.some(p => p.score) ? `<section><h2>Scorebord</h2>${ranking()}<button
     const extra = hit.length ? ` ${list(hit.map(nm))} ${hit.length > 1 ? 'raadden' : 'raadde'} wel het woord.` : '';
     const top = Math.max(...Object.values(got));
     return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${esc(list(r.traitors.map(nm)))} ${many ? 'waren de verraders' : 'was de verrader'}</h1>
-<p style="margin-inline:auto">${esc(line + extra)}</p><div class="duo">${r.traitors.map(id => fig(byId(id), true)).join('')}</div></div></div>
+<p style="margin-inline:auto">${esc(line + extra)}</p><div class="duo ${r.traitors.length > 2 ? 'small' : ''}">${r.traitors.map(id => fig(byId(id), true)).join('')}</div></div></div>
 <div class="body"><div class="in"><section><p>Het geheime woord was</p><p class="big" style="font-size:40px">${esc(cap(r.word))}</p></section>
 <div class="two" style="margin-top:30px"><section><h2>Stemmen</h2><ul class="rows">${[...S.players].sort((a, b) => got[b.id] - got[a.id]).map(p => {
       const by = ids.filter(id => r.votes[id].includes(p.id)).map(nm), bad = r.traitors.includes(p.id);
@@ -282,7 +299,7 @@ ${S.players.some(p => p.score) ? `<section><h2>Scorebord</h2>${ranking()}<button
     }).join('')}</ul></section>
 <section><h2>Scorebord</h2>${ranking(gain)}
 <p class="note">Bondgenoten krijgen ${PTS_VOTE} punt per verrader die ze juist aanduiden. Een verrader die ontsnapt krijgt ${PTS_ESCAPE} punten, een ontmaskerde verrader die het woord raadt ${PTS_GUESS} punt. Bij gelijke stand ontsnapt de verrader.</p></section></div></div></div>
-<div class="dock"><div class="in"><button class="go" data-a="start">Volgende ronde</button><p style="text-align:center;margin:12px auto 0"><button class="link" data-a="home">Spelers en instellingen</button></p></div></div>`;
+<div class="dock"><div class="in"><button class="go" data-a="start">Volgende ronde</button><p><button class="link" data-a="home">Spelers en instellingen</button></p></div></div>`;
   }
 };
 

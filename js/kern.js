@@ -215,7 +215,7 @@ window.addEventListener('popstate', () => {
   if (open) open.close();
   else if (S.screen === 'list') DO.top();
   else if (S.screen === 'intro') DO.menu();
-  else if (S.screen !== 'home') DO.stop();
+  else if (S.screen !== 'home') (game().actions?.stop || DO.stop)();
   render(); trap();
 });
 
@@ -227,7 +227,7 @@ function render() {
   const key = [S.part, S.game, S.screen, S.round?.turn, S.round?.step].join();
   document.body.dataset.look = S.game || 'home';
   document.body.dataset.screen = S.screen;
-  app.innerHTML = (VIEW[S.screen] || game().views[S.screen])();
+  app.innerHTML = (game()?.views?.[S.screen] || VIEW[S.screen])();
   // Blijft er onderaan ruimte over, dan komt daar de prent van het spel.
   const room = app.querySelector('.stage[style*="flex:1"]');
   if (room) room.insertAdjacentHTML('beforeend', `<div class="prop">${game().prop?.() ?? poster(S.game)}</div>`);

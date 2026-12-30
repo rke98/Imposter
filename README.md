@@ -1,4 +1,4 @@
-# Groepsspellen
+# Wat doen we vanavond?
 
 Vermaak voor een avond met 2 tot 16 vrienden, op één gsm. Open `index.html` in een browser en kies op het hoofdscherm wat jullie willen doen; er is geen installatie of server nodig.
 

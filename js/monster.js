@@ -10,13 +10,13 @@ const MONSTER_DEEL = [
   { een: 'de benen', het: 'de benen', kort: 'Benen', tip: 'Begin bovenaan, bij de twee streepjes van de heupen.' }
 ];
 const MONSTER_IDEE = [
-  ['drie ogen', 'één gigantisch oog', 'tanden als een zaag', 'een snor tot op de grond', 'horens met strikjes', 'oren als pannenkoeken', 'een slurf', 'een kroon die te klein is', 'een beugel', 'sproeten en een lange tong', 'een vogelnest als haar', 'een duikbril', 'een neus als een kraan', 'antennes met lampjes', 'een pruik', 'wenkbrauwen die ruzie maken', 'een snavel', 'een koksmuts', 'een kater en wallen', 'twee monden'],
+  ['drie ogen', 'één gigantisch oog', 'tanden als een zaag', 'een snor tot op de grond', 'horens met strikjes', 'oren als pannenkoeken', 'een slurf', 'een kroon die te klein is', 'een beugel', 'sproeten en een lange tong', 'een vogelnest als haar', 'een duikbril', 'een neus als een kraan', 'antennes met lampjes', 'een pruik', 'wenkbrauwen die ruzie maken', 'een snavel', 'een koksmuts', 'wallen tot op de kin', 'twee monden'],
   ['zes armen', 'een buik met een deurtje', 'vleugels die te klein zijn', 'een smoking', 'tentakels', 'een tatoeage met “mama”', 'krabscharen', 'een hawaïhemd', 'heel veel haar', 'een buidel met iets erin', 'een sixpack', 'één arm als hamer', 'een schild', 'stekels', 'een trui van oma', 'een frietzak in elke hand', 'een navelpiercing', 'een zwemband', 'een medaille', 'een ritssluiting'],
   ['acht pootjes', 'rolschaatsen', 'hoge hakken', 'kippenpoten', 'een staart met een strik', 'een zwembroek', 'één been en een wiel', 'zwemvliezen', 'sokken in sandalen', 'veel te lange tenen', 'een slakkenspoor', 'olifantenpoten', 'een geruite rok', 'behaarde knieën', 'springveren', 'pantoffels met konijnenoren', 'een houten been', 'voetbalschoenen', 'een vissenstaart', 'knieën die achteruit buigen']
 ];
 // Een naam bestaat uit drie delen, voor elk stuk van het monster één.
 const MONSTER_NAAM = [
-  ['Baron', 'Tante', 'Nonkel', 'Kapitein', 'Madame', 'Dokter', 'Juf', 'Graaf', 'Meester', 'Prinses', 'Opa', 'Oma', 'Koning', 'Ridder', 'Zuster', 'Professor', 'Generaal', 'Baby', 'Keizerin', 'Kozijn', 'Buurvrouw', 'Pastoor', 'Inspecteur', 'Nicht'],
+  ['Baron', 'Tante', 'Nonkel', 'Kapitein', 'Madame', 'Dokter', 'Juf', 'Graaf', 'Meester', 'Prinses', 'Opa', 'Oma', 'Koning', 'Ridder', 'Zuster', 'Professor', 'Generaal', 'Baby', 'Keizerin', 'Neef', 'Buurvrouw', 'Pastoor', 'Inspecteur', 'Barones'],
   ['Slijm', 'Wiebel', 'Kwijl', 'Flap', 'Snot', 'Bibber', 'Pluis', 'Stink', 'Knor', 'Glibber', 'Drab', 'Snurk', 'Kwebbel', 'Schurft', 'Plak', 'Garnaal', 'Frituur', 'Zweet', 'Rammel', 'Puree', 'Hobbel', 'Smurrie', 'Jeuk', 'Boer', 'Zaag', 'Klots', 'Brokkel', 'Griezel', 'Schimmel', 'Knars'],
   ['teen', 'poot', 'knie', 'bil', 'hiel', 'been', 'staart', 'kuit', 'voet', 'dij', 'buik', 'nagel', 'stapper', 'hoef', 'sok', 'enkel', 'schoen', 'slof', 'vin', 'klauw']
 ];
@@ -65,9 +65,9 @@ GAMES.push({
   id: 'monster', group: 'maken', name: 'Monster tekenen', min: 2, time: '10 tot 20 minuten',
   pitch: 'Teken elk een stuk van een monster, zonder te spieken.',
   steps: [
-    ['Teken jouw deel', 'De eerste speler tekent een hoofd, de volgende een lijf, nog iemand de benen. Je mag zoveel lijnen trekken als je wilt, met je vinger, in elke kleur.'],
+    ['Teken jouw deel', 'Een monster bestaat uit een hoofd, een lijf en benen. De app zegt welk deel jij tekent. Je mag zoveel lijnen trekken als je wilt, met je vinger, in elke kleur.'],
     ['Sluit aan op de streepjes', 'De app zet zelf twee streepjes waar de hals en de heupen komen. Teken daar naartoe, dan past alles straks aan elkaar.'],
-    ['Geef de gsm door', 'Tik op “Klaar, vouw dicht” en jouw deel verdwijnt. Niemand weet wat de anderen tekenden. Zijn jullie met veel, dan zijn er meerdere monsters tegelijk onderweg.'],
+    ['Geef de gsm door', 'Tik op “Klaar, vouw dicht” en jouw deel verdwijnt. Niemand weet wat de anderen tekenden. Meestal zijn er meerdere monsters tegelijk onderweg.'],
     ['Vouw het monster open', 'Leg de gsm in het midden. Hoofd, lijf en benen komen een voor een tevoorschijn, en je ziet wie wat tekende.']
   ],
   points: 'Je hoeft niet te kunnen tekenen. Hoe slechter, hoe beter het monster.',

@@ -11,28 +11,28 @@ ART.capsule = shape('M58 46 100 38 100 60 58 66z', K)
 const CAPS_VRAGEN = {
   // Kies iemand uit de groep
   w: ['*Wie van ons verhuist er als eerste?', '*Wie van ons heeft tegen dan een andere job of studie?', 'Wie van ons heeft tegen dan een heel ander kapsel?', 'Wie van ons verliest als eerste een gsm, sleutels of portefeuille?', '*Wie van ons is tegen dan het verst op reis geweest?',
-    'Wie van ons komt te laat op de dag dat we dit openen?', 'Wie van ons is tegen dan vergeten dat deze capsule bestaat?', '*Wie van ons stelt als eerste een nieuw lief voor?', 'Wie van ons heeft tegen dan een nieuwe hobby en zwijgt er niet meer over?', '*Wie van ons loopt tegen dan een wedstrijd uit, hoe kort ook?',
-    'Wie van ons stuurt tot dan de meeste spraakberichten?', 'Wie van ons heeft het straffe verhaal van de dag als we dit openen?', 'Wie van ons wilde deze capsule stiekem te vroeg openen?', 'Wie van ons kookt tot dan het vaakst voor de anderen?', '*Wie van ons krijgt er een huisdier bij?',
+    'Wie van ons komt te laat op de dag dat we dit openen?', 'Wie van ons is tegen dan vergeten dat deze capsule bestaat?', '*Wie van ons brengt als eerste een nieuw gezicht mee?', 'Wie van ons heeft tegen dan een nieuwe hobby en zwijgt er niet meer over?', '*Wie van ons loopt tegen dan een wedstrijd uit, hoe kort ook?',
+    'Wie van ons stuurt tot dan de meeste spraakberichten?', 'Wie van ons heeft het beste verhaal als we dit openen?', 'Wie van ons wilde deze capsule stiekem te vroeg openen?', 'Wie van ons kookt tot dan het vaakst voor de anderen?', '*Wie van ons krijgt er een huisdier bij?',
     'Wie van ons heeft tegen dan een goed voornemen begraven?', 'Wie van ons koopt als eerste iets duurs zonder er een nacht over te slapen?', 'Wie van ons geeft het volgende feestje?', 'Wie van ons krijgt als eerste een boete?', '*Wie van ons leert iets waar de rest jaloers op is?',
     '*Wie van ons komt als eerste in de krant, op de radio of op tv?', 'Wie van ons kijkt tot dan de meeste series uit?', '*Wie van ons leest tot dan de meeste boeken uit?', 'Wie van ons valt als eerste in slaap terwijl de groep erbij zit?', 'Wie van ons lacht het hardst als we dit voorlezen?',
     '*Wie van ons begint eindelijk aan dat ene grote plan?', 'Wie van ons vergeet als eerste een afspraak met de groep?', '*Wie van ons regelt ons volgende weekend samen?', 'Wie van ons breekt als eerste iets in het huis van een ander?', 'Wie van ons heeft tegen dan de meeste foto’s van eten op de gsm?', 'Wie van ons zegt als eerste “vroeger was het beter”?'],
   // Ja of nee
-  j: ['*Zijn we tegen dan met de hele groep op weekend geweest?', 'Zien we elkaar nog eens allemaal samen voor deze capsule opengaat?', '*Is er tegen dan iemand van ons verhuisd?', 'Heeft X tegen dan nog hetzelfde kapsel?', 'Wint X tegen dan nog een spelletje van ons?', '*Is er tegen dan een huisdier bijgekomen in de groep?',
+  j: ['*Zijn we tegen dan met de hele groep op weekend geweest?', 'Zien we elkaar nog eens allemaal samen voor deze capsule opengaat?', '*Hebben we tegen dan een foto waar iedereen goed op staat?', 'Heeft X tegen dan nog dezelfde gsm?', 'Wint X tegen dan nog een spelletje van ons?', '*Is er tegen dan een huisdier bijgekomen in de groep?',
     '*Heeft iemand van ons tegen dan een nieuwe tatoeage?', 'Wint X tegen dan ergens een prijs, al is het een pluchen beer?', 'Zitten we met z’n allen in dezelfde kamer als dit opengaat?', 'Heeft onze groepschat tegen dan een andere naam?', 'Komt X tegen dan ergens te laat met een ongelooflijk excuus?', '*Hebben we tegen dan een nieuwe traditie?',
-    'Koopt iemand van ons iets dat na een week al in de kast ligt?', '*Bestaat onze favoriete plek om af te spreken dan nog?', 'Is er tegen dan iets kapotgegaan waar niemand iets van weet?', 'Heeft X tegen dan iets gedaan wat X nu nog nooit durfde?'],
+    'Lukt het iemand van ons om een week zonder gsm te leven?', '*Bestaat onze favoriete plek om af te spreken dan nog?', 'Gaat er iets kapot en wil niemand het gedaan hebben?', 'Doet X tegen dan iets dat vandaag nog te eng is?'],
   // Over de groep of over iemand
   t: ['*Welk goed voornemen houdt X geen maand vol?', 'Waar zwijgt X tegen dan niet meer over?', '*Naar welk land of welke stad gaat X op reis?', 'Welke aankoop ligt bij X na een maand al in de kast?', 'Welk liedje kunnen we tegen dan niet meer horen?', 'Wat is tegen dan het nieuwe stopwoord van X?', 'Welk smoesje gebruikt X om een avond thuis te blijven?',
-    'Waar zijn we als we deze capsule openen?', 'Welk groot nieuws heeft X te vertellen?', '*Welk wereldnieuws ziet nu nog niemand aankomen?', 'Wat eten we op de dag dat we dit openen?', 'Over welk onnozel ding krijgen we nog een lange discussie?', '*Hoeveel kost een koffie op café als dit opengaat?', 'Hoeveel ongelezen berichten heeft X op de dag dat we dit openen?',
-    'Welk dier, welke plant of welk toestel komt er bij X in huis?', '*Welk woord zegt iedereen tegen dan, en kennen we nu nog niet?', 'Welke film of serie heeft X tegen dan al veel te vaak aangeraden?', '*Wat kan X tegen dan, dat nu nog niet lukt?', 'Wat raakt X nog kwijt voor we elkaar terugzien?', 'Welke bijnaam heeft X tegen dan?', 'Hoeveel keer zien we elkaar nog voor dit opengaat?',
+    'Waar zijn we als we deze capsule openen?', 'Welk klein nieuws vertelt X alsof het groot is?', '*Welk wereldnieuws ziet nu nog niemand aankomen?', 'Wat eten we op de dag dat we dit openen?', 'Over welk onnozel ding krijgen we nog een lange discussie?', '*Hoeveel kost een koffie op café als dit opengaat?', 'Hoeveel ongelezen berichten heeft X op de dag dat we dit openen?',
+    'Welk dier, welke plant of welk toestel komt er bij X in huis?', '*Welk woord zegt iedereen tegen dan, en kennen we nu nog niet?', 'Welke film of serie heeft X tegen dan al veel te vaak aangeraden?', '*Wat lukt X tegen dan wel, en nu nog niet?', 'Wat raakt X nog kwijt voor we dit openen?', 'Welke bijnaam heeft X tegen dan?', 'Hoeveel keer zien we elkaar nog voor dit opengaat?',
     'Welk gerecht mislukt er bij X?', '*Welke sport probeert X, en hoelang?', 'Wat staat er op de laatste foto in de gsm van X?', 'Welk verhaal over vanavond vertelt X tegen dan nog altijd?'],
   // Ieder over zichzelf
-  s: ['*Waar woon jij tegen dan, en met wie?', 'Welke slechte gewoonte heb jij tegen dan nog altijd?', '*Wat doe jij tegen dan elke week, en nu nog nooit?', 'Waar heb jij tegen dan veel te veel geld aan uitgegeven?', '*Welk plan heb jij tegen dan eindelijk uitgevoerd?', 'Met wie van ons heb jij tegen dan het meest gelachen?', '*Waar ben jij tegen dan op reis geweest?',
-    'Waar ben jij tegen dan al mee gestopt?', 'Waar maak jij je nu druk over, en tegen dan niet meer?', 'Welk liedje zing jij mee op de dag dat we dit openen?', '*Wat is jouw werk of studie als dit opengaat?', 'Wat heb jij tegen dan verloren of kapotgemaakt?', 'Hoe ziet jouw haar eruit als je dit terughoort?', '*Wat heb jij tegen dan voor het eerst in je leven gedaan?',
+  s: ['*Waar woon jij tegen dan, en wat hangt er aan de muur?', 'Welke slechte gewoonte heb jij tegen dan nog altijd?', '*Wat doe jij tegen dan elke week, en nu nog nooit?', 'Waar heb jij tegen dan veel te veel geld aan uitgegeven?', '*Welk plan heb jij tegen dan eindelijk uitgevoerd?', 'Met wie van ons heb jij tegen dan het meest gelachen?', '*Waar ben jij tegen dan op reis geweest?',
+    'Waar ben jij tegen dan al mee gestopt?', 'Waar maak jij je nu druk over, en tegen dan niet meer?', 'Welk liedje zing jij mee op de dag dat we dit openen?', '*Wat is jouw werk of studie als dit opengaat?', 'Wat heb jij tegen dan verloren of kapotgemaakt?', 'Welke kleren draag jij als je dit terughoort?', '*Wat heb jij tegen dan voor het eerst in je leven gedaan?',
     'Hoe vaak heb jij tegen dan gesport? Wees eerlijk.', 'Welk klusje staat er tegen dan nog altijd op jouw lijstje?', 'Wat is het eerste dat jij zegt als deze capsule opengaat?', 'Hoe laat ga jij tegen dan slapen op een gewone weekdag?', 'Wat eet jij tegen dan veel te vaak?']
 };
 const CAPS_MIX = ['w', 't', 'j', 's', 'w', 't', 's'];
 const CAPS_TEKST = 60, CAPS_NOTA = 200;
-const CAPS_PLAAG = ['Een capsule te vroeg openen is als een cadeau voelen door het papier. Het mag, maar je weet zelf wel beter.', 'Jullie van toen rekenden op jullie van nu. Kijk elkaar even aan en zeg eerlijk of dit nodig is.', 'Wie “kom, doe maar” riep, betaalt straks iets voor de rest. Zo staat het vast ergens geschreven.', 'De spanning is dan wel weg, en die krijg je niet terug. Een gsm dichtdoen kan daarentegen iedereen.'];
+const CAPS_PLAAG = ['Een capsule te vroeg openen is als een cadeau voelen door het papier. Het mag, maar je weet zelf wel beter.', 'Jullie van toen rekenden op jullie van nu. Kijk elkaar even aan en zeg eerlijk of dit nodig is.', 'Wie “kom, doe maar” riep, betaalt straks iets voor de rest. Zo staat het vast ergens geschreven.', 'De spanning is dan wel weg, en die krijg je niet terug. Deze gsm wegleggen kan daarentegen iedereen.'];
 
 // ---------- Datums: altijd als 'jjjj-mm-dd' in de tijd van deze gsm ----------
 const capsIso = (y, m, d) => [y, String(m).padStart(2, 0), String(d).padStart(2, 0)].join('-');
@@ -291,16 +291,16 @@ GAMES.push({
   pitch: 'Voorspel in het geheim de toekomst. Later lees je alles terug.',
   steps: [
     ['Voorspel in het geheim', 'Geef de gsm door. Iedereen krijgt dezelfde vragen over de groep en over zichzelf, en antwoordt zonder dat iemand meekijkt.'],
-    ['Schrijf een boodschap', 'Laat iets na voor de groep van later: een groet, een bekentenis of een goede raad. Overslaan mag.'],
+    ['Schrijf een boodschap', 'Laat iets na voor de groep van later: een groet, een bekentenis of goede raad. Overslaan mag.'],
     ['Verzegel de capsule', 'Ze blijft dicht tot de datum die jullie samen kiezen. Hier op deze pagina zie je hoelang nog.'],
     ['Bewaar een reservekopie', 'De capsule staat alleen in de browser van deze gsm, niet op internet. Wis je de browsergegevens, dan is ze weg. Op een iPhone ruimt Safari ze zelfs vanzelf op als je de app een week niet opent. Stuur daarom de kopie die de app maakt naar jullie groepschat: die gaat op elke gsm open.'],
     ['Maak ze samen open', 'Lees elke vraag voor, kijk wie wat zei en duid aan wat klopte. Zo weet je wie de beste voorspeller is.']
   ],
-  points: 'Elke voorspelling die uitkomt is 1 punt. Een capsule te vroeg openen kan, maar dan moet je jezelf wel nog in de spiegel kunnen bekijken.',
+  points: 'Elke voorspelling die uitkomt is 1 punt. Een capsule te vroeg openen kan, maar dan moet je jezelf nog in de spiegel durven aankijken.',
   defaults: { when: 'jaar', n: 5, date: '' },
   options() {
     const own = opt().when === 'zelf';
-    return `<section><h2>Wanneer mag ze open?</h2><div class="opts">${[['maand', 'Volgende maand'], ['half', 'Over 6 maanden'], ['jaar', 'Over een jaar'], ['oud', 'Volgende oudejaarsavond'], ['zelf', 'Andere datum']].map(([v, t]) => press('opt', 'when:' + JSON.stringify(v), opt().when === v, t)).join('')}</div>
+    return `<section><h2>Wanneer mag ze open?</h2><div class="opts">${[['maand', 'Over een maand'], ['half', 'Over 6 maanden'], ['jaar', 'Over een jaar'], ['oud', 'Volgende oudejaarsavond'], ['zelf', 'Andere datum']].map(([v, t]) => press('opt', 'when:' + JSON.stringify(v), opt().when === v, t)).join('')}</div>
 ${own ? `<input type="date" id="caps-date" class="caps-date" aria-label="Openen op" value="${esc(opt().date)}" min="${capsMorrow()}" max="${+capsToday().slice(0, 4) + 50}-12-31">` : ''}<p class="note" id="caps-when">${capsWhenText()}</p></section>`
       + choice('Hoeveel vragen per speler?', 'n', [[3], [5], [7]], 'Daarna mag iedereen nog een vrije boodschap schrijven.')
       + `<section><h2>Van een andere gsm?</h2>${link('paste', 'Ik kreeg een link of code')}</section>`;
@@ -356,7 +356,7 @@ ${dock(go('forth', own || v !== null ? 'Volgende' : type === 'w' ? 'Duid eerst i
     },
     note() {
       const r = S.round;
-      return `<div class="stage" style="flex:1"><div class="in"><p>Tot slot</p><h1 class="caps-q" tabindex="-1">Schrijf iets aan de groep van later</h1><p>Een groet, een bekentenis of een raad. Het wordt voorgelezen als de capsule opengaat. Leeg laten mag.</p>
+      return `<div class="stage" style="flex:1"><div class="in"><p>Tot slot</p><h1 class="caps-q" tabindex="-1">Schrijf iets aan de groep van later</h1><p>Een groet, een bekentenis of goede raad. Het wordt voorgelezen als de capsule opengaat. Leeg laten mag.</p>
 <div class="write caps-write"><textarea id="w-0" data-w="0" maxlength="${CAPS_NOTA}" aria-label="Jouw boodschap" placeholder="Lieve allemaal,">${esc(r.draft[0] || '')}</textarea></div></div></div>
 ${dock(go('done', 'Klaar, verberg alles'), link('prev', 'Vorige'))}`;
     },
@@ -379,7 +379,7 @@ ${r.sent ? dock(go('finish', 'Klaar'), link('copy', 'Kopieer opnieuw') + (r.show
       const c = capsNow(), n = capsDays(capsToday(), c.open), due = capsDue(c);
       const h = c.opened ? 'Deze capsule is open' : due ? 'De capsule mag open!' : capsNights(n);
       return `<div class="stage solo caps-vault"><div class="in"><h1 class="question" style="--n:${longest(h)}" tabindex="-1">${h}</h1><p>${c.opened ? `Geopend op ${capsSay(c.opened)}. ` : due ? 'Roep iedereen erbij en leg de gsm in het midden. ' : `Ze gaat open op ${capsSay(c.open, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. `}Verzegeld op ${capsSay(c.made)} door ${capsPeople(c)}.</p>${poster('capsule', 'fig')}</div></div>
-<div class="body caps-tools"><div class="in">${c.safe || c.opened ? '' : '<p><b>Nog geen reservekopie.</b> Raakt deze browser leeg, dan is de capsule weg.</p>'}<p>${link('backup', 'Stuur een reservekopie')}${c.opened ? link('unseal', 'Lees opnieuw voor') : due ? '' : link('early', 'Toch nu openen')}${link('trash', 'Weggooien')}</p></div></div>
+<div class="body caps-tools"><div class="in">${c.safe || c.opened ? '' : '<p><b>Nog geen reservekopie.</b> Wis je de browsergegevens, dan is de capsule weg.</p>'}<p>${link('backup', 'Stuur een reservekopie')}${c.opened ? link('unseal', 'Lees opnieuw voor') : due ? '' : link('early', 'Toch nu openen')}${link('trash', 'Weggooien')}</p></div></div>
 ${dock(c.opened ? go('result', 'Toon alle antwoorden') : due ? go('unseal', 'Maak de capsule open') : go('home', 'Laat ze nog dicht'), c.opened || due ? link('home', 'Terug') : '')}`;
     },
     incoming() {
@@ -396,7 +396,7 @@ ${dock(go('fetch', 'Haal ze binnen'), link('home', 'Terug'))}`,
     },
     ask() {
       const c = capsNow(), q = S.round.q, t = c.qs[q][1];
-      return `<div class="stage solo"><div class="in"><p>Vraag ${q + 1} van ${c.qs.length}</p><h1 class="question long" style="--n:${longest(t)}" tabindex="-1">${esc(t)}</h1><p>${c.qs[q][0] === 's' ? 'Iedereen antwoordde over zichzelf. Weet je nog wat je schreef?' : 'Weet je nog wat je zei? Zeg het eerst, en kijk dan.'}</p>${capsCrowd(c)}</div></div>${dock(go('answers', 'Toon de antwoorden'), LEAVE)}`;
+      return `<div class="stage solo"><div class="in"><p>Vraag ${q + 1} van ${c.qs.length}</p><h1 class="question long" style="--n:${longest(t)}" tabindex="-1">${esc(t)}</h1><p>${c.qs[q][0] === 's' ? 'Iedereen antwoordde over zichzelf. Weet je nog wat je schreef?' : 'Weet je nog wat je antwoordde? Zeg het eerst, en kijk dan.'}</p>${capsCrowd(c)}</div></div>${dock(go('answers', 'Toon de antwoorden'), LEAVE)}`;
     },
     answers() {
       const c = capsNow(), q = S.round.q, last = q + 1 === c.qs.length;

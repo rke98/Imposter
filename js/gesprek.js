@@ -14,7 +14,7 @@ Welk kapsel uit je verleden verdient een openbare verontschuldiging?
 Over welk onderwerp kun je een halfuur praten zonder enige voorbereiding?
 Wat ligt er al jaren bij jou thuis zonder dat iemand weet waarom?
 Welke kleine ergernis maakt van jou in drie seconden een brombeer?
-Wat was als kind jouw meest belachelijke beroepsdroom?
+Wat was als kind jouw gekste droomberoep?
 Welke film heb je schandalig vaak gezien?
 Wat eet je alleen als er niemand kijkt?
 Welk woord heb je jarenlang verkeerd uitgesproken?
@@ -58,14 +58,14 @@ Welk gedrag van medereizigers op de trein zou je meteen verbieden?
 Wat is het duurste dat je ooit kapot hebt gemaakt?
 Welke voornaam zou je kiezen als je er morgen een nieuwe moest nemen?
 Welk seizoen past het best bij jouw karakter?
-Wat is jouw strafste verhaal over een feest dat uit de hand liep?
+Wat is jouw beste verhaal over een feest dat uit de hand liep?
 Welke spreuk hoort er op een tegeltje in jouw toilet?
 Wat gaat er altijd mee op reis en komt altijd ongebruikt terug?
 Welk gezelschapsspel zorgde bij jou thuis voor de grootste ruzie?
 Welke kleine luxe zou je nooit meer willen missen?
 Welke mop vertel je al jaren, ook al lacht er nooit iemand?
 Op welk moment van de dag spreken mensen jou beter niet aan?
-Wat geloofde je als kind heel stellig, maar bleek totale onzin?
+Wat geloofde je als kind heel stellig, terwijl het totale onzin was?
 Welke wereldberoemde plek viel jou lelijk tegen?
 Welke combinatie van eten vind jij heerlijk en de rest van de wereld walgelijk?
 Welke serie keek je helemaal uit, terwijl ze na twee afleveringen al slecht was?
@@ -79,7 +79,7 @@ Wat was je allereerste gsm, en waarvoor gebruikte je die vooral?
 Welk bijgeloof heb je, ook al weet je beter?
 Hoeveel wekkers heb jij nodig, en wat gebeurt er tussen de eerste en de laatste?
 Welke schoolfoto van jou mag nooit bovenkomen, en wat staat erop?
-Aan welk tv-programma zou jij meteen mogen meedoen, en in welke ronde lig je eruit?
+Aan welk tv-programma zou jij morgen meedoen, en in welke ronde lig je eruit?
 Wat is de slechtste raad die je ooit braaf hebt opgevolgd?`,
   persoonlijk: `Van wie leerde je iets dat je vandaag nog elke week gebruikt?
 Wanneer was je voor het laatst echt trots op jezelf?
@@ -88,7 +88,7 @@ Wat waardeer je aan de persoon links van je?
 Welke kleine gewoonte maakt jouw week beter?
 Welk moment leek heel gewoon, maar bleek achteraf een keerpunt?
 Wie mag jou midden in de nacht bellen, en wie heeft dat al gedaan?
-Welke eigenschap van je ouders hoop je zelf ook te hebben?
+Wat mogen vrienden altijd aan jou vragen, omdat je het graag doet?
 Bij wie of waar kun je helemaal jezelf zijn?
 Wat heb je pas als volwassene leren waarderen?
 Welk compliment draag je al jaren met je mee?
@@ -103,15 +103,15 @@ Je krijgt een vrij jaar en genoeg geld. Wat ga je doen?
 Wat wil je over vijf jaar goed kunnen dat je nu nog niet kunt?
 Wie uit je schooltijd zou je graag nog eens tegenkomen, en waarom?
 Waarvoor werd je ooit afgewezen, en wat kwam er in de plaats?
-Wat doe je liever koppig zelf dan het aan iemand te vragen?
+Wat doe je koppig zelf, ook al kun je beter hulp vragen?
 Welke traditie van thuis mag nooit verdwijnen?
 Wat was de mooiste dag van het voorbije jaar?
-Hoe laat jij zien dat je iemand graag hebt?
+Hoe laat jij zien dat je om iemand geeft?
 Welk deel van je werk of studie zou je ook gratis doen?
 Waarover ben je de laatste jaren helemaal van mening veranderd?
 Waar word je zenuwachtig van, ook al weet je dat het goed komt?
 Welke herinnering aan iemand in deze groep maakt je nog altijd blij?
-Welke rol speel jij in je familie, gewild of ongewild?
+Welke rol speel jij in je familie of vriendengroep, gewild of niet?
 Wat heb je ooit gedurfd waar je nu nog van staat te kijken?
 Welke raad geef je vaak, maar volg je zelf zelden op?
 Wanneer voelde je je voor het eerst echt volwassen?
@@ -119,7 +119,7 @@ Wat mis je het meest aan de plek waar je opgroeide?
 Waarvan krijg je weer energie als de batterij helemaal leeg is?
 Welke gewoonte van jezelf zou je graag kwijt?
 Wie kent jou het best, en waaraan merk je dat?
-Wat zou je tienjarige zelf het strafst vinden aan jouw leven nu?
+Wat zou je tienjarige zelf het tofst vinden aan jouw leven nu?
 Welke kans heb je gegrepen zonder te weten waar je aan begon?
 In welk gezelschap word je vanzelf stiller, en in welk net luider?
 Wat wil je dit jaar nog voor de allereerste keer doen?
@@ -136,21 +136,21 @@ Welke vraag zouden mensen jou vaker mogen stellen?
 Met wie zou je vaker willen afspreken, en wat houdt je tegen?
 Wat weet je nu over de liefde dat je op je zestiende goed had kunnen gebruiken?
 Wat heb je geleerd van iemand die jonger is dan jij?
-Wat pak jij bewust anders aan dan je ouders?
+Wat pak jij bewust anders aan dan de meeste mensen?
 Welk hoofdstuk van je leven verdient een film, en wie speelt jou?
 Hoe kan iemand jou na een lange dag meteen opvrolijken?
 Wanneer deed je voor het laatst iets puur voor jezelf, en wat was het?
 Welke mening durf je hier wel uit te spreken, maar op het werk niet?
 Wat vind je grappig aan jezelf, ook al ziet niemand anders het?
 Welk talent van iemand in deze kring zou je een week willen lenen?
-Waarover kun je ’s nachts piekeren, terwijl het ’s ochtends niets blijkt?
+Waarover kun je ’s nachts piekeren, terwijl het ’s ochtends niets voorstelt?
 Welke verhuizing, reis of nieuwe start heeft jou het meest gevormd?
 Wat is het beste advies dat je ooit kreeg, en van wie kwam het?
 Welke vriend of vriendin heb je al het langst, en wat is jullie geheim?
 Waarbij vergeet jij helemaal de tijd?
 Welke belofte aan jezelf heb je echt gehouden?
 Wat zou je beste vriend of vriendin over jou vertellen in een feestspeech?
-Welke foto op je gsm maakt je altijd vrolijk? Toon ze als je durft.
+Welke foto op je gsm maakt je altijd vrolijk? Tonen mag.
 Wat deed je als kind urenlang, en wanneer deed je dat voor het laatst?
 Welke maaltijd zul je nooit vergeten, en wie zat er mee aan tafel?
 Wanneer moest je voor het laatst je ongelijk toegeven, en hoe ging dat?
@@ -167,16 +167,16 @@ Wat hoop je dat mensen over je zeggen als je net de kamer uit bent?
 Welke droom heb je stilletjes opgeborgen, en wat is er nog van over?
 Wat maakt iemand voor jou een echte vriend?
 Waarin ben je strenger voor jezelf dan voor anderen?
-Wat stel je al een hele tijd uit om tegen iemand te zeggen?
+Wat wil je al heel lang eens tegen iemand zeggen?
 Op welk kruispunt in je leven ben je blij met de afslag die je nam?
 Wat hoop je over tien jaar niet meer zo belangrijk te vinden?
-Wanneer heb jij genoeg, en hoe weet je dat?
+Wat is voor jou genoeg om tevreden te zijn?
 Welke kant van jezelf laat je maar aan weinig mensen zien?
 Waarvoor zou je je comfortabele leven op het spel zetten?
 Welke overtuiging van vroeger heb je losgelaten, en wat kwam er in de plaats?
 Welke vergissing was achteraf eigenlijk een goede leermeester?
 Welke keuze van iemand anders heeft jouw leven veranderd?
-Waar ben je dankbaar voor, maar zeg je het te weinig?
+Waar ben je dankbaar voor, zonder dat je het vaak zegt?
 Wanneer voelde je je het best begrepen, en door wie?
 Wat had je tien jaar geleden al graag geweten?
 Met wie zou je nog iets willen goedmaken, al is het iets kleins?
@@ -195,7 +195,7 @@ Wat zouden we in het leven vaker moeten vieren?
 Wanneer heb je gezwegen, terwijl je liever iets had gezegd?
 Welke vroegere versie van jezelf mis je soms?
 Wat slokt te veel van je tijd op, en aan wie of wat zou je die liever geven?
-Wat begrijp je nu pas aan je ouders?
+Wat begrijp je nu pas aan de volwassenen van vroeger?
 Waaraan herken je dat een keuze echt van jou is?
 Welke mening verdedig je vurig, terwijl je stiekem twijfelt?
 Wat is het dapperste dat je deed zonder dat iemand het merkte?
@@ -209,13 +209,13 @@ Waar zou je mee doorgaan, ook als niemand het ooit te zien kreeg?
 Op welke grote vraag in je leven heb je nog geen antwoord?
 Waarin geloof je, ook al kun je het niet bewijzen?
 Wat weegt voor jou zwaarder: gelijk krijgen of begrepen worden? Waaraan merk je dat?
-Welke ontmoeting had je bijna gemist, maar bleek heel belangrijk?
+Welke ontmoeting die je bijna miste, bleek heel belangrijk?
 Je mag de hele wereld één gewoonte afleren. Welke kies je?
 Welke grens heb je leren trekken, en wat heeft dat opgeleverd?
 Wanneer was je gelukkiger dan je op dat moment besefte?
 Wat probeer je nog altijd te leren over jezelf?
 Wat houdt je tegen om hulp te vragen wanneer je die goed kunt gebruiken?
-Welk verhaal vertel je vaak over jezelf, maar klopt misschien niet meer helemaal?
+Welk verhaal over jezelf vertel je vaak, terwijl het misschien niet meer klopt?
 Hoe groot is jouw ambitie vandaag, vergeleken met vroeger?
 Voor wie zou je alles laten vallen, en hoe weet die persoon dat?
 Van welke kleine keuze heb je een beetje spijt, en wat zeg je daar nu over tegen jezelf?
@@ -227,7 +227,7 @@ Waarin ben je milder geworden, en waar komt dat door?
 Wat zou je durven als het je niets kon schelen wat anderen denken?
 Welk geluk heb je gewoon gekregen, zonder er iets voor te doen?
 Welke ongeschreven regel in je leven zou je willen schrappen?
-Wat mag deze groep over jou weten, maar heeft nog nooit iemand gevraagd?
+Wat mag deze groep over jou weten, ook al vroeg nog niemand ernaar?
 Wat hoop je dat er over twintig jaar tussen ons hetzelfde is gebleven?
 Wat heeft je de laatste tijd aan het twijfelen gebracht, op een goede manier?
 Welke kleine keuze van elke dag zegt het meest over wie je wilt zijn?
@@ -239,7 +239,7 @@ for (const k in GESP_VRAGEN) GESP_VRAGEN[k] = GESP_VRAGEN[k].split('\n');
 const GESP_REACTIE = [
   'Daarna mag iedereen één vraag terugstellen.', 'Daarna: wie herkent dit?', 'Kies daarna iemand die dezelfde vraag beantwoordt.', 'Daarna: wie had dit antwoord kunnen voorspellen?',
   'Wie het meest verbaasd kijkt, mag doorvragen.', 'Daarna: wie zou iets heel anders antwoorden?', 'De buur rechts vat het antwoord samen in drie woorden.', 'Daarna: wie wil er iets aan toevoegen?',
-  'Daarna mag de stilste van de groep reageren.', 'Daarna: wie wil het vervolg horen?'
+  'Wie nog niet veel zei, mag als eerste reageren.', 'Daarna: wie wil het vervolg horen?'
 ];
 const GESP_SLOT = [
   'Welk antwoord van vanavond ga je niet snel vergeten?', 'Wat weet je nu over de persoon links van je dat je vanochtend nog niet wist?', 'Wie heeft je vanavond verrast, en waarmee?',
@@ -268,7 +268,7 @@ GAMES.push({
   ],
   points: 'Er zijn geen punten en geen foute antwoorden. Wat hier gezegd wordt, blijft hier.',
   defaults: { diepte: 'samen' },
-  options: () => choice('Welke vragen?', 'diepte', GESP_DIEP, { samen: 'Jullie beginnen luchtig. Na elke ronde worden de vragen persoonlijker.', luchtig: 'Om te lachen en op te warmen.', persoonlijk: 'Over herinneringen, gewoontes en mensen die tellen.', diep: 'Over keuzes, dromen en vriendschap. Voor later op de avond.' }[opt().diepte]),
+  options: () => choice('Welke vragen?', 'diepte', GESP_DIEP, { samen: 'Jullie beginnen luchtig. Na een tijdje worden de vragen persoonlijker.', luchtig: 'Om te lachen en op te warmen.', persoonlijk: 'Over herinneringen, gewoontes en mensen die tellen.', diep: 'Over keuzes, dromen en vriendschap. Voor later op de avond.' }[opt().diepte]),
   start() { const r = S.round = { turn: 0, start: rnd(S.players.length), diepte: opt().diepte, log: [] }; gespTrek(r); S.screen = 'kaart'; },
   views: {
     kaart() {

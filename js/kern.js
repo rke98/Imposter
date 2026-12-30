@@ -106,7 +106,7 @@ const pickList = (ps, on) => `<ul class="pick">${ps.map(p => `<li><button data-a
 const PARTS = [
   { id: 'spel', name: 'Spelletjes', line: 'Bluffen, raden en winnen', intro: 'Bluffen, raden en winnen. Bij elk spel lees je eerst de uitleg.', groups: [['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']] },
   { id: 'praten', name: 'Praten', line: 'Vragen, keuzes en complimenten', intro: 'Leer elkaar beter kennen. Niemand wint, niemand verliest.', groups: [['praten']] },
-  { id: 'maken', name: 'Samen maken', line: 'Schrijf en teken om beurt', intro: 'Maak om beurt iets waar niemand het geheel van kent, tot het einde.', groups: [['maken']] },
+  { id: 'maken', name: 'Samen maken', line: 'Schrijf en teken om beurt', intro: 'Iedereen maakt een stukje. Pas op het einde zien jullie het geheel.', groups: [['maken']] },
   { id: 'beleven', name: 'Samen beleven', line: 'Een moord, een opdracht, een geheim', intro: 'Voor een avond die jullie niet snel vergeten.', groups: [['beleven']] }
 ];
 const partOf = g => PARTS.find(p => p.groups.some(([id]) => id === g.group));

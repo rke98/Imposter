@@ -36,7 +36,7 @@ GAMES.push({
   pitch: 'Schrijf elkaar anoniem iets liefs en lees het hardop voor.',
   steps: [
     ['Kies wie het krijgt', 'Zet één iemand in de bloemetjes, bijvoorbeeld wie jarig is of afscheid neemt. Of laat iedereen aan bod komen.'],
-    ['Schrijf in het geheim', 'De gsm gaat rond. Je typt iets liefs en geeft de gsm door. Je naam komt er nooit bij. Weet je niet hoe te beginnen? Tik op een beginzin.'],
+    ['Schrijf in het geheim', 'De gsm gaat rond. Je typt iets liefs en geeft de gsm door. Je naam komt er nooit bij. Weet je niet hoe je moet beginnen? Tik op een beginzin.'],
     ['Lees voor', 'Is iedereen klaar, dan opent de ontvanger de briefjes en leest ze een voor een hardop voor. De volgorde is geschud.'],
     ['Geniet ervan', 'Raden wie het schreef mag. Toegeven hoeft niet. Liever niet voorlezen? Dan slaan we die beurt gewoon over.']
   ],

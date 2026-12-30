@@ -57,11 +57,11 @@ const VERHAAL_OPEN = [
 ];
 const VERHAAL_TAAK = [
   'Er moet een dier in voorkomen.', 'Iemand begint te huilen.', 'Er moet iets eetbaars in voorkomen.', 'Iemand vertelt een leugen.', 'Er gaat iets kapot.', 'Er moet een geluid in, zoals “krak” of “plof”.',
-  'Iemand zegt iets, tussen aanhalingstekens.', 'Er moet een getal boven de honderd in.', 'Er duikt een beroemd iemand op.', 'Het begint plots te stinken.', 'Stel een vraag.', 'Noem een kledingstuk.',
+  'Iemand zegt iets, tussen aanhalingstekens.', 'Er moet een getal boven de honderd in.', 'Er duikt een beroemdheid op.', 'Het begint plots te stinken.', 'Stel een vraag.', 'Noem een kledingstuk.',
   'Iemand valt.', 'Er moet een kleur in voorkomen.', 'Iemand wordt verliefd.', 'Gebruik het woord “helaas”.', 'Gebruik het woord “waterkoker”.', 'Gebruik het woord “stiekem”.', 'Gebruik het woord “kampioen”.', 'Gebruik het woord “onderbroek”.',
   'Gebruik het woord “ambtenaar”.', 'Gebruik het woord “bovendien”.', 'Gebruik het woord “snorfiets”.', 'Er belt iemand op.', 'Het weer slaat om.', 'Er verschijnt een familielid.', 'Er moet een plaats uit eigen land in voorkomen.',
   'Er moet een ver land in voorkomen.', 'Er moet een lichaamsdeel in voorkomen.', 'Iemand begint te zingen.', 'Er wordt iets gestolen.', 'Iemand krijgt een cadeau.', 'Er moet een voertuig in voorkomen.', 'Begin je zin met “Plots”.',
-  'Begin je zin met “Volgens de politie”.', 'Begin je zin met “Gelukkig”.', 'Begin je zin met “Wat niemand wist”.', 'Begin je zin met “Drie jaar later”.', 'Begin je zin met “Ondertussen”.', 'Hou het op hoogstens vijf woorden.',
+  'Begin je zin met “Volgens de politie”.', 'Begin je zin met “Gelukkig”.', 'Begin je zin met “Wat niemand wist”.', 'Begin je zin met “Drie jaar later”.', 'Begin je zin met “Ondertussen”.', 'Houd het op hoogstens vijf woorden.',
   'Gebruik minstens vijftien woorden.', 'Laat iemand iets heel doms doen.', 'Schrijf alsof het een sportverslag is.', 'Schrijf alsof het een weerbericht is.', 'Schrijf alsof het een sprookje is.', 'Schrijf alsof het een recept is.',
   'Laat iemand uit deze kamer meespelen.', 'Er moet een beroep in voorkomen.', 'Iemand verkleedt zich.', 'Er moet een meubelstuk in voorkomen.', 'Er wordt gedanst.', 'Iemand heeft dringend een toilet nodig.', 'Er zit iets in een doos.',
   'Overdrijf schandalig.', 'Laat twee woorden op elkaar rijmen.', 'Er moet een feestdag in voorkomen.', 'Iemand onthult een geheim.', 'Er komt een nieuw personage bij, met een naam.', 'Er wordt ruzie gemaakt om iets kleins.', 'Er moet een muziekinstrument in voorkomen.'
@@ -144,7 +144,7 @@ ${dock(go('begin', 'Begin het verhaal'), LEAVE)}`;
       const r = S.round, last = verhaalLaatste(r);
       return `<div class="stage" style="flex:1"><div class="in"><h1 class="verhaal-kop" tabindex="-1">${last ? 'Schrijf de slotzin' : 'Schrijf de volgende zin'}</h1>
 <div class="verhaal-vorig"><small>${r.turn ? 'Alleen jij ziet de vorige zin' : 'Zo begint het verhaal'}</small><p>${esc(verhaalZinnen(r).at(-1))}</p></div>
-<div class="write verhaal-schrijf">${r.task ? `<p class="verhaal-taak"><b>${last ? 'Slotopdracht' : 'Opdracht'}</b> ${r.task}</p>` : last ? '<p class="verhaal-taak"><b>Let op</b> Hierna is het verhaal gedaan. Maak er een einde aan.</p>' : ''}
+<div class="write verhaal-schrijf">${r.task ? `<p class="verhaal-taak"><b>${last ? 'Slotopdracht' : 'Opdracht'}</b> ${r.task}</p>` : last ? '<p class="verhaal-taak"><b>Let op</b> Hierna is het verhaal afgelopen. Maak er een einde aan.</p>' : ''}
 <textarea id="w-0" data-w="0" maxlength="${VERHAAL_MAX}" aria-label="${last ? 'De slotzin' : 'Jouw zin'}" placeholder="${last ? 'En zo…' : 'En toen…'}" enterkeyhint="done">${esc(r.draft[0] || '')}</textarea><p class="verhaal-rest" aria-live="polite"></p></div></div></div>
 ${dock(go('submit', 'Klaar, verberg mijn zin'), r.task && !r.swapped ? link('swap', 'Andere opdracht') : '')}`;
     },
@@ -156,7 +156,7 @@ ${dock(go('read', 'Begin te lezen'), link('reader', 'Iemand anders') + LEAVE)}`;
     read() {
       const r = S.round, all = verhaalZinnen(r), s = all[r.step], end = r.step + 1 === all.length;
       return `<div class="stage verhaal-lees"><div class="in"><p>${end ? 'En de slotzin' : r.step ? `Zin ${r.step + 1} van ${all.length}` : 'Het begin'}</p><h1 class="verhaal-zin" style="${verhaalLetters(s)}" tabindex="-1">${esc(s)}</h1></div></div>
-${dock(go('forth', end ? 'Kies een titel' : 'Volgende zin'), r.step ? link('back', 'Vorige zin') + (end ? '' : link('skip', 'Sla over')) : link('skip', 'Sla over'))}`;
+${dock(go('forth', end ? 'Kies een titel' : 'Volgende zin'), r.step ? link('back', 'Vorige zin') + (end ? '' : link('skip', 'Overslaan')) : link('skip', 'Overslaan'))}`;
     },
     title() {
       const r = S.round, own = !verhaalLeeg(r.draft[0]);

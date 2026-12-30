@@ -11,18 +11,18 @@ const DIL_HAND = {
 const DIL_GEBAAR = { op: 'Hand omhoog', neer: 'Hand op tafel' };
 const DIL_SOORT = [['alles', 'Alles door elkaar'], ['grappig', 'Grappig'], ['lastig', 'Lastig'], ['gek', 'Vies en gek']];
 const DILEMMAS = {
-  grappig: `Altijd zingen in plaats van praten|Altijd dansen in plaats van stappen
+  grappig: `Altijd zingen in plaats van praten|Altijd dansen in plaats van wandelen
 Elke dag in trouwkledij|Elke dag in een skipak
 Lachen als een ezel|Niezen als een trompet
-Je moeder leest al je berichten mee|Je baas leest al je berichten mee
+Je buren lezen al je berichten mee|Je baas leest al je berichten mee
 Een week lang praten als een piraat|Een week lang alles fluisteren
 Altijd tien minuten te laat|Altijd een uur te vroeg
 Een butler die je de hele dag uitlacht|Een kok die alleen spruitjes maakt
-Je ex als buur|Je baas als huisgenoot
-Gewekt worden door een fanfare|In slaap gezongen worden door je schoonvader
+Je baas als buur|Je buur als baas
+Gewekt worden door een fanfare|In slaap gezongen worden door een operazanger
 Nooit meer frieten|Nooit meer chocolade
-Applaus telkens je van het toilet komt|Boegeroep telkens je ergens binnenkomt
-Een zwaailicht op je hoofd|Een piepje als je achteruitstapt
+Applaus als je van het toilet komt|Tromgeroffel als je iets wilt zeggen
+Een zwaailicht op je hoofd|Een piepje als je achteruitloopt
 Overal naartoe op een driewieler|Overal naartoe op een springstok
 Je hele leven hetzelfde kapsel|Elke maandag een verrassingskapsel
 Ondertitels die tonen wat je echt denkt|Je zoekgeschiedenis op je T-shirt
@@ -37,7 +37,7 @@ Een hond die je geheimen doorvertelt|Een kat die je kleren keurt
 Elke dag een keer naast je stoel gaan zitten|Elke dag een keer tegen een glazen deur lopen
 Wereldkampioen stofzuigen|Wereldkampioen in de rij staan
 Op elke foto met je ogen dicht|Op elke foto met je mond wagenwijd open
-Een tattoo van je eerste mailadres|Een tattoo van je eigen gezicht
+Een tatoeage van je eerste mailadres|Een tatoeage van je eigen gezicht
 Je lievelingslied als wekker, voor altijd|Een onbekende die je elke ochtend wakker belt
 Een trouwfeest zonder eten|Een trouwfeest met negen speeches
 Voor altijd op slippers|Voor altijd op skischoenen
@@ -49,8 +49,8 @@ Je tante kiest je kleren|Een kind van zes kiest je kleren
 Gratis kaas, je leven lang|Gratis chips, je leven lang
 Jouw winkelkar trekt altijd naar links|Jouw rij is altijd de traagste
 Elke begroeting een knuffel van een minuut|Elke begroeting een geheime handdruk van een minuut
-Een jaar lang een snor|Een jaar lang geen wenkbrauwen
-Twee weken kamperen met je schoonfamilie|Twee weken op cruise met je collega’s
+Een jaar lang een krulsnor|Een jaar lang geen wenkbrauwen
+Twee weken kamperen met je buren|Twee weken op cruise met je collega’s
 Een standbeeld dat niet op je lijkt|Een straat met jouw naam, maar ze loopt dood
 Een privévliegtuig met een zenuwachtige piloot|Een luxejacht met een zeezieke kapitein
 Voor altijd hetzelfde liedje in je hoofd|Voor altijd een steentje in je schoen
@@ -59,11 +59,11 @@ Dieren verstaan, maar ze klagen alleen|Planten verstaan, maar ze roddelen alleen
 Je buren horen alles van jou|Jij hoort alles van je buren
 Elke rekening splitsen tot op de cent|Een dobbelsteen beslist wie alles betaalt
 Een eeuwig gat in je sok|Een eeuwig kriebelend label in je trui
-Je eerste lief als collega|Je strengste leraar als buur`,
+Je kleuterjuf als collega|Je strengste leraar als buur`,
   lastig: `De toekomst kunnen zien|Het verleden kunnen veranderen
 Een droomjob met een karig loon|Een saaie job met een vorstelijk loon
 Nooit meer op reis|Nooit meer langer dan een maand op één plek
-Altijd de harde waarheid horen|Altijd een beetje gespaard worden
+Altijd de harde waarheid horen|Altijd leugentjes om bestwil horen
 Eén boezemvriend|Twintig goede kennissen
 Tien jaar terug in de tijd|Tien jaar vooruit in de tijd
 Bekendstaan als de slimste|Bekendstaan als de grappigste
@@ -71,7 +71,7 @@ Een jaar zonder muziek|Een jaar zonder films en series
 Een huis in de stad zonder tuin|Een huis op het platteland zonder buren
 Elke week een dag extra vrij|Elke nacht maar vier uur slaap nodig
 Alle talen spreken|Alle instrumenten spelen
-Nooit meer haast|Nooit meer geldzorgen
+Nooit meer haast|Nooit meer twijfels
 Een vriend die altijd eerlijk is|Een vriend die altijd jouw kant kiest
 Voor altijd zomer|Voor altijd herfst, met open haard
 Nu beroemd en later vergeten|Nu onbekend en later een legende
@@ -83,38 +83,38 @@ Altijd je zin krijgen, maar alleen|Altijd toegeven, maar nooit alleen
 Je grote fout opbiechten aan je baas|De grote fout van een collega verzwijgen
 Nooit meer fouten maken|Nooit meer ergens spijt van hebben
 Je droomjob aan de andere kant van de wereld|Een gewone job dicht bij wie je graag ziet
-Weten wat iedereen van je denkt|Het nooit meer kunnen weten
+Weten wat iedereen van je denkt|Altijd weten wanneer iemand liegt
 Elke dag een verrassing|Elke dag precies weten wat er komt
 Eén groot feest per jaar, met iedereen|Elke week een etentje, met altijd dezelfde vier
 Een perfect geheugen|Alles kunnen vergeten wat je wilt
 Eigen baas, met alle stress|Een vast contract, met alle vergaderingen
 Een wereldreis van een jaar|Een klein vakantiehuisje voor altijd
 Het beste eten ter wereld, altijd alleen|Flauwe soep, altijd in goed gezelschap
-Nooit meer moe zijn|Nooit meer ziek zijn
+Nooit meer moe zijn|Nooit meer zenuwachtig zijn
 Een oude vriend terugvinden|Een nieuwe beste vriend ontmoeten
-Nooit meer nieuwe kleren kopen|Nooit meer op restaurant gaan
-Een jaar inwonen bij je ouders|Een jaar inwonen bij je schoonouders
+Nooit meer nieuwe kleren kopen|Nooit meer uit eten gaan
+Een jaar inwonen bij vrienden|Een jaar lang vrienden in huis
 De allerbeste zijn in één ding|Vrij goed zijn in alles
 Een lelijk cadeau eerlijk afkeuren|Dat lelijke cadeau elke week dragen
 Een dag ruilen met je beste vriend|Een dag ruilen met je grootste idool
 Elke dag om vijf uur op|Elke dag tot negen uur ’s avonds werken
 Iemand die luistert, maar nooit raad geeft|Iemand die goede raad geeft, maar nooit luistert
 Altijd alleen op reis|Altijd met twaalf op reis
-Vandaag 5000 euro|Over tien jaar 50 000 euro
+Vandaag 5000 euro|Over tien jaar 50.000 euro
 Zelf een groot geheim meedragen|Weten dat iedereen iets voor jou verzwijgt
-Een uur met je betovergrootouders|Een uur met je achterkleinkinderen
+Een uur met een verre voorouder|Een uur met jezelf over dertig jaar
 De stille kracht achter de schermen|Het bekende gezicht op het podium
 Nooit meer sorry kunnen zeggen|Nooit meer een sorry krijgen
 Nooit meer met de auto|Nooit meer met het vliegtuig
-Een spannend leven vol pech|Een rustig leven zonder straffe verhalen
+Een spannend leven vol pech|Een rustig leven zonder spannende verhalen
 Alles durven beginnen|Alles kunnen afmaken
-De eerste dag met je beste vriend herbeleven|De volgende tien jaar alvast bekijken`,
+Je mooiste dag opnieuw beleven|Nu al weten welke je mooiste dag wordt`,
   gek: `Een glas augurkennat drinken|Een potje mayonaise leeglepelen
 Altijd natte sokken|Altijd zand in je bed
 Vingers van kaasstengels|Haar van spaghetti
 Tenen waar je vingers zitten|Vingers waar je tenen zitten
 Een spin in je laars|Een slak in je sla
-Elke ochtend een rauwe ui|Elke avond een hele bol look
+Elke ochtend een rauwe ui|Elke avond een hele bol knoflook
 Je tanden poetsen met mosterd|Je haar wassen met visolie
 Honing zweten|Azijn huilen
 Een zakdoek van schuurpapier|Een washandje van brandnetels
@@ -135,7 +135,7 @@ Haar dat elke nacht een meter groeit|Nagels die elke nacht een centimeter groeie
 Alles smaakt naar zeep|Alles ruikt naar voeten
 Een week in een varkensstal|Een week in een lift met een doedelzakspeler
 Een bad vol slijm|Een douche van zure melk
-Een spook in je toilet|Een spook in je frigo
+Een spook in je toilet|Een spook in je koelkast
 Bij volle maan verander je in een geit|Bij regen verander je in een eend
 Een duif die je overal volgt|Een zwerm vliegen op elk verjaardagsfeest
 Vliegen, maar op kniehoogte|Onzichtbaar zijn, maar je stinkt
@@ -155,14 +155,14 @@ Elke dag een haar in je eten|Elke dag een vlieg in je glas
 Een berg vuile luiers opruimen|Een festivaltoilet schoonmaken
 Een hap uit een spons|Een hap uit een kaars
 Schubben als een vis|Stekels als een egel
-Al je zoenen smaken naar look|Al je handdrukken plakken van de stroop
+Al je zoenen smaken naar knoflook|Al je handdrukken plakken van de stroop
 Elk uur koekoek roepen|Elke ochtend kraaien als een haan
-Een mug die je naam kent|Een mier die in je oor souffleert`
+Een mug die ’s nachts je naam zoemt|Een mier die overdag in je oor fluistert`
 };
 for (const k in DILEMMAS) DILEMMAS[k] = DILEMMAS[k].split('\n').map(s => s.split('|'));
 const DIL_PLEIT = [
   'Jullie krijgen één minuut. De rest luistert, zonder te zuchten.', 'Geef jullie drie beste redenen. Overdrijven mag.', 'Overtuig minstens één iemand van de overkant.',
-  'De rest mag daarna twee moeilijke vragen stellen.', 'Hou het bij feiten. Of verzin er een paar.', 'Begin met: “Jullie zien iets over het hoofd.”'
+  'De rest mag daarna twee moeilijke vragen stellen.', 'Houd het bij feiten. Of verzin er een paar.', 'Begin met: “Jullie zien iets over het hoofd.”'
 ];
 
 const dilNieuw = r => { const s = r.soort === 'alles' ? ['grappig', 'lastig', 'gek'][rnd(3)] : r.soort; r.d = fresh(DILEMMAS[s], d => d[0]); };
@@ -187,12 +187,12 @@ GAMES.push({
   id: 'dilemma', group: 'praten', name: 'Dilemma’s', min: 3, time: '15 minuten',
   pitch: 'Kies tegelijk een kant. Wie in de minderheid is, legt het uit.',
   steps: [
-    ['Lees de twee keuzes voor', 'Leg de gsm in het midden en lees allebei de keuzes hardop voor. Geen van beide kiezen mag niet.'],
+    ['Lees de twee keuzes voor', 'Leg de gsm in het midden en lees allebei de keuzes hardop voor. Niet kiezen mag niet.'],
     ['Kies tegelijk met je hand', 'De app telt af van 3. Wil je de bovenste keuze, steek dan je hand omhoog. Wil je de onderste, leg je hand dan plat op tafel (of op je knie).'],
-    ['Duid aan wie wat koos', 'Hou je hand nog even stil. Eén iemand tikt aan wie een hand omhoog heeft.'],
+    ['Duid aan wie wat koos', 'Houd je hand nog even stil. Eén iemand tikt aan wie een hand omhoog heeft.'],
     ['De minderheid verdedigt zich', 'De kleinste groep mag uitleggen waarom ze gelijk heeft. Daarna komt het volgende dilemma.']
   ],
-  points: 'Niemand wint. Op het einde zie je wie de dwarsligger van de avond is, en wie altijd hetzelfde koos.',
+  points: 'Niemand wint. Op het einde zie je wie de dwarsligger van de avond is, en wie het vaakst hetzelfde koos.',
   defaults: { soort: 'alles', n: 10 },
   options: () => choice('Welke dilemma’s?', 'soort', DIL_SOORT) + choice('Hoeveel dilemma’s?', 'n', [[5], [10], [15], [20]]),
   pointScreen: 'vraag', accuseScreen: 'wie',
@@ -201,7 +201,7 @@ GAMES.push({
   views: {
     vraag: () => `<div class="stage dilkop"><div class="in"><p>Dilemma ${S.round.step + 1} van ${S.round.total}. Wat kies je?</p></div></div>${dilKanten(S.round.d, 'h1')}
 ${dock(go('count', 'Tel af'), link('swap', 'Ander dilemma') + LEAVE)}`,
-    now: () => `<div class="stage dilkop"><div class="in"><h1 class="dilnu" tabindex="-1">Kies nu!</h1><p>Hou je hand even stil.</p></div></div>${dilKanten(S.round.d)}
+    now: () => `<div class="stage dilkop"><div class="in"><h1 class="dilnu" tabindex="-1">Kies nu!</h1><p>Houd je hand even stil.</p></div></div>${dilKanten(S.round.d)}
 ${dock(go('counted', 'Tel de handen'), link('recount', 'Opnieuw aftellen'))}`,
     wie() {
       const r = S.round, n = r.accused.length, m = S.players.length - n;
@@ -212,7 +212,7 @@ ${dock(go('tel', !n ? 'Niemand omhoog' : !m ? 'Iedereen omhoog' : `${n} omhoog e
     pleit() {
       const r = S.round, t = dilTel(r), veel = t.ids?.length > 3;
       const titel = t.soort === 'gelijk' ? 'Precies gelijk verdeeld' : t.soort === 'eens' ? 'Iedereen kiest hetzelfde' : veel ? 'De minderheid krijgt het woord' : `${dilNamen(t.ids)}, leg dat eens uit`;
-      const tekst = t.soort === 'gelijk' ? `Elke kant kiest één spreker. Om te beginnen: <b>${esc(nm(t.op[r.step % t.op.length]))}</b> tegen <b>${esc(nm(t.neer[r.step % t.neer.length]))}</b>.`
+      const tekst = t.soort === 'gelijk' ? `Elke kant krijgt één spreker: <b>${esc(nm(t.op[r.step % t.op.length]))}</b> tegen <b>${esc(nm(t.neer[r.step % t.neer.length]))}</b>.`
         : t.soort === 'eens' ? `Dat is verdacht. <b>${esc(nm(r.advocaat))}</b> speelt de advocaat van de duivel en verdedigt toch de andere keuze.`
         : (veel ? `<b>${dilNamen(t.ids)}</b> staan tegenover de rest. ` : '') + (t.ids.length > 1 ? DIL_PLEIT[r.step % DIL_PLEIT.length] : ['Je krijgt één minuut. De rest luistert, zonder te zuchten.', 'Geef je drie beste redenen. Overdrijven mag.', 'Helemaal alleen, en toch gelijk? Overtuig minstens één iemand.'][r.step % 3]);
       const wie = t.soort === 'gelijk' ? [t.op[r.step % t.op.length], t.neer[r.step % t.neer.length]] : t.ids;

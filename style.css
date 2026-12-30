@@ -6,6 +6,11 @@ body,[data-look=imposter]{--red:#b5153a;--deep:#7a0a26;--pink:#ffcdd6;--floor:#f
 [data-look=kunstenaar]{--red:#b83c0a;--deep:#7d2603;--pink:#ffdcc2;--floor:#f7a56c}
 [data-look=verboden]{--red:#1746b8;--deep:#0c2c7d;--pink:#cfdcff;--floor:#88a6f2}
 [data-look=wievanons]{--red:#805300;--deep:#573800;--pink:#ffe9a8;--floor:#f0c04a}
+[data-look=wolven]{--red:#2b3567;--deep:#161d42;--pink:#ccd4f6;--floor:#8b98d3}
+[data-look=hoedje]{--red:#a3195b;--deep:#6b0d3a;--pink:#ffd0e4;--floor:#f092bd}
+[data-look=bom]{--red:#33333c;--deep:#17171c;--pink:#e6e6ec;--floor:#adaebb}
+[data-look=golf]{--red:#00648f;--deep:#003f5e;--pink:#cdeafc;--floor:#79c3e8}
+[data-look=eenwoord]{--red:#4c6700;--deep:#2f4000;--pink:#e8f3bd;--floor:#b6d060}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color-scheme:light;background:var(--red);color:#fff;font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -91,6 +96,7 @@ dialog .opt.yes{background:var(--red);color:#fff}
  .go{min-height:48px;font-size:20px;padding-block:8px}
  .solo .in{gap:4px}
  .solo .fig{max-height:34vh}
+ .solo .bomb{max-height:40vh}
  .solo .duo{margin-top:4px}
  .hand{padding-block:12px}
  .judge .duo{display:none}
@@ -143,11 +149,28 @@ details .steps{margin-top:12px}
 .three .go:first-child{grid-column:1/-1}
 .go.no{background:#fff}.go.skip{background:var(--deep);color:#fff}
 .three .go:not(:first-child){font-size:19px;min-height:50px}
+.dock .pair{display:grid;grid-template-columns:3fr 2fr;gap:10px}.pair .skip{font-size:19px}
 .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .score{font:400 64px/1 "Lilita One",system-ui,sans-serif}
 .teams>div{background:var(--deep);border-radius:14px;padding:14px;overflow-wrap:anywhere}
 .fix{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border-top:2px solid var(--deep);text-align:left;padding:8px 0;font-weight:800}
 .question{font-size:clamp(30px,8.5vw,50px)}
+.shelf{margin:26px 0 0}.shelf+.games{margin-top:12px}
+/* Invullen, hints, schijf */
+.write{display:grid;gap:12px;margin:18px auto 0;max-width:420px}
+.write input{width:100%;min-height:54px;font-size:20px;font-weight:800;text-align:center;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:6px 10px}
+.hints{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.hints button,.hints li>span{display:block;background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;font-size:21px;border:3px solid var(--ink);overflow-wrap:anywhere;text-align:left}
+.hints button[aria-pressed=true]{text-decoration:line-through;background:var(--floor);opacity:.75}
+.hints small{display:block;font-size:14px;font-weight:700}
+.dial{display:block;width:min(100%,calc((100vh - 400px)*1.85));min-width:260px;height:auto;margin:14px auto 0}
+.dial.live{touch-action:none;cursor:grab}
+.dial text{font:400 52px "Lilita One",system-ui,sans-serif;fill:#fff;text-anchor:middle}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:560px;margin:6px auto 0;font:400 21px/1.1 "Lilita One",system-ui,sans-serif}
+.ends span:last-child{text-align:right}
+.range{display:block;width:100%;max-width:560px;height:44px;margin:6px auto 0;accent-color:var(--red)}
+.bomb{padding-block:6px;overflow:hidden}
+.role{font-size:20px;font-weight:800}
 @media(max-height:620px){.clock{font-size:52px;margin:0}}
 @media(max-height:480px){
  .clock{font-size:64px}
@@ -155,6 +178,7 @@ details .steps{margin-top:12px}
  .easel .in>*{grid-column:1}.easel .paper{grid-column:2;grid-row:1/9;margin:0;width:calc(100vh - 116px)}
  .easel .legend{justify-content:start}
  .solo .paper{width:28vh}
+ .dial{width:min(100%,calc((100vh - 230px)*1.85))}
  .taboo{padding:8px 14px;max-width:640px}.taboo ul{margin-top:6px;padding-top:6px;font-size:17px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}.taboo .fit{font-size:32px}
  .dock .three{display:grid;grid-template-columns:2fr 1fr 1fr}.three .go:first-child{grid-column:auto}
  .playing{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
@@ -163,3 +187,6 @@ details .steps{margin-top:12px}
  .solo .fig,.duo .fig{animation:up .35s ease-out}
  @keyframes up{from{transform:translateY(30px)}}
 }
+/* Een hele zin op een kaart, ook met een lange naam of een liggende gsm */
+.card .told{font-size:min(38px,calc(105vw / var(--n)))}
+@media(max-height:480px){.card .told{font-size:min(26px,calc(105vw / var(--n)))}.card:has(.told){width:min(100%,520px);aspect-ratio:auto;height:68vh;padding:8px}.card:has(.told)>div{padding:10px}}

@@ -76,7 +76,8 @@ setInterval(() => {
   const left = Math.max(0, Math.ceil((t.end - Date.now()) / 1000));
   if (left === t.left) return;
   t.left = left;
-  if (left > 0 && left <= 5) beep(520, 90);
+  if (t.tick) beep(left % 2 ? 190 : 150, 45); // een bom verklapt niet hoelang nog
+  else if (left > 0 && left <= 5) beep(520, 90);
   if (!left) { stopClock(); beep(300, 700); dlg.close(); game().timeUp(); return render(); }
   const c = document.getElementById('clock'); if (c) c.textContent = clockText(left);
   save();
@@ -120,10 +121,12 @@ const steps = g => `<ol class="steps">${g.steps.map(([t, d]) => `<li><div><b>${t
 const ranking = (gain, evil = []) => `<ol class="rows">${[...S.players].sort((a, b) => scoreOf(b.id) - scoreOf(a.id)).map(p =>
   `<li>${fig(p, evil.includes(p.id))}<b>${esc(nameOf(p))}${evil.includes(p.id) ? ` <span class="tag">${game().role.one}</span>` : ''}${gain ? `<small>${gain[p.id] ? '+' + gain[p.id] : 'geen punten'} deze ronde</small>` : ''}</b><span class="num">${scoreOf(p.id)}</span></li>`).join('')}</ol>`;
 
+const pickList = (ps, on) => `<ul class="pick">${ps.map(p => `<li><button data-a="pick" data-v="${p.id}" aria-pressed="${on.includes(p.id)}">${fig(p)}${esc(nameOf(p))}</button></li>`).join('')}</ul>`;
+
 let left = 3, timer;
 const VIEW = {
   home: () => `<div class="stage home"><div class="in"><h1 tabindex="-1">Kies een spel</h1><p>Eén gsm voor de hele groep. Bij elk spel staat eerst de uitleg.</p>
-<ul class="games">${GAMES.map(g => `<li><button class="tile" data-look="${g.id}" data-a="open" data-v="${g.id}">${g.art()}<span><span class="big">${g.name}</span>${g.pitch}<small>${g.min} tot ${MAX} spelers, ${g.time}</small></span></button></li>`).join('')}</ul></div></div>`,
+${[['rol', 'Wie is het?'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']].map(([id, title]) => `<h2 class="shelf">${title}</h2><ul class="games">${GAMES.filter(g => g.group === id).map(g => `<li><button class="tile" data-look="${g.id}" data-a="open" data-v="${g.id}">${g.art()}<span><span class="big">${g.name}</span>${g.pitch}<small>${g.min} tot ${MAX} spelers, ${g.time}</small></span></button></li>`).join('')}</ul>`).join('')}</div></div>`,
 
   intro() {
     const g = game(), n = S.players.length, short = g.min - n;
@@ -151,6 +154,7 @@ function tick() {
 // ---------- Vensters ----------
 const dlg = document.getElementById('ask');
 function ask(q, text, yes, fn) {
+  document.getElementById('ask-no').hidden = false;
   document.getElementById('ask-q').textContent = q;
   document.getElementById('ask-t').textContent = text;
   const y = document.getElementById('ask-yes');
@@ -158,6 +162,8 @@ function ask(q, text, yes, fn) {
   y.onclick = () => { dlg.close(); fn(); };
   dlg.showModal();
 }
+// Mededeling met alleen een knop om verder te gaan
+const tell = (q, text, fn = () => {}) => { ask(q, text, 'Begrepen', fn); document.getElementById('ask-no').hidden = true; };
 document.getElementById('ask-no').onclick = () => dlg.close();
 document.getElementById('rules-ok').onclick = () => document.getElementById('rules').close();
 

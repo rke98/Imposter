@@ -1,5 +1,5 @@
 GAMES.push({
-  id: 'wievanons', name: 'Wie van ons?', min: 3, time: '10 minuten',
+  id: 'wievanons', group: 'samen', name: 'Wie van ons?', min: 3, time: '10 minuten',
   pitch: 'Wie komt altijd te laat? Iedereen wijst tegelijk naar de persoon die het best past.',
   art: () => sprite('#f2b705', HAT[0], 0, '', '<g fill="#ffd9c2" stroke="#240811" stroke-width="2" stroke-linejoin="round"><path d="M-2 70h22q5 0 5 4t-5 4h-8v10H-2z"/><path d="M102 70H80q-5 0-5 4t5 4h8v10h14z"/></g>'),
   steps: [
@@ -20,7 +20,7 @@ ${dock(go('count', 'Tel af'), link('swap', 'Andere vraag') + LEAVE)}`,
     give() {
       const r = S.round, n = r.accused.length;
       return `<div class="stage" style="flex:1"><div class="in"><h1 tabindex="-1">Wie kreeg de meeste vingers?</h1><p>Wie van ons ${esc(r.q)} Staan er spelers gelijk, duid ze dan allemaal aan.</p>
-<ul class="pick">${S.players.map(p => `<li><button data-a="pick" data-v="${p.id}" aria-pressed="${r.accused.includes(p.id)}">${fig(p)}${esc(nameOf(p))}</button></li>`).join('')}</ul></div></div>
+${pickList(S.players, r.accused)}</div></div>
 ${dock(go('next', !n ? 'Duid eerst iemand aan' : r.step + 1 === r.total ? 'Naar het eindrapport' : 'Volgende vraag', !n))}`;
     },
     report() {

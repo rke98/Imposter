@@ -6,7 +6,7 @@ const drawing = (r, live) => `<svg class="paper ${live ? 'live' : ''}" viewBox="
 const drawer = r => order(r)[r.turn % S.players.length];
 
 GAMES.push(secretGame({
-  id: 'kunstenaar', name: 'De valse kunstenaar', min: 3, time: '10 minuten', single: true, afterCards: 'draw',
+  id: 'kunstenaar', group: 'rol', name: 'De valse kunstenaar', min: 3, time: '10 minuten', single: true, afterCards: 'draw',
   pitch: 'Maak samen één tekening, elk één lijn. Eén speler weet niet wat het moet worden.',
   art: () => sprite('#e8590c', '<path d="M22 20C18 0 44-8 62-4c18 3 20 16 14 22-14-6-38-6-54 2z" fill="#240811"/><path d="M56-4l3-8" stroke="#240811" stroke-width="4" stroke-linecap="round"/>', 2, '', '<path d="M70 98 92 56" stroke="#8a4b2a" stroke-width="5" stroke-linecap="round"/><path d="M89 60l8-16 3 12-6 8z" fill="#1f6fd6"/><path d="M8 92c0-14 34-18 38-2 2 9-8 6-10 12-3 9-28 6-28-10z" fill="#fff3e6" stroke="#240811" stroke-width="2"/><circle cx="17" cy="90" r="4" fill="#d6247e"/><circle cx="28" cy="86" r="4" fill="#1f6fd6"/><circle cx="38" cy="90" r="4" fill="#f2b705"/>'),
   role: { one: 'valse kunstenaar', many: 'valse kunstenaars' },

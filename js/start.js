@@ -6,19 +6,29 @@ app.addEventListener('click', e => {
   (game()?.actions?.[a] || DO[a]).call(game()?.actions, v);
   render();
   if (a === 'add') document.getElementById('name-' + S.players.at(-1).id)?.focus();
-  else if (v && ['opt', 'cat', 'pick', 'mark', 'fix'].includes(a)) app.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
+  else if (v && ['opt', 'cat', 'pick', 'mark', 'fix', 'strike', 'judge'].includes(a)) app.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
 });
-app.addEventListener('input', e => { const p = byId(+e.target.dataset.id); if (p) { p.name = e.target.value; save(); } });
+app.addEventListener('input', e => {
+  const w = e.target.dataset.w;
+  if (w) { S.round.draft[w] = e.target.value; return save(); }
+  const p = byId(+e.target.dataset.id); if (p) { p.name = e.target.value; save(); }
+});
 app.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
-  const all = [...app.querySelectorAll('.cast input')], n = all[all.indexOf(e.target) + 1];
+  const all = [...app.querySelectorAll('input')], n = all[all.indexOf(e.target) + 1];
   n ? n.focus() : e.target.blur();
 });
 app.addEventListener('toggle', e => { if (e.target.id === 'how') { S.known[S.game] = !e.target.open; save(); } }, true);
+// Schermen met een geheim, en waarheen ze terugvallen. Een spel vult aan met hide: { scherm: scherm }.
+function conceal() {
+  const to = { card: 'pass', ...game()?.hide }[S.screen];
+  if (to) S.screen = to;
+  return !!to;
+}
 // Een open kaart gaat dicht zodra het scherm vergrendelt of je van app wisselt.
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;
-  if (S.screen === 'card') { S.screen = 'pass'; render(); }
+  if (conceal()) render();
   if (S.screen === 'play') { stopClock(); render(); }
 });
 // Na het ontgrendelen blijft het scherm weer aan zolang de klok loopt.
@@ -43,7 +53,7 @@ function boot(data) {
   o.cats = (o.cats || []).filter(c => WORDS[c]);
   if (!o.cats.length) o.cats = CATS;
   if (S.round?.timer) S.round.timer.end = null;
-  if (S.screen === 'card') S.screen = 'pass';
+  conceal();
   if (S.screen === 'count') S.screen = game()?.pointScreen;
   try { render(); } catch {
     // Onleesbare ronde: namen en punten blijven, het spel begint opnieuw.

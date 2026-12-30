@@ -62,7 +62,7 @@ ${scene() || crowd()}</div></div>${dock(go('count', 'Tel af'), (S.round.timeUp |
         const r = S.round, k = r.traitors.length, n = r.accused.length;
         return `<div class="stage" style="flex:1"><div class="in"><h1 tabindex="-1">Wie kreeg de meeste vingers?</h1>
 <p>${k > 1 ? `Duid tot ${k} spelers aan: die met de meeste vingers. Staan spelers gelijk voor de laatste plaats, duid hen dan niet aan.` : 'Duid die speler aan. Staan er twee gelijk, kies dan “Gelijke stand”.'}</p>
-<ul class="pick">${S.players.map(p => `<li><button data-a="pick" data-v="${p.id}" aria-pressed="${r.accused.includes(p.id)}">${fig(p)}${esc(nameOf(p))}</button></li>`).join('')}</ul></div></div>
+${pickList(S.players, r.accused)}</div></div>
 ${dock(go('reveal', n ? 'Onthul ' + the(k > 1) : 'Duid eerst iemand aan', !n), link('tie', 'Gelijke stand'))}`;
       },
       guess() {

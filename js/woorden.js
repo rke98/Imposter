@@ -70,3 +70,22 @@ zou het best voor een klas kunnen staan?|wordt het snelst boos tijdens een gezel
 zou met tien huisdieren eindigen?|kan het best iemand nadoen?|zou als eerste een zombieaanval overleven?|stelt alles uit tot het laatste moment?|zou een week alleen frietjes kunnen eten?
 geeft de beste knuffels?|zou in slaap vallen op een festival?|weet altijd de nieuwste roddels?|zou het best een geheime identiteit kunnen verbergen?|zou honderd jaar worden?`
   .split(/[|\n]/);
+
+// Tikkende bom: opdrachten. Iedereen noemt om beurt iets dat past.
+const BOMB = `Iets in een koelkast|Een dier met vier poten|Een land in Europa|Iets dat rood is|Een beroep|Een soort fruit|Een groente|Iets op een strand|Een automerk|Een jongensnaam
+Een meisjesnaam|Iets in een badkamer|Een sport met een bal|Iets dat vliegt|Een smaak van ijs|Een film|Een instrument|Iets in een klaslokaal|Een lichaamsdeel|Iets dat plakt
+Een stad in België|Een hoofdstad|Iets op een pizza|Een drank|Iets dat lawaai maakt|Een kledingstuk|Iets in een ziekenhuis|Een stripfiguur of tekenfilmfiguur|Iets dat je in een koffer steekt|Een insect
+Iets op een boerderij|Een zanger, zangeres of groep|Iets dat rond is|Een reden om te laat te komen|Iets dat je op een festival ziet|Een soort snoep|Iets in een garage|Iets dat stinkt|Een feest of feestdag|Een dier in de zee
+Iets waar je bang van kunt zijn|Een kleur|Iets in een pretpark|Een televisieprogramma|Iets dat koud is|Een vogel|Iets van hout|Iets dat je kunt kopen voor minder dan 5 euro|Een gerecht met kaas|Iets dat je op school leert
+Iets dat je ’s ochtends doet|Een smoes om niet te moeten afwassen|Iets in een handtas|Een bekende Belg|Iets met wielen|Een gezelschapsspel|Iets dat kan breken|Een sprookjesfiguur|Iets op een bureau|Een bloem of boom
+Een woord met SCH|Een woord met OE|Een woord met UI|Een woord met ST|Een woord met EI|Een woord dat eindigt op -TJE|Een woord dat begint met K|Een woord dat begint met B|Een woord met een dubbele L|Een woord met AU
+Een woord dat begint met V|Een woord met IJ|Een woord dat eindigt op -HEID|Een woord met NG|Een woord dat rijmt op “huis”|Een woord dat rijmt op “kat”|Een woord dat rijmt op “zee”|Een woord dat rijmt op “maan”|Een woord van drie letters|Een woord met een X of een Q`
+  .split(/[|\n]/);
+
+// Golflengte: de twee uiteinden van de schaal.
+const SCALES = `koud,warm|goedkoop,duur|saai,spannend|ongezond,gezond|zacht,hard|traag,snel|lelijk,mooi|ongevaarlijk,levensgevaarlijk|voor kinderen,voor volwassenen|nutteloos,onmisbaar
+stil,luid|slechte film,meesterwerk|overschat,onderschat|makkelijk,moeilijk|klein,groot|slecht cadeau,perfect cadeau|vies,lekker|ouderwets,hip|normaal,vreemd|droog,nat
+onbekend,wereldberoemd|romantisch,helemaal niet romantisch|slechte gewoonte,goede gewoonte|zomers,winters|onschuldig,strafbaar|ontspannend,stresserend|licht,zwaar|slechte huisdieren,goede huisdieren|kinderachtig,volwassen|grappig,ernstig
+slechte superkracht,geweldige superkracht|ontbijt,avondeten|natuurlijk,kunstmatig|kort,lang|zou ik nooit doen,zou ik elke dag doen|ruikt slecht,ruikt lekker|weinig werk,veel werk|slechte uitvinding,geniale uitvinding|niet eng,doodeng|zoet,zout
+beleefd,onbeleefd|gewoon,chique|zeldzaam,overal te vinden|slecht idee op een eerste date,goed idee op een eerste date|geluk,talent|pijnloos,pijnlijk|proper,vuil|voor thuis,voor in het openbaar|snack,maaltijd|flauwe mop,sterke mop`
+  .split(/[|\n]/).map(s => s.split(','));

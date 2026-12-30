@@ -42,6 +42,7 @@ const upgrade = d => ({
   opt: { imposter: { traitors: d.traitors || 1, hint: !!d.hint, cats: d.cats || CATS } },
   used: { imposter: d.used || [] }
 });
+try { history.scrollRestoration = 'manual'; } catch {} // elk scherm begint bovenaan, ook na herladen
 function boot(data) {
   let d = data?.players ? data : null;
   if (!d) try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}

@@ -7,9 +7,8 @@ const newWord = r => { r.word = fresh(HAT_WORDS.filter(w => !/[\s-]/.test(w))); 
 const RESULT = { ja: 'Geraden', nee: 'Fout', pas: 'Gepast' };
 
 GAMES.push({
-  id: 'eenwoord', group: 'samen', name: 'Eén woord', min: 4, time: '15 minuten',
-  pitch: 'Typ in het geheim één hint voor de rader. Dubbele hints vallen weg.',
-  art: () => sprite('#69a81e', HAT[2], 2.5, '', '<path d="M54 62h36q8 0 8 8v18q0 8-8 8H76l-9 11-2-11H54q-8 0-8-8V70q0-8 8-8z" fill="#fff" stroke="#240811" stroke-width="3" stroke-linejoin="round"/><path d="M56 74h32M56 84h20" stroke="#240811" stroke-width="4" stroke-linecap="round"/>'),
+  id: 'eenwoord', group: 'samen', name: 'Eén hint', min: 4, time: '15 minuten',
+  pitch: 'Geef de rader elk een geheime hint. Dubbele hints vallen weg.',
   steps: [
     ['Eén speler raadt', 'De rader kijkt even weg. De gsm gaat langs alle anderen, die het geheime woord te zien krijgen.'],
     ['Typ één hint', 'Iedereen typt in het geheim één woord dat helpt om het te raden. Overleg niet.'],

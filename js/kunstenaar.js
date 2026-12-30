@@ -1,5 +1,5 @@
 // Tekenkleuren: goed zichtbaar op wit papier, en dezelfde tint als de mantel waar dat kan.
-const pen = id => ({ 2: '#c98f00', 11: '#9a6cf0', 12: '#111111' })[id] || COL[(id - 1) % COL.length];
+const pen = id => COL[(id - 1) % COL.length];
 const line = pts => 'M' + pts.map(p => p.join(' ')).join('L') + (pts.length < 2 ? 'L' + pts[0].join(' ') : '');
 const drawing = (r, live) => `<svg class="paper ${live ? 'live' : ''}" viewBox="0 0 1000 1000" role="img" aria-label="De tekening van de groep">${r.lines.map(l => `<path d="${line(l.pts)}" stroke="${pen(l.id)}"/>`).join('')}<path id="ink"/></svg>
 <ul class="legend">${S.players.filter(p => r.lines.some(l => l.id === p.id)).map(p => `<li><i style="background:${pen(p.id)}"></i>${esc(nameOf(p))}</li>`).join('')}</ul>`;
@@ -7,8 +7,7 @@ const drawer = r => order(r)[r.turn % S.players.length];
 
 GAMES.push(secretGame({
   id: 'kunstenaar', group: 'rol', name: 'De valse kunstenaar', min: 3, time: '10 minuten', single: true, afterCards: 'draw',
-  pitch: 'Maak samen één tekening, elk één lijn. Eén speler weet niet wat het moet worden.',
-  art: () => sprite('#e8590c', '<path d="M22 20C18 0 44-8 62-4c18 3 20 16 14 22-14-6-38-6-54 2z" fill="#240811"/><path d="M56-4l3-8" stroke="#240811" stroke-width="4" stroke-linecap="round"/>', 2, '', '<path d="M70 98 92 56" stroke="#8a4b2a" stroke-width="5" stroke-linecap="round"/><path d="M89 60l8-16 3 12-6 8z" fill="#1f6fd6"/><path d="M8 92c0-14 34-18 38-2 2 9-8 6-10 12-3 9-28 6-28-10z" fill="#fff3e6" stroke="#240811" stroke-width="2"/><circle cx="17" cy="90" r="4" fill="#d6247e"/><circle cx="28" cy="86" r="4" fill="#1f6fd6"/><circle cx="38" cy="90" r="4" fill="#f2b705"/>'),
+  pitch: 'Teken samen, elk één lijn. Eén speler weet niet wat.',
   role: { one: 'valse kunstenaar', many: 'valse kunstenaars' },
   steps: [
     ['Bekijk je kaart', 'Geef de gsm door. Iedereen ziet wat jullie gaan tekenen. De valse kunstenaar ziet alleen de categorie.'],

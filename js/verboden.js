@@ -4,8 +4,7 @@ const vNext = () => { S.round.card = fresh(TABOO, c => c.word); };
 
 GAMES.push({
   id: 'verboden', group: 'klok', name: 'Verboden woord', min: 4, time: '15 minuten',
-  pitch: 'Twee teams. Leg het woord uit, maar vier woorden mag je niet zeggen.',
-  art: () => sprite('#1746b8', HAT[2], 0, '', '<path d="M38 58h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M44 52l12 12M56 52 44 64" stroke="#ff5470" stroke-width="4" stroke-linecap="round"/>'),
+  pitch: 'Leg een woord uit aan je team, zonder de vier verboden woorden.',
   steps: [
     ['Maak twee teams', 'De app verdeelt jullie over Team Zon en Team Maan. Ga zo zitten dat je de gsm van je tegenstander kunt meelezen.'],
     ['Leg uit tegen de klok', 'Eén speler neemt de gsm en legt het woord uit aan het eigen team. Het woord zelf en de vier woorden eronder mag je niet zeggen, ook geen stukje ervan.'],

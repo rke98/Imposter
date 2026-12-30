@@ -42,8 +42,7 @@ function sunrise(r) {
 
 GAMES.push({
   id: 'wolven', group: 'rol', name: 'Weerwolven', min: 5, time: '20 tot 30 minuten',
-  pitch: '’s Nachts eten de weerwolven iemand op, overdag zoekt het dorp de daders.',
-  art: () => sprite('#5c677d', HAT[3], 0, 'evil', '<path d="M43 56l3 7 3-7zM51 56l3 7 3-7z" fill="#240811"/><path d="M12-14a13 13 0 1 0 12 20A15 15 0 0 1 12-14z" fill="#ffd23f"/>'),
+  pitch: '’s Nachts valt er een slachtoffer, overdag zoek je de wolven.',
   steps: [
     ['Krijg een rol', 'Geef de gsm door. Iedereen ziet in het geheim zijn rol. De app is de spelleider, dus iedereen speelt mee.'],
     ['De nacht', 'De gsm gaat langs alle levende spelers. Wie een rol heeft, doet zijn actie. De anderen tikken ook iets aan, zodat niemand het verschil merkt. De eerste nacht sterft er nog niemand.'],

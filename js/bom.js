@@ -1,9 +1,6 @@
-const bomb = '<circle cx="50" cy="60" r="34" fill="#17171c"/><path d="M50 26a34 34 0 0 1 0 68c14-10 20-22 20-34S64 36 50 26z" fill="#000" opacity=".45"/><path d="M30 48q4-12 15-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M42 18h16v10H42z" fill="#5c5d69"/><path d="M50 18C50 6 60 8 66 0" fill="none" stroke="#c98f00" stroke-width="5" stroke-linecap="round"/><path d="M68-14l3 8 8-2-5 7 6 6-9-1-2 8-4-8-8 1 6-6-4-7 8 1z" fill="#ff5a1f"/>';
-
 GAMES.push({
   id: 'bom', group: 'klok', name: 'Tikkende bom', min: 3, time: '10 minuten',
-  pitch: 'Noem snel iets dat past en geef de gsm door, voor hij ontploft.',
-  art: () => sprite('#e8590c', HAT[0], 0, '', `<g transform="translate(48 58) scale(.56)">${bomb}</g>`),
+  pitch: 'Noem iets dat past en geef de gsm door voor hij ontploft.',
   steps: [
     ['Lees de opdracht', 'Bijvoorbeeld “Iets in een koelkast”. Zet het geluid van de gsm aan. Wie hem vasthoudt, steekt de lont aan en begint.'],
     ['Noem en geef door', 'Zeg hardop iets dat past en geef de gsm dan pas aan je linkerbuur. Wat al gezegd is, telt niet meer. Twijfelt de groep aan een antwoord? Dan moet je iets anders zeggen.'],
@@ -16,13 +13,15 @@ GAMES.push({
     + choice('Hoelang brandt de lont?', 'fuse', [['kort', 'Kort: 10 tot 30 seconden'], ['normaal', 'Normaal: 20 tot 60 seconden']]),
   start() { S.round = { step: 0, total: opt().n, q: fresh(BOMB), accused: [], hits: [], first: S.players[rnd(S.players.length)].id }; S.screen = 'question'; },
   timeUp() { S.screen = 'boom'; beep(90, 1200); beep(55, 1500); try { navigator.vibrate?.([400, 80, 600]); } catch {} },
+  prop: () => poster('boem'),
   views: {
     question() {
       const r = S.round;
-      return `<div class="stage solo"><div class="in"><p>Ronde ${r.step + 1} van ${r.total}. Geef de gsm aan <b>${esc(nm(r.first))}</b>.</p><h1 class="question" tabindex="-1">${esc(r.q)}</h1>${fig(byId(r.first))}</div></div>
+      return `<div class="stage solo"><div class="in"><p>Ronde ${r.step + 1} van ${r.total}. Geef de gsm aan <b>${esc(nm(r.first))}</b>.</p><h1 class="question" style="--n:${longest(r.q)}" tabindex="-1">${esc(r.q)}</h1>${fig(byId(r.first))}</div></div>
 ${dock(go('light', 'Steek de lont aan'), link('swap', 'Andere opdracht') + LEAVE)}`;
     },
-    play: () => S.round.timer.end ? `<div class="stage solo mid"><div class="in"><h1 class="question" tabindex="-1">${esc(S.round.q)}</h1><svg class="fig bomb" viewBox="0 -18 100 116" aria-hidden="true">${bomb}</svg><p class="role">Zeg iets en geef door!</p></div></div>${dock('', link('pause', 'Pauze'))}` : pauseView(),
+    // Pauze staat bovenaan: onderaan zou je erop tikken bij het doorgeven.
+    play: () => S.round.timer.end ? `<div class="stage solo mid"><p class="corner">${link('pause', 'Pauze')}</p><div class="in"><h1 class="question" style="--n:${longest(S.round.q)}" tabindex="-1">${esc(S.round.q)}</h1>${poster('bom', 'fig bomb')}<p class="role">Zeg iets en geef door!</p></div></div>` : pauseView(),
     boom() {
       const r = S.round, n = r.accused.length;
       return `<div class="stage" style="flex:1"><div class="in"><h1 class="question" tabindex="-1">Boem!</h1><p>Wie had de gsm vast?</p>${pickList(S.players, r.accused)}</div></div>

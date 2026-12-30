@@ -59,7 +59,7 @@ brug:rivier,over,water,rijden|wolk:lucht,regen,wit,hemel|kermis:molen,botsauto,s
 // Wie van ons? Elke zin volgt op "Wie van ons ...".
 const WHO = `zou het langst overleven op een onbewoond eiland?|komt altijd te laat?|zou een bank kunnen overvallen zonder betrapt te worden?|lacht het hardst om eigen grappen?|zou beroemd kunnen worden?
 valt als eerste in slaap tijdens een film?|vergeet altijd waar de sleutels liggen?|zou de beste spion zijn?|kan het slechtst tegen verlies?|praat het vaakst tegen dieren?
-zou meedoen aan een televisieprogramma?|eet het snelst?|verdwaalt zelfs met een kaart?|zou als eerste gillen in een spookhuis?|heeft de vreemdste muzieksmaak?
+zou meedoen aan een tv-programma?|eet het snelst?|verdwaalt zelfs met een kaart?|zou als eerste gillen in een spookhuis?|heeft de vreemdste muzieksmaak?
 zou een marathon kunnen uitlopen?|koopt de meeste dingen die niet nodig zijn?|geeft de beste raad?|zou per ongeluk de keuken in brand steken?|kan het best een geheim bewaren?
 stuurt de langste berichten?|zou het eerst wenen bij een droevige film?|zou de wereld rondreizen met alleen een rugzak?|is stiekem de baas van de groep?|zingt het luidst onder de douche?
 zou president kunnen worden?|kijkt het vaakst op de gsm?|zou het best een dag zonder internet kunnen?|vertelt de sterkste verhalen?|zou een spin met de hand buitenzetten?
@@ -76,7 +76,7 @@ const BOMB = `Iets in een koelkast|Een dier met vier poten|Een land in Europa|Ie
 Een meisjesnaam|Iets in een badkamer|Een sport met een bal|Iets dat vliegt|Een smaak van ijs|Een film|Een instrument|Iets in een klaslokaal|Een lichaamsdeel|Iets dat plakt
 Een stad in België|Een hoofdstad|Iets op een pizza|Een drank|Iets dat lawaai maakt|Een kledingstuk|Iets in een ziekenhuis|Een stripfiguur of tekenfilmfiguur|Iets dat je in een koffer steekt|Een insect
 Iets op een boerderij|Een zanger, zangeres of groep|Iets dat rond is|Een reden om te laat te komen|Iets dat je op een festival ziet|Een soort snoep|Iets in een garage|Iets dat stinkt|Een feest of feestdag|Een dier in de zee
-Iets waar je bang van kunt zijn|Een kleur|Iets in een pretpark|Een televisieprogramma|Iets dat koud is|Een vogel|Iets van hout|Iets dat je kunt kopen voor minder dan 5 euro|Een gerecht met kaas|Iets dat je op school leert
+Iets waar je bang van kunt zijn|Een kleur|Iets in een pretpark|Een tv-programma|Iets dat koud is|Een vogel|Iets van hout|Iets dat je kunt kopen voor minder dan 5 euro|Een gerecht met kaas|Iets dat je op school leert
 Iets dat je ’s ochtends doet|Een smoes om niet te moeten afwassen|Iets in een handtas|Een bekende Belg|Iets met wielen|Een gezelschapsspel|Iets dat kan breken|Een sprookjesfiguur|Iets op een bureau|Een bloem of boom
 Een woord met SCH|Een woord met OE|Een woord met UI|Een woord met ST|Een woord met EI|Een woord dat eindigt op -TJE|Een woord dat begint met K|Een woord dat begint met B|Een woord met een dubbele L|Een woord met AU
 Een woord dat begint met V|Een woord met IJ|Een woord dat eindigt op -HEID|Een woord met NG|Een woord dat rijmt op “huis”|Een woord dat rijmt op “kat”|Een woord dat rijmt op “zee”|Een woord dat rijmt op “maan”|Een woord van drie letters|Een woord met een X of een Q`
@@ -87,5 +87,5 @@ const SCALES = `koud,warm|goedkoop,duur|saai,spannend|ongezond,gezond|zacht,hard
 stil,luid|slechte film,meesterwerk|overschat,onderschat|makkelijk,moeilijk|klein,groot|slecht cadeau,perfect cadeau|vies,lekker|ouderwets,hip|normaal,vreemd|droog,nat
 onbekend,wereldberoemd|romantisch,helemaal niet romantisch|slechte gewoonte,goede gewoonte|zomers,winters|onschuldig,strafbaar|ontspannend,stresserend|licht,zwaar|slechte huisdieren,goede huisdieren|kinderachtig,volwassen|grappig,ernstig
 slechte superkracht,geweldige superkracht|ontbijt,avondeten|natuurlijk,kunstmatig|kort,lang|zou ik nooit doen,zou ik elke dag doen|ruikt slecht,ruikt lekker|weinig werk,veel werk|slechte uitvinding,geniale uitvinding|niet eng,doodeng|zoet,zout
-beleefd,onbeleefd|gewoon,chique|zeldzaam,overal te vinden|slecht idee op een eerste date,goed idee op een eerste date|geluk,talent|pijnloos,pijnlijk|proper,vuil|voor thuis,voor in het openbaar|snack,maaltijd|flauwe mop,sterke mop`
+beleefd,onbeleefd|gewoon,chique|zeldzaam,overal te vinden|slechte eerste date,perfecte eerste date|geluk,talent|pijnloos,pijnlijk|proper,vuil|voor thuis,voor in het openbaar|snack,maaltijd|flauwe mop,sterke mop`
   .split(/[|\n]/).map(s => s.split(','));

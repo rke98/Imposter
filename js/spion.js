@@ -1,7 +1,6 @@
 GAMES.push(secretGame({
   id: 'spion', group: 'rol', name: 'De spion', min: 3, time: '5 tot 10 minuten', single: true, earlyOnly: true,
-  pitch: 'Iedereen weet waar jullie zijn, behalve de spion. Stel slimme vragen.',
-  art: () => sprite('#0b5f6b', HAT[4], -2.5, '', '<path d="M74 84l14 22" stroke="#40220f" stroke-width="7" stroke-linecap="round"/><circle cx="68" cy="72" r="15" fill="#c5ecee" fill-opacity=".85" stroke="#240811" stroke-width="5"/><path d="M60 70q3-7 9-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+  pitch: 'Iedereen weet waar jullie zijn, behalve de spion. Stel vragen.',
   role: { one: 'spion', many: 'spionnen' },
   steps: [
     ['Bekijk je kaart', 'Geef de gsm door. Iedereen ziet dezelfde locatie, behalve de spion.'],

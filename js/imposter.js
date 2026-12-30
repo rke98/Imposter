@@ -1,8 +1,7 @@
 const CATS = Object.keys(WORDS);
 GAMES.push(secretGame({
   id: 'imposter', group: 'rol', name: 'Imposter', min: 3, time: '10 minuten',
-  pitch: 'Iedereen ziet hetzelfde woord, behalve de verrader. Wie doet alsof?',
-  art: () => sprite('#b5153a', HAT[3], 0, 'evil'),
+  pitch: 'Iedereen kent het woord, behalve de verrader. Wie bluft er?',
   role: { one: 'verrader', many: 'verraders' },
   steps: [
     ['Bekijk je kaart', 'Geef de gsm door. Iedereen bekijkt in het geheim zijn kaart. De groep ziet hetzelfde woord, de verrader ziet dat hij of zij de verrader is.'],

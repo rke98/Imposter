@@ -6,9 +6,8 @@ const PHASE = [
 const HAT_WORDS = Object.values(WORDS).flat();
 
 GAMES.push({
-  id: 'hoedje', group: 'klok', name: 'Hoedje', min: 4, time: '20 tot 30 minuten',
-  pitch: 'Drie rondes met dezelfde woorden: omschrijven, één woord zeggen en uitbeelden.',
-  art: () => sprite('#a3195b', '<path d="M30-16h40l-4 36H34z" fill="#240811"/><path d="M33 6h34l-1 8H34z" fill="#8ff0cf"/><path d="M18 18h64v7H18z" fill="#240811"/><path d="M38-30l10-3 3 17H40zM54-27l11 3-4 11h-8z" fill="#fff" stroke="#240811" stroke-width="1.5"/>', 2),
+  id: 'hoedje', group: 'klok', name: 'Hoedjesspel', min: 4, time: '20 tot 30 minuten',
+  pitch: 'Raad dezelfde woorden drie keer, telkens met minder hulp.',
   steps: [
     ['Vul de hoed', 'De app kiest de woorden, of iedereen verzint er zelf een paar. Zelf verzinnen is het grappigst: denk aan bekende mensen, dingen en eigen grapjes.'],
     ['Ronde 1: omschrijf', 'De teams spelen om beurt. De uitlegger laat het eigen team zoveel mogelijk woorden raden voor de tijd om is. Alles zeggen mag, behalve het woord zelf. Is de hoed leeg, dan stopt de ronde.'],

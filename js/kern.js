@@ -16,7 +16,7 @@ const opt = () => S.opt[S.game];
 // ---------- Hulpjes ----------
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const cap = s => s[0].toUpperCase() + s.slice(1);
+const cap = s => s.replace(/^(ij|.)/, c => c.toUpperCase()); // ook “IJsje”
 const longest = s => Math.max(6, ...s.split(/[\s-]/).map(w => w.length));
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' en ' + a.at(-1);
 const nameOf = p => p.name.trim() || 'Speler ' + (S.players.indexOf(p) + 1);
@@ -85,29 +85,6 @@ setInterval(() => {
   save();
 }, 200);
 
-// ---------- Figuurtjes ----------
-const COL = ['#1f6fd6', '#f2b705', '#7b3fc4', '#0f9d8a', '#e8590c', '#d6247e', '#3d4a5c', '#69a81e', '#8a4b2a', '#16a3d9', '#c2a3ff', '#ffffff', '#c1121f', '#1b4332', '#ff8fab', '#5c677d'];
-const HAT = [
-  '<path d="M50 16C36 14 34 4 42-6c4 8 18 8 22 20z" fill="C"/>',
-  '<path d="M33-14h34l-3 32H36z" fill="#240811"/><path d="M35 6h30l-1 7H36z" fill="#b5153a"/><path d="M22 16h56v6H22z" fill="#240811"/>',
-  '<path d="M30 20 27-4l12 10L50-9 61 6 73-4l-3 24z" fill="#ffd23f"/><path d="M50-9 61 6 73-4l-3 24H50z" fill="#dc9f00"/>',
-  '<path d="M27 32 22 0l20 16zM73 32 78 0 58 16z" fill="C"/>',
-  '<path d="M30 20C28-6 72-6 70 20z" fill="#5b3420"/><path d="M50 0C64 0 71 6 70 20H50z" fill="#40220f"/><path d="M20 18h60v6H20z" fill="#40220f"/>',
-  '<path d="M18 22Q50-2 82 22 50 14 18 22z" fill="#240811"/><path d="M62 12C70-12 88-14 92-8 86-4 78 8 66 14z" fill="#8ff0cf"/>'
-];
-// mood: '' gewoon, 'evil' ontmaskerd. extra: losse svg erbovenop.
-function sprite(c, hat, look = 0, mood = '', extra = '') {
-  const eyes = mood === 'evil'
-    ? '<path d="M35 40l13 6c-1 6-11 6-13-6zM65 40l-13 6c1 6 11 6 13-6z" fill="#fff"/><circle cx="43" cy="45.5" r="2" fill="#b5153a"/><circle cx="57" cy="45.5" r="2" fill="#b5153a"/><path d="M39 55q11 9 22 0-2 10-11 10t-11-10z" fill="#fff"/>'
-    : `<ellipse cx="42" cy="46" rx="5.5" ry="7" fill="#fff"/><ellipse cx="58" cy="46" rx="5.5" ry="7" fill="#fff"/><circle cx="${42 + look}" cy="47" r="3" fill="#240811"/><circle cx="${58 + look}" cy="47" r="3" fill="#240811"/>`;
-  return `<svg class="fig" viewBox="0 -18 100 142" aria-hidden="true"><ellipse cx="54" cy="119" rx="46" ry="5" fill="#240811" opacity=".25"/>
-<path d="M50 14C28 14 22 36 22 52 13 72 8 96 6 119q44 6 88 0C92 96 87 72 78 52 78 36 72 14 50 14z" fill="${c}"/>
-<path d="M50 14c22 0 28 22 28 38 9 20 14 44 16 67q-14 2-28 3C72 92 70 66 62 60z" fill="#240811" opacity=".22"/>
-<path d="M27 50C18 72 14 94 12 113" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-<ellipse cx="50" cy="48" rx="20" ry="22" fill="#240811"/>${eyes}<circle cx="50" cy="76" r="5" fill="#ffd23f" stroke="#240811" stroke-width="2"/>
-${hat.replaceAll('"C"', `"${c}"`)}${extra}</svg>`;
-}
-const fig = (p, evil) => { const i = p.id - 1; return sprite(COL[i % COL.length], HAT[(i + Math.floor(i / 12)) % HAT.length], [-2.5, 2.5, 0, 2, -2][i % 5], evil ? 'evil' : ''); };
 const crowd = () => `<div class="duo">${S.players.slice(0, 6).map(p => fig(p).replace('class="fig"', 'class="fig" style="width:min(27vw,110px)"')).join('')}</div>`;
 
 // ---------- Bouwstenen voor schermen ----------
@@ -127,14 +104,14 @@ const pickList = (ps, on) => `<ul class="pick">${ps.map(p => `<li><button data-a
 
 let left = 3, timer;
 const VIEW = {
-  home: () => `<div class="stage home"><div class="in"><h1 tabindex="-1">Kies een spel</h1><p>Eén gsm voor de hele groep. Bij elk spel staat eerst de uitleg.</p>
-${[['rol', 'Wie is het?'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']].map(([id, title]) => `<h2 class="shelf">${title}</h2><ul class="games">${GAMES.filter(g => g.group === id).map(g => `<li><button class="tile" data-look="${g.id}" data-a="open" data-v="${g.id}">${g.art()}<span><span class="big">${g.name}</span>${g.pitch}<small>${g.min} tot ${MAX} spelers, ${g.time}</small></span></button></li>`).join('')}</ul>`).join('')}</div></div>`,
+  home: () => `<div class="home"><header class="mast"><div class="in"><h1 tabindex="-1">Kies een spel</h1><p>Elf spellen voor je groep, met één gsm. Bij elk spel lees je eerst de uitleg.</p></div></header>
+${[['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']].map(([id, title]) => `<h2 class="shelf">${title}</h2><ul class="games">${GAMES.filter(g => g.group === id).map(g => `<li><button class="tile" data-look="${g.id}" data-a="open" data-v="${g.id}">${poster(g.id)}<span><span class="big" style="--n:${g.name.length > 10 ? longest(g.name) : g.name.length};--len:${g.name.length}">${g.name}</span><small>${g.min}+ spelers, ${g.time.replace(' tot ', '-').replace('minuten', 'min')}</small><span class="pitch">${g.pitch}</span></span></button></li>`).join('')}</ul>`).join('')}</div>`,
 
   intro() {
     const g = game(), n = S.players.length, short = g.min - n;
-    return `<div class="stage"><div class="in"><button class="link back" data-a="menu">‹ Alle spellen</button><h1 tabindex="-1">${g.name}</h1><p>${g.pitch}</p></div></div>
+    return `<div class="stage hero"><div class="in"><button class="link back" data-a="menu">‹ Alle spellen</button><h1 tabindex="-1">${g.name}</h1><p>${g.pitch}</p></div>${poster(g.id)}</div>
 <div class="body"><div class="in"><section><details id="how" ${S.known[g.id] ? '' : 'open'}><summary>Zo speel je</summary>${steps(g)}</details></section></div></div>
-<div class="stage"><div class="in"><h2>Wie speelt er mee?</h2><p>Zet de spelers in de volgorde waarin jullie zitten.</p>
+<div class="stage"><div class="in"><h2>Wie speelt er mee?</h2><p>Vul de namen in, in de volgorde waarin jullie zitten.</p>
 <ul class="cast">${S.players.map((p, i) => `<li>${fig(p)}<input id="name-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Speler ${i + 1}" aria-label="Naam van speler ${i + 1}" maxlength="14" autocomplete="off" enterkeyhint="next">${n > MIN ? `<button class="x" data-a="del" data-v="${p.id}" aria-label="${esc(nameOf(p))} verwijderen"><span>×</span></button>` : ''}</li>`).join('')}
 ${n < MAX ? '<li><button class="add" data-a="add">Speler toevoegen</button></li>' : ''}</ul></div></div>
 <div class="body"><div class="in">${g.options()}
@@ -144,7 +121,7 @@ ${dock(go('start', short > 0 ? `Nog ${short} ${short > 1 ? 'spelers' : 'speler'}
 
   // Aftellen en tegelijk wijzen
   count: () => `<div class="stage solo mid"><div class="in"><h1 class="count" tabindex="-1" aria-live="assertive">${left}</h1></div></div>`,
-  now: () => `<div class="stage solo mid"><div class="in"><h1 class="count now" tabindex="-1">Wijs!</h1><p>${game().nowText?.() ?? 'Blijf wijzen en tel de vingers.'}</p></div></div>
+  now: () => `<div class="stage solo mid"><div class="in">${poster('wievanons', 'fig point')}<h1 class="count now" tabindex="-1">Wijs!</h1><p>${game().nowText?.() ?? 'Blijf wijzen en tel de vingers.'}</p></div></div>
 ${dock(go('counted', 'Vingers geteld'), link('recount', 'Opnieuw aftellen'))}`
 };
 function tick() {
@@ -190,7 +167,7 @@ const DO = {
     game().start();
   },
   rules() {
-    document.getElementById('rules-in').innerHTML = `<h2>Zo speel je ${game().name}</h2>${steps(game())}`;
+    document.getElementById('rules-in').innerHTML = `<h2>${game().name}: zo speel je</h2>${steps(game())}`;
     const d = document.getElementById('rules'); d.showModal(); d.scrollTop = 0;
   },
   stop() { ask('Dit spel stoppen?', 'Wat nu bezig is, vervalt.', 'Stoppen', () => { leave(); render(); }); },
@@ -208,8 +185,12 @@ const locked = () => performance.now() < lockedUntil;
 const lock = ms => { lockedUntil = performance.now() + ms; };
 function render() {
   const key = [S.game, S.screen, S.round?.turn, S.round?.step].join();
-  document.body.dataset.look = S.game || 'imposter';
+  document.body.dataset.look = S.game || 'home';
+  document.body.dataset.screen = S.screen;
   app.innerHTML = (VIEW[S.screen] || game().views[S.screen])();
+  // Blijft er onderaan ruimte over, dan komt daar de prent van het spel.
+  const room = app.querySelector('.stage[style*="flex:1"]');
+  if (room) room.insertAdjacentHTML('beforeend', `<div class="prop">${game().prop?.() ?? poster(S.game)}</div>`);
   save();
   if (key !== shown) {
     // Kort slot: een dubbele tik mag de kaart van de volgende speler niet openen.

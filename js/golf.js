@@ -1,21 +1,20 @@
 // De schijf: 0 is helemaal links, 100 helemaal rechts.
-const BANDS = [[16, 2, '#f2b705'], [10, 3, '#e8590c'], [4, 4, '#b5153a']];
+const BANDS = [[16, 2, '#ffd21f'], [10, 3, '#ff8f2b'], [4, 4, '#e3122c']];
 const spot = (v, R) => { const a = Math.PI * (1 - v / 100); return [500 + R * Math.cos(a), 500 - R * Math.sin(a)].map(n => n.toFixed(1)).join(' '); };
 const wedge = (a, b, R, c) => `<path d="M500 500L${spot(Math.max(0, a), R)}A${R} ${R} 0 0 1 ${spot(Math.min(100, b), R)}Z" fill="${c}"/>`;
 const points = r => { const d = Math.abs(r.val - r.target); return BANDS.reduce((n, [w, p]) => d <= w ? p : n, 0); };
 const needle = v => `rotate(${v * 1.8 - 90} 500 500)`;
 const dial = (r, { target, hand, live }) => `<svg class="dial ${live ? 'live' : ''}" viewBox="0 0 1000 540" role="img" aria-label="Schijf van ${esc(r.scale[0])} tot ${esc(r.scale[1])}">
-<path d="M20 500a480 480 0 0 1 960 0z" fill="#240811"/><path d="M44 500a456 456 0 0 1 912 0z" fill="#fff"/>
+<path d="M20 500a480 480 0 0 1 960 0z" fill="#15110e"/><path d="M44 500a456 456 0 0 1 912 0z" fill="#fff"/>
 ${target ? BANDS.map(([w, , c]) => wedge(r.target - w, r.target + w, 456, c)).join('') + `<text x="${spot(r.target, 400).split(' ')[0]}" y="${+spot(r.target, 400).split(' ')[1] + 18}">4</text>` : ''}
-${hand ? `<g id="needle" transform="${needle(r.val)}"><path d="M488 500L497 90h6l9 410z" fill="#240811"/><circle cx="500" cy="110" r="26" fill="#1f6fd6" stroke="#240811" stroke-width="8"/></g>` : ''}<path d="M430 500a70 70 0 0 1 140 0z" fill="#240811"/><path d="M0 500h1000v40H0z" fill="#240811"/></svg>
+${hand ? `<g id="needle" transform="${needle(r.val)}"><path d="M488 500L497 90h6l9 410z" fill="#15110e"/><circle cx="500" cy="110" r="26" fill="#2f6bff" stroke="#15110e" stroke-width="8"/></g>` : ''}<path d="M430 500a70 70 0 0 1 140 0z" fill="#15110e"/><path d="M0 500h1000v40H0z" fill="#15110e"/></svg>
 <div class="ends"><span>${esc(cap(r.scale[0]))}</span><span>${esc(cap(r.scale[1]))}</span></div>`;
 const giver = r => S.players[(r.start + r.step) % S.players.length];
 const newDial = r => { r.scale = fresh(SCALES, s => s[0]); r.target = 6 + rnd(89); r.val = 50; };
 
 GAMES.push({
   id: 'golf', group: 'samen', name: 'Golflengte', min: 3, time: '15 minuten',
-  pitch: 'Eén hint, één schijf. Hoe goed kennen jullie elkaars gedachten?',
-  art: () => sprite('#0f9d8a', HAT[5], -2, '', '<path d="M22 112a30 30 0 0 1 60 0z" fill="#fff" stroke="#240811" stroke-width="3"/><path d="M52 112 62 84a30 30 0 0 1 13 9z" fill="#e8590c"/><path d="M52 112 46 87" stroke="#240811" stroke-width="4" stroke-linecap="round"/>'),
+  pitch: 'Zoek met één hint de juiste plek tussen twee uitersten.',
   steps: [
     ['Kijk in het geheim', 'Eén speler ziet een schijf tussen twee uitersten, bijvoorbeeld van koud naar warm, met de plek die de groep moet vinden.'],
     ['Geef één hint', 'Verberg de schijf en zeg één hint die op die plek past. Zit het doel bijna bij warm, dan zeg je bijvoorbeeld “woestijn”. Gebruik geen getallen en niet de woorden op de schijf.'],
@@ -27,6 +26,7 @@ GAMES.push({
   options: () => choice('Hoe vaak geeft iedereen een hint?', 'laps', [[1, 'Eén keer'], [2, 'Twee keer'], [3, 'Drie keer']], `Dat zijn ${opt().laps * S.players.length} beurten.`),
   hide: { look: 'turn' },
   start() { S.round = { step: 0, total: opt().laps * S.players.length, start: rnd(S.players.length), pts: 0, log: [] }; newDial(S.round); S.screen = 'turn'; },
+  prop: () => fig(giver(S.round)),
   views: {
     turn: () => passTo(giver(S.round), `Beurt ${S.round.step + 1} van ${S.round.total}. Geef de gsm aan`, 'look', 'Toon mijn schijf', '<p>De anderen kijken niet mee.</p>'),
     look: () => `<div class="stage" style="flex:1"><div class="in"><h1 tabindex="-1">Hier is het doel</h1><p>Bedenk één hint die op deze plek past. Geen getallen, en niet de woorden op de schijf.</p>${dial(S.round, { target: true })}</div></div>

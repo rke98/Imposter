@@ -1,0 +1,51 @@
+// Koppelt de bediening en start het spel, met wat op dit toestel bewaard is.
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b || locked()) return;
+  const { a, v } = b.dataset;
+  (game()?.actions?.[a] || DO[a]).call(game()?.actions, v);
+  render();
+  if (a === 'add') document.getElementById('name-' + S.players.at(-1).id)?.focus();
+  else if (v && ['opt', 'cat', 'pick', 'mark', 'fix'].includes(a)) app.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
+});
+app.addEventListener('input', e => { const p = byId(+e.target.dataset.id); if (p) { p.name = e.target.value; save(); } });
+app.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  const all = [...app.querySelectorAll('.cast input')], n = all[all.indexOf(e.target) + 1];
+  n ? n.focus() : e.target.blur();
+});
+app.addEventListener('toggle', e => { if (e.target.id === 'how') { S.known[S.game] = !e.target.open; save(); } }, true);
+// Een open kaart gaat dicht zodra het scherm vergrendelt of je van app wisselt.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  if (S.screen === 'card') { S.screen = 'pass'; render(); }
+  if (S.screen === 'play') { stopClock(); render(); }
+});
+
+// Versie 1 kende alleen Imposter: namen, punten en instellingen gaan mee.
+const upgrade = d => ({
+  ...S, screen: 'intro', game: 'imposter', nextId: d.nextId,
+  players: d.players.map(({ id, name }) => ({ id, name })),
+  scores: { imposter: Object.fromEntries(d.players.map(p => [p.id, p.score || 0])) },
+  opt: { imposter: { traitors: d.traitors || 1, hint: !!d.hint, cats: d.cats || CATS } },
+  used: { imposter: d.used || [] }
+});
+function boot(data) {
+  let d = data?.players ? data : null;
+  if (!d) try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (d?.players?.length >= MIN) S = d.v === 2 ? { ...S, ...d } : upgrade(d);
+  for (const g of GAMES) S.opt[g.id] = { ...g.defaults, ...S.opt[g.id] };
+  const o = S.opt.imposter;
+  o.cats = o.cats.filter(c => WORDS[c]);
+  if (!o.cats.length) o.cats = CATS;
+  if (S.round?.timer) S.round.timer.end = null;
+  if (S.screen === 'card') S.screen = 'pass';
+  if (S.screen === 'count') S.screen = game()?.pointScreen;
+  try { render(); } catch {
+    // Onleesbare ronde: namen en punten blijven, het spel begint opnieuw.
+    S.round = null; S.game = null; S.screen = 'home'; render();
+  }
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);

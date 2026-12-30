@@ -59,7 +59,6 @@ function boot(data) {
   if (!o.cats.length) o.cats = CATS;
   if (S.round?.timer) S.round.timer.end = null;
   if (S.screen === 'list' && !PARTS.some(p => p.id === S.part)) S.screen = 'home';
-  for (const g of GAMES) try { g.boot?.(); } catch {} // bv. een meegestuurde link openen
   conceal();
   if (S.screen === 'count') S.screen = game()?.pointScreen;
   try { render(); } catch {

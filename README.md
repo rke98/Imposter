@@ -38,12 +38,11 @@ Vermaak voor een avond met 2 tot 16 vrienden, op één gsm. Open `index.html` in
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
 | Moordmysterie | vanaf 4 | Drie zaken met telkens een andere dader. De app leidt de avond. |
-| Tijdcapsule | vanaf 2 | Voorspel de toekomst en lees alles later terug. |
 | Groepsopdrachten | vanaf 2 | Uitdagingen voor thuis, op café of onderweg. |
 
 De volledige uitleg staat in de app: op de startpagina van elk spel en tijdens het spelen achter "Uitleg".
 
-Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor tijdcapsules, bewaarde verhalen en monsters. Van een tijdcapsule kun je een reservekopie als link versturen; de inhoud zit dan in de link zelf.
+Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor bewaarde verhalen en monsters.
 
 ## Opbouw van de code
 

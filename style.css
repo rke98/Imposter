@@ -19,7 +19,6 @@ body,[data-look=imposter]{--bg:#ff5442;--dim:#ff8a7c}
 [data-look=verhaal]{--bg:#7cc4ff;--dim:#b3dcff}
 [data-look=monster]{--bg:#a6e05a;--dim:#cbf09b}
 [data-look=moord]{--bg:#b39dff;--dim:#d3c6ff}
-[data-look=capsule]{--bg:#6fd3a4;--dim:#aae7c9}
 [data-look=opdracht]{--bg:#ffd21f;--dim:#ffe680}
 [data-look=spel]{--bg:#ff5442}
 [data-look=praten]{--bg:#ff9a5c}
@@ -463,42 +462,6 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
  @keyframes monster-in{from{transform:translateX(30px) scale(.6);opacity:0}}
  .monster-toon .naam{animation:monster-in .4s .7s cubic-bezier(.2,1.4,.5,1) backwards}
 }
-
-/* Tijdcapsule */
-.caps-q{font-size:min(clamp(36px,10.5vw,64px),calc(168vw / var(--n,6)))}
-.caps-letter{font-size:clamp(28px,8vw,54px);line-height:1.08}
-.caps-win{font-size:min(clamp(44px,12.5vw,76px),calc(168vw / var(--n,6)))}
-.caps-write{margin-inline:0;max-width:none}
-.caps-none,.caps-two button{background:var(--dim);font:900 27px/1.05 var(--big);padding:12px 16px}
-.caps-none{width:100%;margin-top:10px;min-height:54px}
-.caps-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.caps-two button{min-height:110px;font-size:54px}
-:is(.caps-none,.caps-two button)[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 5px var(--ink)}
-.caps-date{display:block;margin-top:14px;min-height:52px;width:min(100%,280px);padding:6px 12px;font-weight:800;border:3px solid var(--ink);border-radius:3px 7px 4px 8px;background:#fff;-webkit-appearance:none;appearance:none}
-.caps-shelf{flex:none;padding-bottom:20px}
-[data-look=capsule] .fix small{display:block;font-weight:500;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
-[data-look=capsule] .fix .tag{flex:none}.fix .caps-due{background:#e3122c}
-.caps-code{display:block;width:100%;height:150px;resize:none;border:3px solid var(--ink);border-radius:3px 7px 4px 8px;background:#fff;color:inherit;font:500 15px/1.4 ui-monospace,monospace;padding:10px;overflow-wrap:anywhere}
-.caps-tools{flex:none;padding-block:14px}
-.caps-tools p+p{margin-top:2px}.caps-tools .link{margin-right:22px}
-.caps-said{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
-.caps-said button{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 12px;align-items:center;text-align:left;background:var(--dim);padding:10px 12px 0}
-.caps-said .fig{align-self:end;grid-row:1/3}.caps-said span:first-child{grid-row:1/3}
-.caps-said b{display:block;font:900 27px/1.05 var(--big);overflow-wrap:anywhere}
-.caps-said small{display:block;font-size:15px;margin-top:3px;overflow-wrap:anywhere}
-.caps-said .tag{justify-self:start;margin:6px 0 10px;background:none;color:inherit;padding-inline:0;text-decoration:underline;text-underline-offset:3px}
-.caps-said button[aria-pressed=true]{background:#fff}
-.caps-said button[aria-pressed=true] .tag{background:var(--ink);color:#fff;padding-inline:9px;text-decoration:none}
-.caps-h{font-size:27px}
-.caps-list{list-style:none;margin:0;padding:0}
-.caps-list li{padding:9px 0;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
-.caps-list b{display:block}.caps-list small{display:block;font-size:15px}
-@media(max-height:480px){[data-look=capsule] .pick{margin-top:12px}[data-look=capsule] .pick button{padding-block:4px}[data-look=capsule] .pick .fig{max-width:50px}.caps-none{min-height:46px;padding-block:8px}.caps-win{font-size:min(48px,calc(168vw / var(--n,6)))}.caps-q{font-size:36px}.caps-letter{font-size:28px}.caps-two button{min-height:64px;font-size:40px}.caps-write textarea{min-height:76px}}
-.caps-tools{position:relative;z-index:1}
-.caps-vault .fig{max-height:calc(var(--vh)*36)}
-@media(max-height:620px){.caps-vault .fig{max-height:calc(var(--vh)*20)}}
-[data-look=capsule] .dock .link{white-space:nowrap}
-@media(max-width:350px){[data-look=capsule] .dock .in>p{gap:10px}}
 
 /* Groepsopdrachten */
 .opd-play .clock{margin:0}

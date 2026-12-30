@@ -33,11 +33,16 @@ const shuffle = a => {
   for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 };
-// Kiest iets dat nog niet aan bod kwam. Pas als alles geweest is, begint de lijst opnieuw.
+// Kiest iets dat nog niet aan bod kwam. Is alles geweest, dan begint de lijst opnieuw,
+// behalve het laatste derde: zo komt niets kort na elkaar terug.
 function fresh(items, key = x => x) {
   const used = S.used[S.game] ??= [];
   let pool = items.filter(x => !used.includes(key(x)));
-  if (!pool.length) { S.used[S.game] = used.filter(u => !items.some(x => key(x) === u)); pool = items; }
+  if (!pool.length) {
+    const mine = used.filter(u => items.some(x => key(x) === u)), keep = mine.slice(-Math.floor(items.length / 3));
+    S.used[S.game] = used.filter(u => !mine.includes(u) || keep.includes(u));
+    pool = items.filter(x => !keep.includes(key(x)));
+  }
   const x = pool[rnd(pool.length)];
   S.used[S.game].push(key(x));
   return x;
@@ -72,7 +77,7 @@ setInterval(() => {
   if (left === t.left) return;
   t.left = left;
   if (left > 0 && left <= 5) beep(520, 90);
-  if (!left) { stopClock(); beep(300, 700); game().timeUp(); return render(); }
+  if (!left) { stopClock(); beep(300, 700); dlg.close(); game().timeUp(); return render(); }
   const c = document.getElementById('clock'); if (c) c.textContent = clockText(left);
   save();
 }, 200);
@@ -185,13 +190,14 @@ const DO = {
   count() { clearTimeout(timer); left = 3; S.screen = 'count'; beep(); timer = setTimeout(tick, 1000); },
   recount() { S.screen = game().pointScreen; },
   counted() { S.round.accused = []; S.screen = game().accuseScreen; },
-  run() { runClock(); },
+  run() { runClock(); lock(400); }, // op dezelfde plek verschijnt een andere knop
   pause() { stopClock(); }
 };
 
 // ---------- Tekenen op het scherm ----------
 let shown = '', lockedUntil = 0;
 const locked = () => performance.now() < lockedUntil;
+const lock = ms => { lockedUntil = performance.now() + ms; };
 function render() {
   const key = [S.game, S.screen, S.round?.turn, S.round?.step].join();
   document.body.dataset.look = S.game || 'imposter';
@@ -199,7 +205,7 @@ function render() {
   save();
   if (key !== shown) {
     // Kort slot: een dubbele tik mag de kaart van de volgende speler niet openen.
-    if (shown) { lockedUntil = performance.now() + 400; app.querySelector('h1')?.focus({ preventScroll: true }); }
+    if (shown) { lock(400); app.querySelector('h1')?.focus({ preventScroll: true }); }
     scrollTo(0, 0);
     shown = key;
   }

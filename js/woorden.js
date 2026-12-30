@@ -57,8 +57,8 @@ brug:rivier,over,water,rijden|wolk:lucht,regen,wit,hemel|kermis:molen,botsauto,s
   .split(/[|\n]/).map(l => { const [word, no] = l.split(':'); return { word, no: no.split(',') }; });
 
 // Wie van ons? Elke zin volgt op "Wie van ons ...".
-const WHO = `zou het langst overleven op een onbewoond eiland?|komt altijd te laat?|zou een bank kunnen overvallen zonder betrapt te worden?|lacht om zijn eigen grappen?|zou beroemd kunnen worden?
-valt als eerste in slaap tijdens een film?|vergeet altijd waar de sleutels liggen?|zou de beste spion zijn?|kan het slechtst tegen zijn verlies?|praat het vaakst tegen dieren?
+const WHO = `zou het langst overleven op een onbewoond eiland?|komt altijd te laat?|zou een bank kunnen overvallen zonder betrapt te worden?|lacht het hardst om eigen grappen?|zou beroemd kunnen worden?
+valt als eerste in slaap tijdens een film?|vergeet altijd waar de sleutels liggen?|zou de beste spion zijn?|kan het slechtst tegen verlies?|praat het vaakst tegen dieren?
 zou meedoen aan een televisieprogramma?|eet het snelst?|verdwaalt zelfs met een kaart?|zou als eerste gillen in een spookhuis?|heeft de vreemdste muzieksmaak?
 zou een marathon kunnen uitlopen?|koopt de meeste dingen die niet nodig zijn?|geeft de beste raad?|zou per ongeluk de keuken in brand steken?|kan het best een geheim bewaren?
 stuurt de langste berichten?|zou het eerst wenen bij een droevige film?|zou de wereld rondreizen met alleen een rugzak?|is stiekem de baas van de groep?|zingt het luidst onder de douche?
@@ -66,7 +66,7 @@ zou president kunnen worden?|kijkt het vaakst op de gsm?|zou het best een dag zo
 staat het langst voor de spiegel?|zou de lotto winnen en het ticket kwijtspelen?|kan het best koken?|zou een eigen bedrijf beginnen?|heeft altijd honger?
 zou het eerst in het koude water springen?|onthoudt elke verjaardag?|zou het langst zwijgen in een wedstrijdje?|danst het best?|zou als eerste een tattoo laten zetten van iets belachelijks?
 kan het slechtst liegen?|zou een alien uitnodigen voor koffie?|heeft de netste kamer?|zou het verst gaan voor een weddenschap?|neemt de meeste foto’s?
-zou het best voor een klas kunnen staan?|wordt het snelst boos tijdens een gezelschapsspel?|zou een boek kunnen schrijven?|zou zijn eigen feestje vergeten?|is het vrolijkst in de ochtend?
+zou het best voor een klas kunnen staan?|wordt het snelst boos tijdens een gezelschapsspel?|zou een boek kunnen schrijven?|zou het eigen verjaardagsfeest vergeten?|is het vrolijkst in de ochtend?
 zou met tien huisdieren eindigen?|kan het best iemand nadoen?|zou als eerste een zombieaanval overleven?|stelt alles uit tot het laatste moment?|zou een week alleen frietjes kunnen eten?
 geeft de beste knuffels?|zou in slaap vallen op een festival?|weet altijd de nieuwste roddels?|zou het best een geheime identiteit kunnen verbergen?|zou honderd jaar worden?`
   .split(/[|\n]/);

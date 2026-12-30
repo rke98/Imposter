@@ -154,7 +154,7 @@ details .steps{margin-top:12px}
  .easel .in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-content:start}
  .easel .in>*{grid-column:1}.easel .paper{grid-column:2;grid-row:1/9;margin:0;width:calc(100vh - 116px)}
  .easel .legend{justify-content:start}
- .solo .paper{width:35vh}
+ .solo .paper{width:28vh}
  .taboo{padding:8px 14px;max-width:640px}.taboo ul{margin-top:6px;padding-top:6px;font-size:17px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}.taboo .fit{font-size:32px}
  .dock .three{display:grid;grid-template-columns:2fr 1fr 1fr}.three .go:first-child{grid-column:auto}
  .playing{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}

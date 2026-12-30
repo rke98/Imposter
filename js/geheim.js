@@ -57,7 +57,7 @@ function secretGame(g) {
       },
       point: () => `<div class="stage solo"><div class="in"><h1 tabindex="-1">${S.round.timeUp ? 'De tijd is om!' : 'Klaar om te wijzen?'}</h1>
 <p>Leg de gsm in het midden. De app telt af van 3. Bij “Wijs!” wijst iedereen tegelijk naar wie hij of zij verdenkt${S.round.traitors.length > 1 ? ', elk naar één speler' : ''}.</p>
-${scene() || crowd()}</div></div>${dock(go('count', 'Tel af'), LEAVE)}`,
+${scene() || crowd()}</div></div>${dock(go('count', 'Tel af'), (S.round.timeUp || g.afterCards ? '' : link('back', 'Terug')) + LEAVE)}`,
       accuse() {
         const r = S.round, k = r.traitors.length, n = r.accused.length;
         return `<div class="stage" style="flex:1"><div class="in"><h1 tabindex="-1">Wie kreeg de meeste vingers?</h1>
@@ -99,6 +99,7 @@ ${dock(go('start', 'Volgende ronde'), link('home', 'Spelers en instellingen'))}`
       show() { S.screen = 'card'; },
       hide() { if (++S.round.turn < S.players.length) S.screen = 'pass'; else { S.round.turn = 0; S.screen = g.afterCards || 'talk'; } },
       topoint() { stopClock(); S.screen = 'point'; },
+      back() { S.screen = 'talk'; },
       pick(v) { const r = S.round, id = +v; r.accused = r.accused.includes(id) ? r.accused.filter(x => x !== id) : [...r.accused, id].slice(-r.traitors.length); },
       tie() { S.round.accused = []; finish(); },
       reveal() { if (g.guessText && !g.earlyOnly && settle(S.round).caught.length) S.screen = 'guess'; else finish(); },

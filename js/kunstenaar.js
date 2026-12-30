@@ -48,6 +48,7 @@ const at = e => {
 };
 app.addEventListener('pointerdown', e => {
   const svg = e.target.closest?.('.paper.live');
+  if (stroke && !stroke.svg.isConnected) stroke = null; // onderbroken lijn
   if (!svg || stroke || locked()) return;
   e.preventDefault();
   stroke = { svg, id: e.pointerId, pts: [] };
@@ -66,7 +67,7 @@ app.addEventListener('pointermove', e => {
   stroke.pts.push(p);
   stroke.svg.querySelector('#ink').setAttribute('d', line(stroke.pts));
 });
-for (const type of ['pointerup', 'pointercancel']) app.addEventListener(type, e => {
+for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, e => {
   if (stroke?.id !== e.pointerId) return;
   const { pts, svg } = stroke;
   stroke = null;

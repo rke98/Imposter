@@ -20,7 +20,12 @@ GAMES.push({
   defaults: { seconds: 60, rounds: 3 },
   options: () => choice('Hoelang duurt een beurt?', 'seconds', [[45, '45 seconden'], [60, '60 seconden'], [90, '90 seconden']])
     + choice('Hoeveel beurten per team?', 'rounds', [[2], [3], [4], [6]]),
-  start() { S.round = { step: 0, teams: vSplit(S.players.map(p => p.id)), pts: [0, 0], done: [] }; S.screen = 'teams'; },
+  start() {
+    // Bij "Nog een keer" blijven de teams zoals ze waren.
+    const ids = S.players.map(p => p.id), was = S.round?.teams, same = was && was.flat().length === ids.length && was.flat().every(id => ids.includes(id));
+    S.round = { step: 0, teams: same ? was : vSplit(ids), pts: [0, 0], done: [] };
+    S.screen = 'teams';
+  },
   timeUp() { S.screen = 'check'; },
   views: {
     teams: () => `<div class="stage"><div class="in"><h1 tabindex="-1">Dit zijn de teams</h1><p>${TEAM[0]} begint.</p></div></div>
@@ -54,7 +59,7 @@ ${dock(go('next', last ? 'Naar de einduitslag' : 'Volgende beurt'), LEAVE)}`;
     mix() { S.round.teams = vSplit(shuffle(S.players.map(p => p.id))); },
     ready() { S.round.total = opt().rounds * 2; S.screen = 'turn'; },
     play() { const r = S.round; r.done = []; r.timer = { left: opt().seconds, end: null }; vNext(); runClock(); S.screen = 'play'; },
-    res(v) { const r = S.round; r.done.push({ word: r.card.word, res: v }); beep({ good: 880, bad: 220, skip: 440 }[v], 100); vNext(); },
+    res(v) { const r = S.round; r.done.push({ word: r.card.word, res: v }); beep({ good: 880, bad: 220, skip: 440 }[v], 100); vNext(); lock(350); },
     fix(v) { const c = S.round.done[v], k = Object.keys(RES); c.res = k[(k.indexOf(c.res) + 1) % 3]; },
     next() { const r = S.round; r.pts[vTeam(r)] += vSum(r); r.timer = null; r.done = []; if (++r.step < r.total) S.screen = 'turn'; else S.screen = 'final'; }
   }

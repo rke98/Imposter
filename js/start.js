@@ -1,7 +1,7 @@
 // Koppelt de bediening en start het spel, met wat op dit toestel bewaard is.
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
-  if (!b || locked()) return;
+  if (!b || (locked() && b.dataset.a !== 'pause')) return;
   const { a, v } = b.dataset;
   (game()?.actions?.[a] || DO[a]).call(game()?.actions, v);
   render();
@@ -21,6 +21,8 @@ document.addEventListener('visibilitychange', () => {
   if (S.screen === 'card') { S.screen = 'pass'; render(); }
   if (S.screen === 'play') { stopClock(); render(); }
 });
+// Na het ontgrendelen blijft het scherm weer aan zolang de klok loopt.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.round?.timer?.end) runClock(); });
 
 // Versie 1 kende alleen Imposter: namen, punten en instellingen gaan mee.
 const upgrade = d => ({
@@ -33,10 +35,12 @@ const upgrade = d => ({
 function boot(data) {
   let d = data?.players ? data : null;
   if (!d) try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  const blank = S;
   if (d?.players?.length >= MIN) S = d.v === 2 ? { ...S, ...d } : upgrade(d);
+  for (const k of ['scores', 'opt', 'used', 'known']) S[k] ||= blank[k];
   for (const g of GAMES) S.opt[g.id] = { ...g.defaults, ...S.opt[g.id] };
   const o = S.opt.imposter;
-  o.cats = o.cats.filter(c => WORDS[c]);
+  o.cats = (o.cats || []).filter(c => WORDS[c]);
   if (!o.cats.length) o.cats = CATS;
   if (S.round?.timer) S.round.timer.end = null;
   if (S.screen === 'card') S.screen = 'pass';

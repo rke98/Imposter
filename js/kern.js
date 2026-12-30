@@ -85,6 +85,10 @@ setInterval(() => {
   save();
 }, 200);
 
+// Papiersnippers voor een hoogtepunt: achter de figuren (feest), of één keer over het hele scherm (snips('val')).
+const snips = (c = '') => `<div class="snips ${c}" aria-hidden="true">${Array.from({ length: 30 }, (_, i) =>
+  `<i style="left:${(i * 37 + 3) % 97}%;top:${(i * 29) % 90}%;rotate:${i * 53}deg;background:${['#e3122c', K, '#fff', '#2f6bff'][i % 4]};--d:${(i * 7 % 20) / 20}s"></i>`).join('')}</div>`;
+const feest = figs => `<div class="feest">${snips()}${figs}</div>`;
 const crowd = () => `<div class="duo">${S.players.slice(0, 6).map(p => fig(p).replace('class="fig"', 'class="fig" style="width:min(27vw,110px)"')).join('')}</div>`;
 
 // ---------- Bouwstenen voor schermen ----------
@@ -117,7 +121,7 @@ let left = 3, timer;
 const VIEW = {
   home: () => `<div class="home front"><header class="mast"><div class="in"><h1 tabindex="-1">Wat doen we vanavond?</h1></div></header>
 <ul class="parts">${PARTS.map(p => `<li><button class="tile" data-look="${p.id}" data-a="part" data-v="${p.id}">${poster(p.id)}<span><span class="big" style="--n:10">${p.name}</span><span class="pitch">${p.line}</span></span></button></li>`).join('')}</ul>
-<button class="lucky" data-a="lucky"><span class="big">Kies voor ons</span><span>De app pikt er iets uit voor ${S.players.length} spelers</span></button></div>`,
+<button class="lucky" data-a="lucky"><svg viewBox="96 74 100 116" aria-hidden="true">${ART.steen}</svg><span><span class="big">Kies voor ons</span><span>De app pikt er iets uit${S.players.some(p => p.name.trim()) ? ` voor ${S.players.length} spelers` : ''}</span></span></button></div>`,
 
   list() {
     const p = PARTS.find(o => o.id === S.part);

@@ -98,8 +98,8 @@ ${dock(go('fold', n ? 'Klaar, vouw dicht' : 'Teken eerst iets', !n), n ? link('u
     },
     show() {
       const r = S.round, m = r.monsters[r.step], many = r.monsters.length > 1, last = r.step + 1 === r.monsters.length, full = r.open > 2;
-      return `<div class="stage monster-toon"><div class="in"><h1 class="${r.open === 3 ? 'naam' : ''}" style="--n:${full ? longest(m.name) : 12}" tabindex="-1">${full ? esc(m.name) : many ? `Monster ${r.step + 1} van ${r.monsters.length}` : 'Jullie monster'}</h1>
-<div class="monster-vouw">${monsterHeel(m, r.open)}<ul>${m.parts.map((p, i) => `<li class="${i === r.open - 1 ? 'nieuw' : ''}">${i < r.open ? `${fig({ id: p.id })}<b>${esc(p.by)}</b><small>${MONSTER_DEEL[i].kort}</small>` : ''}</li>`).join('')}</ul></div></div></div>
+      return `<div class="stage monster-toon">${r.open === 3 ? snips('val') : ''}<div class="in"><h1 class="${r.open === 3 ? 'naam' : ''}" style="--n:${full ? longest(m.name) : 12}" tabindex="-1">${full ? esc(m.name) : many ? `Monster ${r.step + 1} van ${r.monsters.length}` : 'Jullie monster'}</h1>
+<div class="monster-vouw">${monsterHeel(m, r.open)}<ul>${m.parts.map((p, i) => `<li class="${i === r.open - 1 ? 'nieuw' : ''}">${i < r.open ? `${fig({ id: p.id })}<b>${esc(p.by)}</b><small>${MONSTER_DEEL[i].kort}</small>` : '<span class="big" aria-hidden="true">?</span>'}</li>`).join('')}</ul></div></div></div>
 ${full ? dock(go(many ? 'onward' : 'start', !many ? 'Nog een keer' : last ? 'Naar de galerij' : 'Volgend monster'), link('rename', 'Andere naam') + (many ? '' : link('home', 'Spelers en instellingen')))
         : dock(go('unfold', r.open ? `Toon ${MONSTER_DEEL[r.open].het}` : 'Toon het hoofd'), LEAVE)}`;
     },

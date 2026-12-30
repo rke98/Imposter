@@ -161,10 +161,6 @@ const OPD_TITEL = [
   ['De Onverslaanbaren', 'Levende Legendes', 'De Perfecte Bende']
 ];
 const OPD_SLOT = ['Er is veel geprobeerd, en dat is het mooiste wat er is.', 'Een deel lukte. Over de rest vertellen jullie morgen.', 'Meer gelukt dan mislukt. Daar mag op geklonken worden, met wat dan ook.', 'Bijna alles gelukt. Jullie zijn gevaarlijk goed samen.', 'Alles gelukt. Niemand kan jullie nog tegenhouden.'];
-const opdSnips = () => `<svg class="opd-snips" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => {
-  const x = (i * 47) % 300, y = (i * 31) % 96, c = ['#e3122c', K, '#fff', '#2f6bff'][i % 4];
-  return `<g transform="translate(${x} ${y}) rotate(${i * 53})">${shape(i % 3 ? 'M-6-3 5-4 6 3-5 4z' : 'M0-6 6 5-6 4z', c, `style="animation-delay:-${(i * 7 % 20) / 10}s"`)}</g>`;
-}).join('')}</svg>`;
 
 // Wie het minst aan de beurt was, wordt eerst geloot; zo komt iedereen even vaak aan bod.
 function opdDraw(r, n) {
@@ -233,7 +229,7 @@ ${dock(go('next', r.step + 1 === r.total ? 'Naar het einde' : 'Volgende opdracht
     final() {
       const r = S.round, won = r.log.filter(l => l.ok), lost = r.log.filter(l => !l.ok), share = won.length / r.total;
       const rows = l => `<ul class="opd-log">${l.map(o => `<li><b>${esc(o.text)}</b>${o.again ? '<small>In de herkansing</small>' : ''}</li>`).join('')}</ul>`;
-      return `<div class="stage opd-end">${opdSnips()}<div class="in" style="text-align:center"><p style="margin-inline:auto">Vanaf nu heten jullie</p><h1 class="question" style="--n:${longest(r.name)}" tabindex="-1">${r.name}</h1><p style="margin-inline:auto"><b>${won.length} van de ${r.total} gelukt.</b> ${OPD_SLOT[r.level]}</p>${crowd()}</div></div>
+      return `<div class="stage"><div class="in" style="text-align:center"><p style="margin-inline:auto">Vanaf nu heten jullie</p><h1 class="question" style="--n:${longest(r.name)}" tabindex="-1">${r.name}</h1><p style="margin-inline:auto"><b>${won.length} van de ${r.total} gelukt.</b> ${OPD_SLOT[r.level]}</p>${feest(crowd())}</div></div>
 <div class="body"><div class="in">${won.length ? `<section><h2>Dit is gelukt</h2>${rows(won)}</section>` : ''}${lost.length ? `<section><h2>Dit was te moeilijk</h2>${rows(lost)}</section>` : ''}</div></div>
 ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
     }

@@ -392,7 +392,7 @@ ${dock(go('fetch', 'Haal ze binnen'), link('home', 'Terug'))}`,
     // ---------- Openen en voorlezen ----------
     opened() {
       const c = capsNow();
-      return `<div class="stage solo"><div class="in"><p>Verzegeld op ${capsSay(c.made)}</p><h1 class="question" tabindex="-1">${capsAgo(c)}</h1><p>${c.who.length} voorspellers, ${c.qs.length} ${c.qs.length === 1 ? 'vraag' : 'vragen'}. Kies iemand met een mooie stem om voor te lezen.</p>${capsCrowd(c)}</div></div>${dock(go('nextask', 'Begin met voorlezen'), LEAVE)}`;
+      return `<div class="stage solo"><div class="in"><p>Verzegeld op ${capsSay(c.made)}</p><h1 class="question" tabindex="-1">${capsAgo(c)}</h1><p>${c.who.length} voorspellers, ${c.qs.length} ${c.qs.length === 1 ? 'vraag' : 'vragen'}. Kies iemand met een mooie stem om voor te lezen.</p>${feest(capsCrowd(c))}</div></div>${dock(go('nextask', 'Begin met voorlezen'), LEAVE)}`;
     },
     ask() {
       const c = capsNow(), q = S.round.q, t = c.qs[q][1];
@@ -411,7 +411,7 @@ ${dock(go('nextask', !last ? 'Volgende vraag' : c.msg.some(Boolean) ? 'Nu de boo
     final() {
       const c = capsNow(), order = c.who.map((_, i) => i).sort((a, b) => capsScore(c, b) - capsScore(c, a)), max = capsScore(c, order[0]), best = order.filter(i => capsScore(c, i) === max);
       const all = best.length === c.who.length, h = !max ? 'Niemand zag het aankomen' : all ? 'Jullie voorspellen allemaal even goed' : `${list(best.map(i => c.who[i]))} ${best.length > 1 ? 'zagen' : 'zag'} het aankomen`;
-      return `<div class="stage"><div class="in" style="text-align:center"><h1 style="--n:${longest(h)}" class="caps-win" tabindex="-1">${esc(h)}</h1><p style="margin-inline:auto">${max ? `${max} van de ${c.qs.length} juist.` : 'Geen enkele voorspelling klopte. De toekomst blijft een verrassing.'}</p><div class="duo ${best.length > 2 || !max ? 'small' : ''}">${(max ? best : order).slice(0, 8).map(i => capsFig(c, i)).join('')}</div></div></div>
+      return `<div class="stage"><div class="in" style="text-align:center"><h1 style="--n:${longest(h)}" class="caps-win" tabindex="-1">${esc(h)}</h1><p style="margin-inline:auto">${max ? `${max} van de ${c.qs.length} juist.` : 'Geen enkele voorspelling klopte. De toekomst blijft een verrassing.'}</p>${feest(`<div class="duo ${best.length > 2 || !max ? 'small' : ''}">${(max ? best : order).slice(0, 8).map(i => capsFig(c, i)).join('')}</div>`)}</div></div>
 <div class="body"><div class="in">${max ? `<section><h2>De voorspellers</h2><ol class="rows">${order.map(i => `<li>${capsFig(c, i)}<b>${esc(c.who[i])}</b><span class="num">${capsScore(c, i)}</span></li>`).join('')}</ol></section>` : ''}
 ${c.qs.map((q, i) => `<section><h2 class="caps-h">${esc(q[1])}</h2><ul class="caps-list">${capsLines(c, i)}</ul></section>`).join('')}
 ${c.msg.some(Boolean) ? `<section><h2>De boodschappen</h2><ul class="caps-list">${c.msg.map((m, i) => m ? `<li>${esc(m)}<small>${esc(c.who[i])}</small></li>` : '').join('')}</ul></section>` : ''}</div></div>

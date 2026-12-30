@@ -83,7 +83,7 @@ ${dock(go('volgende', !last ? 'Volgend briefje' : r.lezers.length && !r.terug ? 
     },
     slot() {
       const r = S.round, ids = r.voor ? [r.voor] : S.players.map(p => p.id).filter(id => compVan(r, id).length), open = ids.filter(id => !r.over.includes(id));
-      return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${r.voor ? `Voor ${esc(nm(r.voor))}, met liefde van iedereen` : 'Zo, nu weten jullie het'}</h1>${r.voor ? `<div class="duo">${fig(byId(r.voor))}</div>` : crowd()}</div></div>
+      return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${r.voor ? `Voor ${esc(nm(r.voor))}, met liefde van iedereen` : 'Zo, nu weten jullie het'}</h1>${feest(r.voor ? `<div class="duo">${fig(byId(r.voor))}</div>` : crowd())}</div></div>
 <div class="body"><div class="in">${r.over.length ? `<section><h2>Nog ongeopend</h2><p>Deze briefjes mag je ook stil voor jezelf lezen.</p><div class="opts" style="margin-top:12px">${r.over.map(id => press('alsnog', String(id), false, 'Briefjes van ' + nm(id))).join('')}</div></section>` : ''}
 ${open.map(id => `<section><h2>Voor ${esc(nm(id))}</h2><ul class="complijst">${compVan(r, id).map(n => `<li>${esc(n.tekst)}</li>`).join('')}</ul></section>`).join('')}
 <section><p class="note">Wil je ze bewaren? Maak een schermafbeelding. Bij een nieuwe ronde verdwijnen ze.</p></section></div></div>

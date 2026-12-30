@@ -21,7 +21,7 @@ GAMES.push({
   hide: { write: 'turn' },
   start() { S.round = { step: 0, total: opt().n, start: rnd(S.players.length), pts: 0, log: [] }; newWord(S.round); S.screen = 'away'; },
   views: {
-    away: () => { const r = S.round, g = guesser(r); return `<div class="stage solo"><div class="in"><p>Woord ${r.step + 1} van ${r.total}</p><h1 class="fit" style="--n:${longest(nameOf(g))}" tabindex="-1">${esc(nameOf(g))} raadt</h1><p>${esc(nameOf(g))}, kijk even weg. De anderen typen elk één hint.</p>${fig(g)}</div></div>${dock(go('begin', 'We zijn klaar'), LEAVE)}`; },
+    away: () => { const r = S.round, g = guesser(r); return `<div class="stage solo"><div class="in"><p>Woord ${r.step + 1} van ${r.total}</p><h1 class="fit" style="--n:${longest(nameOf(g))}" tabindex="-1">${esc(nameOf(g))} <small>raadt</small></h1><p>${esc(nameOf(g))}, kijk even weg. De anderen typen elk één hint.</p>${fig(g)}</div></div>${dock(go('begin', 'We zijn klaar'), LEAVE)}`; },
     turn: () => passTo(writers(S.round)[S.round.turn], 'Geef de gsm aan', 'write', 'Toon het woord'),
     write: () => `<div class="stage" style="flex:1"><div class="in" style="text-align:center"><p style="margin-inline:auto">Geef een hint voor</p><h1 class="fit" style="--n:${longest(S.round.word)}" tabindex="-1">${esc(cap(S.round.word))}</h1>
 <div class="write"><input id="w-0" data-w="0" value="${esc(S.round.draft[0] || '')}" aria-label="Jouw hint" placeholder="Jouw hint" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="done"></div><p class="note" style="margin-inline:auto">Eén woord. Niet het woord zelf, geen vertaling en geen verzonnen woord.</p></div></div>

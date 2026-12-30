@@ -150,7 +150,7 @@ ${dock(go('submit', 'Klaar, verberg mijn zin'), r.task && !r.swapped ? link('swa
     },
     ready() {
       const p = byId(S.round.reader);
-      return `<div class="stage solo"><div class="in"><p>Het verhaal is af.</p><h1 class="fit" style="--n:${longest(nameOf(p))}" tabindex="-1">${esc(nameOf(p))} leest voor</h1><p>Zet je beste vertelstem op en lees traag, zin voor zin.</p>${fig(p)}</div></div>
+      return `<div class="stage solo"><div class="in"><p>Het verhaal is af.</p><h1 class="fit" style="--n:${longest(nameOf(p))}" tabindex="-1">${esc(nameOf(p))} <small>leest voor</small></h1><p>Zet je beste vertelstem op en lees traag, zin voor zin.</p>${fig(p)}</div></div>
 ${dock(go('read', 'Begin te lezen'), link('reader', 'Iemand anders') + LEAVE)}`;
     },
     read() {

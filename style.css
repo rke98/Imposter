@@ -46,7 +46,7 @@ svg{display:block}
 .home{background:#fff}
 .mast{background:var(--ink);color:#fff;padding-block:22px 24px}
 .mast .in{max-width:1240px}
-.mast h1{font-size:clamp(58px,17vw,104px)}
+.mast h1{font-size:clamp(46px,15vw,104px)}
 .mast p{margin-top:8px}
 .shelf{margin:0;padding:20px 18px 14px;max-width:1240px;margin-inline:auto;font-size:34px}
 .games{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -69,10 +69,15 @@ svg{display:block}
 .parts{list-style:none;margin:0 auto;padding:0;width:100%;max-width:1240px;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
 .parts li{display:grid}.parts .tile{min-height:200px}.parts .art{flex-basis:96px;height:96px}
 .front .mast{padding-block:20px}.front h1{font-size:clamp(46px,14vw,96px)}
-.lucky{background:var(--ink);color:#fff;padding:11px 18px 14px;text-align:center;display:block;width:100%}
+.lucky{background:var(--ink);color:#fff;padding:10px 18px 12px;text-align:left;width:100%;display:flex;align-items:center;justify-content:center;gap:16px}
 .lucky .big{display:block;font-size:34px;margin-bottom:3px}
+.lucky svg{width:54px;flex:none;transition:transform .18s ease-out}.lucky:hover svg,.lucky:active svg{transform:rotate(-14deg) scale(1.08)}
 .mast .back{margin:-8px 0 4px}
 .home::after{content:"";display:block;height:28px}
+/* Een afdeling zonder tussentitels vult het hele scherm, ook op een tablet */
+.home:not(.front):not(:has(.shelf)){min-height:calc(var(--vh)*100);display:flex;flex-direction:column}
+.home:not(:has(.shelf))::after{display:none}
+.home:not(:has(.shelf)) .games{flex:1;width:100%;grid-auto-rows:1fr}.home:not(:has(.shelf)) .games .tile{min-height:280px}
 
 /* Podium: de felle kleur loopt over het hele scherm */
 .stage{background:var(--bg);overflow-x:clip}
@@ -93,6 +98,7 @@ svg{display:block}
 
 .cast{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 12px}
 .cast li,.pick button,.rows small,p{overflow-wrap:anywhere}
+.cast br{display:none}.cast .tag{align-self:center;margin-top:3px}
 .cast li{position:relative;text-align:center;font-weight:800;display:flex;flex-direction:column}
 .cast .fig{max-width:96px;margin-inline:auto}
 .cast input{width:100%;min-height:46px;text-align:center;font-weight:800;padding:4px 6px;border:0;border-radius:0;background:#fff;clip-path:polygon(0 4%,100% 0,98% 100%,2% 95%)}
@@ -128,7 +134,10 @@ svg{display:block}
 .solo .fig,.solo .paper,.solo .duo{margin-top:auto}
 .solo .fig{width:min(76vw,330px);max-height:calc(var(--vh)*48)}
 .solo .duo .fig{margin-top:0;max-height:none}
-.fit{font-size:min(112px,calc(158vw / var(--n)))}
+/* Eén figuur of prent neemt de plaats die overblijft, zodat het gezicht nooit achter de knoppen valt */
+.solo:not(.mid)>.in>.fig{--w:min(76vw,330px);flex:1 1 0;min-height:120px;max-height:min(calc(var(--vh)*48),calc(var(--w)*1.36))}
+.solo:not(.mid)>.in>.fig[viewBox="0 0 200 200"]{max-height:min(calc(var(--vh)*48),var(--w))}
+.fit{font-size:min(112px,calc(158vw / var(--n)))}.fit small{display:block;font-size:max(.5em,30px)}
 .solo.mid{justify-content:center}.solo.mid .in{flex:none;gap:14px;padding-block:20px}
 .solo.mid .fig{margin-top:0}
 .count{font-size:min(92vw,calc(var(--vh)*66),520px);line-height:.8}.count.now{font-size:min(44vw,calc(var(--vh)*34),300px);line-height:1}
@@ -136,15 +145,15 @@ svg{display:block}
 .hand{flex:1;display:grid;place-items:center;padding:22px 16px;background:var(--bg)}
 .card{width:min(100%,390px);aspect-ratio:5/7;max-height:calc(var(--vh)*70);background:var(--paper);padding:14px;clip-path:polygon(1% 1%,48% 0,99% 2%,100% 52%,98% 99%,45% 100%,0 98%,2% 46%);rotate:-1.2deg}
 .card>div{height:100%;padding:22px 10px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
-.card .fit{font-size:min(100px,calc(132vw / var(--n)))}
-.card .told{font-size:min(52px,calc(122vw / var(--n)))}
+.card .fit{font-size:min(100px,calc(132vw / var(--n)),calc(560px / var(--n)))}
+.card .told{font-size:min(52px,calc(122vw / var(--n)),calc(520px / var(--n)))}
 
 .pick{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
 .pick button{width:100%;height:100%;padding:10px 6px 9px;background:var(--dim);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0}
 .pick .fig{max-width:84px}
 .pick:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.pick:has(>:nth-child(4):last-child) .fig{max-width:110px}
 .pick button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 5px var(--ink)}
-.pick button[aria-pressed=true] .fig{transform:scale(1.08);transform-origin:50% 100%}
+.pick button[aria-pressed=true] .fig{transform:scale(1.04);transform-origin:50% 100%}
 
 .rows{list-style:none;margin:0;padding:0}
 .rows li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 14px;align-items:end;padding-top:12px;border-bottom:3px solid var(--ink)}
@@ -232,7 +241,8 @@ details .steps{margin-top:14px}
 [data-look=wolven]:is([data-screen=dusk],[data-screen=pass],[data-screen=card],[data-screen=night],[data-screen=done]){--bg:#7074ee;--dim:#a3a6ff}
 
 @media(max-height:620px){.dial{min-width:220px;width:min(100%,calc((var(--vh)*100 - 450px)*1.85))}.ends{font-size:24px}.clock{font-size:76px;margin:0}.taboo{padding-block:14px}.solo .in{padding-top:20px}h1{font-size:44px}.solo.mid .point{width:calc(var(--vh)*34)}.count.now{font-size:calc(var(--vh)*26)}}
-@media(max-width:350px){.dock .in>p{gap:12px}.dock .link{font-size:16px}.tile small{font-size:13px}.pair .go.skip{font-size:21px;padding-inline:8px}}
+@media(max-height:620px) and (max-width:559px){.parts .tile{min-height:150px;padding-top:14px}.parts .art{flex-basis:64px;height:64px;margin-top:4px}.parts .pitch{margin-top:3px}.front .mast{padding-block:14px}.lucky{padding-block:6px 8px}.lucky .big{font-size:29px;margin:0}.lucky svg{width:44px}.lucky{gap:12px;padding-inline:12px}.lucky .big+span{font-size:14px}.hero .art{width:46vw}.solo .duo:not(.small) .fig{width:min(29vw,150px)}.solo .duo:has(.fig:nth-child(4)) .fig{width:20vw!important}}
+@media(max-width:350px){.pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pick button{font-size:15px;line-height:1.25;padding-inline:3px}.dock .in>p{gap:12px}.dock .link{font-size:16px}.tile small{font-size:13px}.pair .go.skip{font-size:21px;padding-inline:8px}}
 /* Liggende gsm: alles lager, zodat de hoofdknop altijd in beeld blijft */
 @media(max-height:480px){
  .stage .in{padding-block:14px 12px}
@@ -261,16 +271,21 @@ details .steps{margin-top:14px}
  .taboo{padding:8px 14px;max-width:640px}.taboo ul{margin-top:4px;padding-top:4px;font-size:17px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}.taboo .fit{font-size:42px}
  .dock .three{display:grid;grid-template-columns:2fr 1fr 1fr}.three .go:first-child{grid-column:auto}
  .playing{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
+ .hero+.body{padding-top:10px}
 }
 @media(min-width:700px){
- .hero .in{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-content:end}
- .hero .in>*{grid-column:1;justify-self:start}.hero h1{font-size:min(76px,calc((min(100vw,860px) - 336px)*2.1/var(--n)))}.hero .art{grid-column:2;grid-row:1/5;margin-bottom:-30px}
+ .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-inline:max(0px,calc(50% - 430px))}
+ .hero h1{font-size:min(76px,calc((min(100vw,860px) - 336px)*2.1/var(--n)))}.hero .art{width:min(300px,calc(var(--vh)*58));align-self:end;margin:20px 0 -30px}
  .games{grid-template-columns:repeat(4,minmax(0,1fr))}
  .games li.wide{grid-column:span 2}
  .games:has(li:nth-child(5)) li:first-child{grid-row:span 2}
 }
+/* Tablet: iets grotere tekst, en in de hoogte twee affiches naast elkaar */
+@media(min-width:700px) and (min-height:800px){body{font-size:20px}.steps b{font-size:21px}.note{font-size:18px}.pick button{font-size:17px}.tile .pitch,.games li.wide .pitch{font-size:19px}.tile small{font-size:16px}.lucky .big{font-size:42px}.lucky svg{width:68px}.gesppeil{font-size:18px}}
+@media(min-width:700px) and (max-width:999px) and (orientation:portrait){.home:not(:has(.shelf)) .games{grid-template-columns:repeat(2,minmax(0,1fr))}.home:not(:has(.shelf)) .games li.wide .big{--max:88px}}
 @media(min-width:1000px),(max-height:480px) and (min-width:560px){.parts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-height:480px) and (min-width:560px){.front h1{font-size:min(8vw,13vh)}.front .mast{padding-block:12px}.parts .tile{padding:12px 14px 0;min-height:150px}.parts .art{flex-basis:70px;height:70px}.lucky{min-height:0;padding:8px}.lucky .big{font-size:26px;display:inline;margin-right:12px}}
+@media(max-height:480px) and (min-width:560px){.front h1{font-size:min(8vw,13vh)}.front .mast{padding-block:12px}.parts .tile{padding:12px 14px 0;min-height:150px}.parts .art{flex-basis:70px;height:70px}.lucky{min-height:0;padding:6px}.lucky svg{width:36px}.lucky .big{font-size:26px;display:inline;margin-right:12px}
+ .mast h1{font-size:44px}.home:not(.front) .mast{padding-block:14px}.mast .back{margin:-8px 0 0}.home:not(:has(.shelf)) .games .tile{min-height:236px}}
 @media(min-width:1000px){.tile{min-height:320px}.tile .big{--max:50px}.games li.wide .big{--max:88px}}
 @media(prefers-reduced-motion:no-preference){
  .solo .fig,.duo .fig{animation:up .32s cubic-bezier(.2,1.3,.5,1) backwards}
@@ -282,14 +297,33 @@ details .steps{margin-top:14px}
  @keyframes tik{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 }
 
+/* Papiersnippers bij een hoogtepunt */
+.feest{position:relative;width:100%;display:flow-root}.feest .duo{position:relative}.solo .feest{margin-top:auto}
+.snips{position:absolute;inset:0 -18px;pointer-events:none}
+.snips i{position:absolute;width:15px;height:11px;clip-path:polygon(0 10%,100% 0,94% 100%,6% 88%)}
+.snips i:nth-child(3n){width:14px;height:14px;clip-path:polygon(50% 0,100% 92%,0 80%)}
+.snips.val{inset:0;overflow:hidden;z-index:3;visibility:hidden}
+.monster-toon{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .snips i{animation:snip-wieg 1.6s calc(var(--d)*-1.6) ease-in-out infinite alternate,snip-land .7s calc(var(--d)*.6) cubic-bezier(.3,.6,.4,1) backwards}
+ @keyframes snip-wieg{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
+ @keyframes snip-land{from{translate:0 -46vh;opacity:0}}
+ .snips.val i{visibility:visible;top:0!important;width:19px;height:14px;animation:snip-val 1.5s calc(.45s + var(--d)*.9) ease-in both}
+ @keyframes snip-val{from{transform:translateY(-30px)}to{transform:translateY(100vh) rotate(500deg);visibility:hidden}}
+ .comptekst{animation:brief-open .4s cubic-bezier(.2,1.4,.5,1)}
+ @keyframes brief-open{from{transform:scale(.72) rotate(5deg)}}
+}
+/* Geel op geel: kroon en trui krijgen in de gele spellen een andere kleur, anders verdwijnen ze */
+:is([data-look=bom],[data-look=opdracht]) .fig path:is([d^="M4 120"],[d^="M22 32"])[fill="#ffd21f"]{fill:#ff8a1f}
+
 /* Gesprekskaarten */
 .gespvraag{font-size:min(calc(clamp(40px,11.500vw,70px)*var(--k,1)),calc(168vw/var(--n,6)));margin-block:4px}
-.gesp .in{padding-top:52px}
+.gesp .in{padding-top:50px}.gesp .in>p:first-child b{font:900 28px/1 var(--big)}
 .gesp .prop{width:100%}.gesp .prop .fig{max-height:calc(var(--vh)*48);margin:0 auto -3px}
 .gesppeil{position:absolute;top:16px;left:0;right:0;margin:auto;font-weight:700;font-size:15px}
 .gespslot{font:900 clamp(38px,10.500vw,64px)/.98 var(--big);margin-top:10px;max-width:16em;text-wrap:balance}
 @media(max-height:620px){.gesp .in{padding-top:42px}.gesppeil{top:10px}.gespvraag{font-size:min(calc(36px*var(--k,1)),calc(168vw/var(--n,6)))}}
-@media(max-height:480px){.gesp .in{padding-top:34px}.gespvraag{font-size:36px}}
+@media(max-height:480px){.gesp .in{padding-top:32px}.gespvraag,.gespslot{font-size:36px}.gesp .in>p:first-child b{font-size:22px}}
 
 /* Dilemma's: twee vlakken die samen het scherm vullen */
 .dilkop .in{padding-block:14px 12px;text-align:center}.dilkop p{margin-inline:auto;font-weight:700}
@@ -301,18 +335,18 @@ details .steps{margin-top:14px}
 .dilkant .in>span{padding-block:12px}
 .dilkant svg{width:100%;height:auto;align-self:end;max-height:calc(var(--vh)*32);margin-bottom:-1px}
 .dilkant.op svg{padding-left:12px}
-.dilkant small{display:block;font:800 clamp(16px,2.500vw,23px)/1.3 Figtree,system-ui,sans-serif;margin-bottom:7px}.dilkant i{position:absolute;opacity:0}
+.dilkant small{display:block;font:800 clamp(19px,2.800vw,26px)/1.25 Figtree,system-ui,sans-serif;margin-bottom:7px}.dilkant i{position:absolute;opacity:0}
 .diltekst{display:block;font-size:min(calc(clamp(28px,8.600vw,60px)*var(--k,1)),calc(122vw/var(--n,6)));text-wrap:balance}
 .dilpleit h1{font-size:min(clamp(40px,11.500vw,76px),calc(168vw/var(--n,6)))}
 .dilbord{background:#fff;padding:14px 18px;font:900 clamp(28px,8.600vw,50px)/1 var(--big);clip-path:polygon(1% 5%,52% 0,100% 6%,98% 95%,46% 100%,0 94%);margin-top:8px;text-wrap:balance}
 .dilbord+p{margin:-2px}.dilbord+p+.dilbord{margin-top:0}
-.dilpleit .duo{margin-top:auto;padding-top:8px}.dilpleit.gelijk .duo .fig{width:min(30vw,180px)}
+.dilpleit .duo{margin-top:auto;padding-top:8px}.dilpleit .duo:not(.small) .fig{width:min(42vw,calc(var(--vh)*24),250px)}.dilpleit.gelijk .duo .fig{width:min(30vw,180px)}
 .diluitslag{list-style:none;margin:0;padding:0;display:grid;gap:14px}.diluitslag b,.diluitslag span{display:block}
-@media(max-height:620px){.dilkop .in{padding-block:8px}.dilnu{font-size:40px}.diltekst{font-size:min(calc(25px*var(--k,1)),calc(122vw/var(--n,6)))}.dilpleit h1{font-size:38px}.dilbord{font-size:25px;padding:10px 16px}.dilkant svg{max-height:calc(var(--vh)*24)}.dilpleit .duo .fig{width:min(30vw,120px)}}
+@media(max-height:620px){.dilkop .in{padding-block:8px}.dilnu{font-size:40px}.diltekst{font-size:min(calc(25px*var(--k,1)),calc(122vw/var(--n,6)))}.dilpleit h1{font-size:38px}.dilbord{font-size:25px;padding:10px 16px}.dilkant svg{max-height:calc(var(--vh)*24)}.dilpleit .duo:not(.small) .fig{width:min(29vw,120px)}}
 @media(max-height:480px){
  .dilkeus{grid-template:1fr/1fr 1fr}.dilkop .in{padding-block:6px}.diltekst{font-size:min(calc(28px*var(--k,1)),calc(58vw/var(--n,6)))}.dilkant .in{grid-template-columns:clamp(84px,14vw,130px) minmax(0,1fr)}.dilkant svg{max-height:calc(var(--vh)*46)}
  .dilkop .in:has(.dilnu){display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:20px}.dilkop .in:has(.dilnu)>*{margin:0}
- .dilpleit h1{font-size:34px}.dilbord{font-size:24px;padding:9px 18px;margin-top:4px}.dilpleit .duo .fig{max-height:calc(var(--vh)*22)}
+ .dilpleit h1{font-size:34px}.dilbord{font-size:24px;padding:9px 18px;margin-top:4px}.dilpleit:not(.gelijk) .duo:not(.small) .fig{width:calc(var(--vh)*26);max-height:calc(var(--vh)*36)}.dilpleit.gelijk .duo .fig{max-height:calc(var(--vh)*22)}
 }
 @media(min-height:481px) and (max-height:700px){.dilpleit.gelijk .duo{display:none}.dilpleit.gelijk .dilbord:last-of-type{margin-bottom:auto}}
 
@@ -335,7 +369,7 @@ details .steps{margin-top:14px}
 .verhaal-lees .verhaal-zin{margin-block:auto;line-height:1.02;text-wrap:pretty;font-size:clamp(22px,calc((36vw + var(--vh)*51 - 105px)*var(--q)),min(96px,calc(165vw / var(--n))))}
 .verhaal-kop{font-size:clamp(30px,9.9vw,56px)}
 .verhaal-vorig{background:var(--dim);margin-top:14px;padding:12px 14px 14px;border-radius:3px 7px 4px 8px;max-width:640px}
-.verhaal-vorig small,.verhaal-taak b{display:block;font-size:14px;font-weight:700;line-height:1.35}
+.verhaal-vorig small,.verhaal-taak b{display:block;font-size:15px;font-weight:700;line-height:1.35}
 .verhaal-vorig p{font-size:20px;line-height:1.3;font-weight:800}
 .write.verhaal-schrijf{margin:12px 0 0;max-width:640px;gap:8px}
 .verhaal-links{display:flex;gap:24px}.verhaal-links .link{padding-left:0}
@@ -356,12 +390,12 @@ details .steps{margin-top:14px}
 .verhaal-bundel{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
 .verhaal-bundel button{width:100%;text-align:left;background:var(--dim);font-weight:800;padding:10px 14px;overflow-wrap:anywhere;border-radius:3px 7px 4px 8px}
 @media(max-width:374px){.verhaal-titels button{font-size:26px}}
-@media(max-height:620px){.verhaal-schrijf textarea{min-height:92px;max-height:120px}}
+@media(max-height:620px){.verhaal-schrijf textarea{min-height:84px;max-height:116px}}
 html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 @media(max-height:480px){
- .verhaal-kop{font-size:32px}
+ .verhaal-kop{font-size:32px}.verhaal-titel{font-size:min(48px,calc(165vw / var(--n)))}
  .verhaal-schrijf textarea{min-height:76px;max-height:110px}
- .verhaal-vorig{margin-top:8px}
+ .verhaal-vorig{margin-top:5px;padding-block:9px 11px}
 }
 
 /* Monster tekenen */
@@ -394,6 +428,7 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 .monster-heel text{font:900 210px var(--big);fill:var(--bg)}
 .monster-vouw ul{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
 .monster-vouw li{display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere;line-height:1.15}
+.monster-vouw .big{font-size:min(64px,calc(var(--vh)*8));padding-left:8px}
 .monster-vouw .fig{width:min(54px,calc(var(--vh)*7));margin-bottom:3px}
 .monster-vouw b{font-size:17px}.monster-vouw small{font-size:15px;font-weight:700}
 .monster-heel .los{visibility:hidden}
@@ -458,7 +493,7 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 .caps-list{list-style:none;margin:0;padding:0}
 .caps-list li{padding:9px 0;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
 .caps-list b{display:block}.caps-list small{display:block;font-size:15px}
-@media(max-height:480px){.caps-q{font-size:36px}.caps-letter{font-size:28px}.caps-two button{min-height:64px;font-size:40px}.caps-write textarea{min-height:76px}}
+@media(max-height:480px){[data-look=capsule] .pick{margin-top:12px}[data-look=capsule] .pick button{padding-block:4px}[data-look=capsule] .pick .fig{max-width:50px}.caps-none{min-height:46px;padding-block:8px}.caps-win{font-size:min(48px,calc(168vw / var(--n,6)))}.caps-q{font-size:36px}.caps-letter{font-size:28px}.caps-two button{min-height:64px;font-size:40px}.caps-write textarea{min-height:76px}}
 .caps-tools{position:relative;z-index:1}
 .caps-vault .fig{max-height:calc(var(--vh)*36)}
 @media(max-height:620px){.caps-vault .fig{max-height:calc(var(--vh)*20)}}
@@ -468,16 +503,13 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 /* Groepsopdrachten */
 .opd-play .clock{margin:0}
 .opd-play h1{font-size:min(clamp(34px,9.5vw,60px),7.5vh)}
-.opd-end{position:relative}.opd-end .in{position:relative}
-.opd-end{overflow:hidden}
-.opd-snips{position:absolute;inset:auto 0 0;width:100%;height:52%}
 .opd-log{list-style:none;margin:0;padding:0}
 .opd-log li{padding:10px 0;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
 .opd-log small{display:block;font-size:15px}
 .opd-dock .in>p{justify-content:center;gap:20px}.opd-dock .link{white-space:nowrap}
 @media(max-width:350px){.opd-dock .in>p{gap:8px}}
 @media(max-height:480px){.opd-play .clock{font-size:80px}.opd-play h1{font-size:32px}}
-@media(prefers-reduced-motion:no-preference){.opd-snips path{animation:opd-snip 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes opd-snip{from{transform:translateY(-5px) rotate(-25deg)}to{transform:translateY(6px) rotate(30deg)}}}
+@media(max-height:480px) and (min-width:700px){.opd-dock:has(.pair){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}}
 
 /* Moordmysterie: verhalende schermen, geheime bladen en het overzicht Wie is wie */
 [data-look=moord][data-screen=ontmasker]{--bg:#ff5442;--dim:#ff8a7c}

@@ -114,10 +114,10 @@ const pickList = (ps, on) => `<ul class="pick">${ps.map(p => `<li><button data-a
 
 // De vier afdelingen van het hoofdscherm. Een onderdeel hoort bij een afdeling via zijn group.
 const PARTS = [
-  { id: 'spel', name: 'Spelletjes', line: 'Bluffen, raden en winnen', intro: 'Bluffen, raden en winnen. Bij elk spel lees je eerst de uitleg.', groups: [['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']] },
-  { id: 'praten', name: 'Praten', line: 'Vragen, keuzes en complimenten', intro: 'Leer elkaar beter kennen. Niemand wint, niemand verliest.', groups: [['praten']] },
-  { id: 'maken', name: 'Samen maken', line: 'Schrijf en teken om beurt', intro: 'Iedereen maakt een stukje. Pas op het einde zien jullie het geheel.', groups: [['maken']] },
-  { id: 'beleven', name: 'Samen beleven', line: 'Een moord, een kraak, een missie', intro: 'Voor een avond die jullie niet snel vergeten.', groups: [['beleven']] }
+  { id: 'spel', name: 'Spelletjes', line: 'Bluffen, raden en winnen', intro: 'Bluffen, raden en winnen. Bij elk spel lees je eerst de uitleg.', groups: [['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Aanwijzen en aanvoelen']] },
+  { id: 'praten', name: 'Praten', line: 'Vragen, keuzes en bekentenissen', intro: 'Wat jullie elkaar normaal niet vragen. Wat hier gezegd wordt, blijft hier.', groups: [['praten']] },
+  { id: 'maken', name: 'Woord en beeld', line: 'Een ontspoord verhaal en een gedrocht', intro: 'Iedereen maakt een stuk zonder de rest te zien. Het resultaat is zelden fraai.', groups: [['maken']] },
+  { id: 'beleven', name: 'Duistere zaken', line: 'Moord, raadsels, een kraak en geheime missies', intro: 'Er is een lijk, een kluis of een geheim. Meestal zijn jullie zelf verdacht.', groups: [['beleven']] }
 ];
 const partOf = g => PARTS.find(p => p.groups.some(([id]) => id === g.group));
 const how = g => partOf(g).id === 'spel' ? 'Zo speel je' : 'Zo werkt het';

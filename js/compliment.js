@@ -1,15 +1,18 @@
-// Complimentenronde: iedereen schrijft in het geheim iets liefs, zonder naam. Op het einde lees je alles voor.
+// Anonieme briefjes (id compliment): iedereen schrijft in het geheim lof of een steek, zonder naam. Op het einde lees je alles voor.
 ART.compliment = shape('M14 104 96 40 190 98 184 204 20 204z', K, 'transform="translate(5 4)"') + shape('M14 104 96 40 190 98 184 204 20 204z', '#d8d2cc') + shape('M36 24 158 14 166 150 44 160z', K, 'transform="translate(5 4)"') + shape('M36 24 158 14 166 150 44 160z', '#ffd21f') + shape('M122 17 158 14 166 150 130 153z', '#e0ae00')
   + shape('M98 122 56 84 50 58 66 40 88 42 98 58 108 38 132 34 148 52 146 78z', '#e3122c') + shape('M98 122 98 58 108 38 132 34 148 52 146 78z', '#a50a20') + shape('M62 62 72 50 82 52 72 74z', '#fff')
   + shape('M14 104 102 158 190 98 184 204 20 204z', '#fff') + shape('M190 98 184 204 100 204 102 158z', '#e9e4df') + shape('M14 104 102 158 190 98 190 106 102 170 14 113z', K) + shape('M20 204 78 148 86 153 32 204zM184 204 124 146 116 151 172 204z', K, 'opacity=".16"');
 
-const COMP_ZIN = ['Ik lach altijd als jij', 'Je bent op je best wanneer', 'Van jou heb ik geleerd dat', 'Ik vergeet nooit die keer dat', 'Zonder jou zou deze groep', 'Niemand kan zo goed', 'Ik bewonder hoe jij', 'Als ik één ding van jou mocht lenen, was het',
-  'Als ik aan jou denk,', 'Dankjewel dat je', 'Je weet het misschien niet, maar', 'Mensen voelen zich bij jou', 'Een avond met jou is', 'Het leukste aan jou is', 'Zodra jij binnenkomt,', 'Jij bent de enige die', 'Ik hoop dat je nooit stopt met',
-  'Op een onbewoond eiland zou jij', 'Jouw geheime superkracht is', 'Ik ben blij dat ik jou ken, want', 'Je zegt het zelf nooit, maar', 'Iedereen zou een vriend moeten hebben die'];
-
+const COMP_ZIN = {
+  lof: ['Je bent op je best wanneer', 'Van jou heb ik geleerd dat', 'Ik vergeet nooit die keer dat', 'Zonder jou zou deze groep', 'Ik ben jaloers op hoe jij', 'Ik zeg het nooit, maar', 'Als het echt misloopt, bel ik jou, want', 'Wat niemand over je weet, is dat',
+    'Ik was vroeger bang dat jij', 'Je onderschat jezelf als het gaat over', 'Een avond met jou eindigt altijd', 'Jij bent de enige die mag', 'Mijn eerste indruk van jou was fout, want', 'Ik zou voor jou liegen als', 'Je bent aantrekkelijker dan je denkt als', 'Dank je voor die keer dat'],
+  steek: ['Niemand durft het te zeggen, maar', 'Als jij een waarschuwingslabel had, stond er', 'Je bent goed in veel, behalve', 'Ik hou van je, maar stop alsjeblieft met', 'Je denkt dat niemand het merkt, maar', 'Mocht je ooit verdwijnen, dan is het omdat', 'Je ex had gelijk over', 'Jouw autobiografie zou heten:',
+    'Je bent het levende bewijs dat', 'Na drie glazen ben jij', 'Ik zou je alles toevertrouwen, behalve', 'Jouw grootste talent is helaas', 'Als jij het zegt, klinkt het altijd alsof', 'Op je begrafenis vertel ik over', 'In een horrorfilm zou jij', 'Je smaak in partners is']
+};
+const compLof = r => r.toon !== 'steek', compZin = r => COMP_ZIN[compLof(r) ? 'lof' : 'steek'];
 const compMax = () => Math.min(3, S.players.length - 1), compPer = () => Math.min(opt().per, compMax());
 const compPlat = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const compZinnen = r => { r.zin = shuffle(COMP_ZIN.map((_, i) => i).filter(i => !r.zin?.includes(i))).slice(0, 3); };
+const compZinnen = r => { r.zin = shuffle(compZin(r).map((_, i) => i).filter(i => !r.zin?.includes(i))).slice(0, 3); };
 const compNu = r => r.rij[0]; // { van, naar: [ids], draft }: wie nu schrijft, en voor wie nog
 const compBrief = r => { r.draft = [compNu(r)?.draft || '']; compZinnen(r); };
 // Iedereen krijgt er evenveel: in een geloot rondje schrijft elk voor wie zoveel plaatsen verder zit.
@@ -32,28 +35,29 @@ const compVan = (r, id) => r.notes.filter(n => n.naar === id);
 const compVolgende = r => { r.turn++; r.nr = 0; r.lees = r.terug ? null : r.lezers.shift() ?? null; S.screen = r.lees ? 'beurt' : 'slot'; };
 
 GAMES.push({
-  id: 'compliment', group: 'praten', name: 'Complimentenronde', min: 3, time: '10 tot 30 minuten',
-  pitch: 'Schrijf elkaar anoniem iets liefs en lees het hardop voor.',
+  id: 'compliment', group: 'praten', name: 'Anonieme briefjes', min: 3, time: '10 tot 30 minuten',
+  pitch: 'Zeg elkaar anoniem de waarheid. Als lof of als steek.',
   steps: [
-    ['Kies wie het krijgt', 'Zet één iemand in de bloemetjes, bijvoorbeeld wie jarig is of afscheid neemt. Of laat iedereen aan bod komen.'],
-    ['Schrijf in het geheim', 'De gsm gaat rond. Je typt iets liefs en geeft de gsm door. Je naam komt er nooit bij. Weet je niet hoe je moet beginnen? Tik op een beginzin.'],
+    ['Kies wie het krijgt', 'Neem één iemand, bijvoorbeeld wie jarig is, trouwt of vertrekt. Of laat iedereen aan bod komen. Kies ook of jullie lof schrijven of een steek.'],
+    ['Schrijf in het geheim', 'De gsm gaat rond. Je typt één of twee zinnen en geeft de gsm door. Je naam komt er nooit bij. Weet je niet hoe je moet beginnen? Tik op een beginzin.'],
     ['Lees voor', 'Is iedereen klaar, dan opent de ontvanger de briefjes en leest ze een voor een hardop voor. De volgorde is geschud.'],
-    ['Geniet ervan', 'Raden wie het schreef mag. Toegeven hoeft niet. Liever niet voorlezen? Dan slaan we die beurt gewoon over.']
+    ['Onderga het', 'Raden wie het schreef mag. Toegeven hoeft niet. Liever niet voorlezen? Dan slaan we die beurt gewoon over.']
   ],
-  points: 'Schrijf iets dat alleen bij die persoon past. “Je bent tof” is lief, maar een echt voorbeeld blijft langer hangen.',
-  defaults: { voor: 'een', per: 2 },
+  points: 'Schrijf iets dat alleen bij die persoon past, met een echt voorbeeld. Een steek is raak als de ontvanger zelf het hardst lacht. Laat liggen waar iemand echt pijn van heeft.',
+  defaults: { voor: 'een', toon: 'lof', per: 2 },
   options() {
     const o = opt(), m = compMax();
-    return choice('Voor wie?', 'voor', [['een', 'Eén persoon'], ['allen', 'Iedereen']], o.voor === 'een' ? 'Na Start duid je aan wie de complimenten krijgt. Alle anderen schrijven.' : 'Iedereen schrijft voor een paar gelote spelers en krijgt er zelf evenveel terug.')
+    return choice('Lof of steek?', 'toon', [['lof', 'Eerlijke lof'], ['steek', 'Een steek']], o.toon === 'lof' ? 'Wat je anders nooit hardop zegt.' : 'Een roast. Alleen voor wie ertegen kan.')
+      + choice('Voor wie?', 'voor', [['een', 'Eén persoon'], ['allen', 'Iedereen']], o.voor === 'een' ? 'Na Start duid je aan wie de briefjes krijgt. Alle anderen schrijven.' : 'Iedereen schrijft voor een paar gelote spelers en krijgt er zelf evenveel terug.')
       + (o.voor === 'allen' ? choice('Hoeveel briefjes per speler?', 'per', m > 2 ? [[2], [3]] : [[2]], `Reken op ongeveer ${Math.max(5, Math.round(S.players.length * compPer() * 1.1 / 5) * 5)} minuten met ${S.players.length} spelers.`, compPer()) : '');
   },
   hide: { schrijf: 'geef', brief: 'beurt' },
   start() {
-    S.round = { turn: 0, step: 0, allen: opt().voor === 'allen', kies: null, draft: [] };
+    S.round = { turn: 0, step: 0, toon: opt().toon, allen: opt().voor === 'allen', kies: null, draft: [] };
     if (S.round.allen) compBegin(compLoot(compPer()), null); else S.screen = 'wie';
   },
   views: {
-    wie: () => { const k = S.round.kies; return `<div class="stage" style="flex:1"><div class="in"><h1 tabindex="-1">Wie zetten we in de bloemetjes?</h1><p>Alle anderen schrijven straks iets liefs voor deze persoon.</p>${pickList(S.players, k ? [k] : [])}</div></div>
+    wie: () => { const k = S.round.kies; return `<div class="stage" style="flex:1"><div class="in"><h1 tabindex="-1">${compLof(S.round) ? 'Wie krijgt de lof?' : 'Wie moet eraan geloven?'}</h1><p>Alle anderen schrijven straks een briefje over deze persoon.</p>${pickList(S.players, k ? [k] : [])}</div></div>
 ${dock(go('ga', k ? `Alles voor ${esc(nm(k))}` : 'Duid eerst iemand aan', !k), LEAVE)}`; },
     geef() {
       const r = S.round, b = compNu(r), p = byId(b.van), rest = r.rij.length > 1;
@@ -62,9 +66,9 @@ ${dock(go('open', 'Begin te schrijven'), link(rest ? 'later' : 'zonder', rest ? 
     },
     schrijf() {
       const r = S.round, b = compNu(r), naar = byId(b.naar[0]), meer = b.naar.length > 1;
-      return `<div class="stage compschrijf" style="flex:1"><div class="in"><p>Schrijf iets liefs voor</p><h1 class="compnaam" style="--n:${longest(nameOf(naar))}" tabindex="-1">${esc(nameOf(naar))}</h1>
-<div class="write"><textarea id="w-0" data-w="0" aria-label="Jouw compliment voor ${esc(nameOf(naar))}" placeholder="Wat maakt ${esc(nameOf(naar))} zo bijzonder?" maxlength="240">${esc(r.draft[0] || '')}</textarea></div>
-<ul class="compzin">${r.zin.map(i => `<li><button data-a="zin" data-v="${i}">${COMP_ZIN[i]}&nbsp;…</button></li>`).join('')}<li><button class="link" data-a="zinnen">Andere beginzinnen</button></li></ul></div></div>
+      return `<div class="stage compschrijf" style="flex:1"><div class="in"><p>${compLof(r) ? 'Eerlijke lof' : 'Een steek'} voor</p><h1 class="compnaam" style="--n:${longest(nameOf(naar))}" tabindex="-1">${esc(nameOf(naar))}</h1>
+<div class="write"><textarea id="w-0" data-w="0" aria-label="Jouw briefje voor ${esc(nameOf(naar))}" placeholder="${compLof(r) ? 'Wat zeg je anders nooit?' : 'Raak, maar niet onder de gordel.'}" maxlength="240">${esc(r.draft[0] || '')}</textarea></div>
+<ul class="compzin">${r.zin.filter(i => compZin(r)[i]).map(i => `<li><button data-a="zin" data-v="${i}">${compZin(r)[i]}&nbsp;…</button></li>`).join('')}<li><button class="link" data-a="zinnen">Andere beginzinnen</button></li></ul></div></div>
 ${dock(go('klaar', meer ? 'Klaar, nog een briefje' : 'Klaar, verberg het'))}`;
     },
     klaar() {
@@ -83,7 +87,7 @@ ${dock(go('volgende', !last ? 'Volgend briefje' : r.lezers.length && !r.terug ? 
     },
     slot() {
       const r = S.round, ids = r.voor ? [r.voor] : S.players.map(p => p.id).filter(id => compVan(r, id).length), open = ids.filter(id => !r.over.includes(id));
-      return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${r.voor ? `Voor ${esc(nm(r.voor))}, met liefde van iedereen` : 'Zo, nu weten jullie het'}</h1>${feest(r.voor ? `<div class="duo">${fig(byId(r.voor))}</div>` : crowd())}</div></div>
+      return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${r.voor ? `Voor ${esc(nm(r.voor))}, ${compLof(r) ? 'van iedereen hier' : 'eigen schuld'}` : 'Zo, nu weten jullie het'}</h1>${feest(r.voor ? `<div class="duo">${fig(byId(r.voor))}</div>` : crowd())}</div></div>
 <div class="body"><div class="in">${r.over.length ? `<section><h2>Nog ongeopend</h2><p>Deze briefjes mag je ook stil voor jezelf lezen.</p><div class="opts" style="margin-top:12px">${r.over.map(id => press('alsnog', String(id), false, 'Briefjes van ' + nm(id))).join('')}</div></section>` : ''}
 ${open.map(id => `<section><h2>Voor ${esc(nm(id))}</h2><ul class="complijst">${compVan(r, id).map(n => `<li>${esc(n.tekst)}</li>`).join('')}</ul></section>`).join('')}
 <section><p class="note">Wil je ze bewaren? Maak een schermafbeelding. Bij een nieuwe ronde verdwijnen ze.</p></section></div></div>
@@ -99,20 +103,20 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
     later() { const r = S.round, b = r.rij.shift(); b.draft = r.draft[0]; r.rij.push(b); r.turn++; compBrief(r); },
     zonder() {
       const r = S.round, b = compNu(r), tekort = b.naar.find(id => !compVan(r, id).length);
-      if (tekort) return tell('Dat kan niet', `Zonder ${nm(b.van)} krijgt iemand geen enkel briefje. Eén lieve zin is genoeg.`);
+      if (tekort) return tell('Dat kan niet', `Zonder ${nm(b.van)} krijgt iemand geen enkel briefje. Eén zin is genoeg.`);
       ask(`Verder zonder ${nm(b.van)}?`, 'Dan komt er minstens één briefje minder.', 'Verder', () => { r.rij = []; compKlaar(r); render(); });
     },
     zinnen() { compZinnen(S.round); },
     zin(v) {
-      const r = S.round, nu = (r.draft[0] || '').trim(), leeg = !nu || COMP_ZIN.includes(nu);
-      r.draft[0] = ((leeg ? '' : nu + ' ') + COMP_ZIN[v]).slice(0, 239) + ' ';
+      const r = S.round, nu = (r.draft[0] || '').trim(), leeg = !nu || compZin(r).includes(nu);
+      r.draft[0] = ((leeg ? '' : nu + ' ') + compZin(r)[v]).slice(0, 239) + ' ';
       queueMicrotask(() => { const w = document.getElementById('w-0'); w?.focus(); w?.setSelectionRange(w.value.length, w.value.length); });
     },
     klaar() {
       const r = S.round, b = compNu(r), tekst = cap((r.draft[0] || '').trim().replace(/\s+/g, ' ')), plat = compPlat(tekst), wie = nm(b.naar[0]);
       if (!plat) return tell('Nog een leeg briefje', `Schrijf één zin voor ${wie}. Een beginzin aantikken mag.`);
-      if (COMP_ZIN.some(z => plat.endsWith(compPlat(z)))) return tell('Maak je zin nog af', `Het mooiste stuk over ${wie} ontbreekt nog.`);
-      if (plat.length < 12 || plat.split(' ').length < 3) return tell('Nog een beetje meer', `Schrijf een hele zin. Wat zou ${wie} graag horen?`);
+      if (compZin(r).some(z => plat.endsWith(compPlat(z)))) return tell('Maak je zin nog af', `Het belangrijkste stuk over ${wie} ontbreekt nog.`);
+      if (plat.length < 12 || plat.split(' ').length < 3) return tell('Nog een beetje meer', `Schrijf een hele zin over ${wie}.`);
       if (r.notes.some(n => n.naar === b.naar[0] && compPlat(n.tekst) === plat)) return tell('Dat staat er al', `Er ligt al precies zo’n briefje voor ${wie}. Schrijf het een beetje anders.`);
       r.notes.push({ naar: b.naar.shift(), tekst });
       b.draft = ''; r.step++;

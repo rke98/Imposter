@@ -3,9 +3,9 @@ ART.gesprek = '<g transform="rotate(-20 96 200)">' + shape('M44 48 118 44 122 16
   + shape('M50 16 146 10 154 160 58 166z', K, 'transform="translate(6 5)"') + shape('M50 16 146 10 154 160 58 166z', '#fff') + shape('M70 56 84 34 114 32 131 50 127 74 111 88 113 104 91 106 89 80 106 66 106 56 97 52 90 65z', '#e3122c') + shape('M92 114 114 113 115 134 93 135z', '#e3122c')
   + shape('M42 204 26 176 28 138 40 128 50 138 52 156 84 146 94 152 90 164 100 160 106 168 100 178 108 180 110 190 98 204z', K, 'transform="translate(4 -3)"') + shape('M42 204 26 176 28 138 40 128 50 138 52 156 84 146 94 152 90 164 100 160 106 168 100 178 108 180 110 190 98 204z', '#ffe3c2') + shape('M58 166 90 164 92 168 60 172zM62 181 100 178 101 182 63 186z', '#e0a97c') + shape('M26 176 42 204 98 204 104 197 60 192z', '#e0a97c');
 
-const GESP_DIEP = [['samen', 'Steeds dieper'], ['luchtig', 'Luchtig'], ['persoonlijk', 'Persoonlijk'], ['diep', 'Diep']];
+const GESP_DIEP = [['samen', 'Steeds dieper'], ['luchtig', 'Luchtig'], ['persoonlijk', 'Persoonlijk'], ['diep', 'Diep'], ['filter', 'Zonder filter']];
 const GESP_VRAGEN = {
-  luchtig: `Welk gerecht kun je met je ogen dicht maken, en wie heeft het je geleerd?
+  luchtig: `Wat is de slechtste date die je ooit had?
 Wat is het slechtste cadeau dat je ooit met een glimlach hebt aangenomen?
 Welk liedje zing je luidkeels mee, terwijl je officieel een betere smaak hebt?
 Wat is het nuttelooste talent dat je bezit? Een demonstratie mag.
@@ -14,16 +14,16 @@ Welk kapsel uit je verleden verdient een openbare verontschuldiging?
 Over welk onderwerp kun je een halfuur praten zonder enige voorbereiding?
 Wat ligt er al jaren bij jou thuis zonder dat iemand weet waarom?
 Welke kleine ergernis maakt van jou in drie seconden een brombeer?
-Wat was als kind jouw gekste droomberoep?
+Welke leugen vertel je standaard op een sollicitatiegesprek?
 Welke film heb je schandalig vaak gezien?
 Wat eet je alleen als er niemand kijkt?
 Welk woord heb je jarenlang verkeerd uitgesproken?
-Als je huisdier of je kamerplant kon praten, welk geheim lag dan meteen op straat?
+Als de muren van je slaapkamer konden praten, waar begonnen ze dan mee?
 Wat is het raarste dat je ooit aan een onbekende hebt verteld?
 Welke huisregel van vroeger snap je nog altijd niet?
 Met welk personage uit een film of serie zou je morgen een weekend weggaan?
 Wat is jouw vaste smoes om vroeg naar huis te gaan?
-Welk speelgoed wou je als kind dolgraag, maar kreeg je nooit?
+Waar geef je schandalig veel geld aan uit, en weet je partner of familie dat?
 Waarin ben je veel te fanatiek?
 Wat koop je in de supermarkt altijd, terwijl er thuis nog vier van staan?
 Welke mode van vroeger zou je morgen opnieuw invoeren?
@@ -31,24 +31,24 @@ Waar ben je ooit hopeloos verdwaald, en wiens schuld was dat volgens jou?
 Welk klusje stel je uit tot het echt pijnlijk wordt?
 Je opent morgen een café. Hoe heet het, en wat staat er zeker op de kaart?
 Welke gewoonte van je ouders heb je ondertussen zelf?
-Wat zit er in jouw ideale broodje?
+Wat is het domste dat je ooit deed met te veel drank op?
 Welke app op je gsm zou je maar met tegenzin aan de groep tonen?
 Wat is het onhandigste dat je ooit in het openbaar hebt gedaan?
 Welke bekende persoon zou een vreselijke buur zijn, en waarom?
 Wat doe je het eerst als je eindelijk alleen thuis bent?
 Welk drankje raak je nooit meer aan, en wat is er toen gebeurd?
 Welke vakantie ging van begin tot eind mis?
-Hoe heette je favoriete knuffel, en waar is die nu?
+Wat is het laatste dat je stal, hoe klein ook?
 Welke leraar herinner je je nog haarscherp, en waarom?
 Wat is het vreemdste dat je de voorbije maand hebt opgezocht op het internet?
 Wat is het gekste compliment dat je ooit hebt gekregen?
-Met welk dier zou je een dag willen ruilen, en wat doe je dan als eerste?
+Met wie in deze groep zou je een dag van leven willen ruilen, en wat zoek je dan als eerste op?
 Welk nummer kies jij in een karaokebar, en wie sleur je mee het podium op?
-Welke uitvinding ontbreekt er nog in het dagelijkse leven?
+Welke beleefdheid vind jij pure tijdverspilling?
 Waaraan merken je huisgenoten dat ze je beter even met rust laten?
 Wat was je eerste baantje, en wat heb je er vooral níét geleerd?
 Welk gerecht van vroeger wil je nooit meer op je bord?
-Er komt een museum over jou. Welk voorwerp ligt er in de eerste kast?
+Wie uit je kennissenkring zou het eerst in de gevangenis belanden, en waarvoor?
 In welke sport zou je nog kampioen kunnen worden als je vanavond begon te trainen?
 Wat is het beste dat je ooit op straat of op een rommelmarkt hebt gevonden?
 Welk bericht stuurde je ooit naar de verkeerde persoon?
@@ -57,15 +57,15 @@ Wat is jouw kenmerkende dansbeweging, en hoe reageren omstanders daarop?
 Welk gedrag van medereizigers op de trein zou je meteen verbieden?
 Wat is het duurste dat je ooit kapot hebt gemaakt?
 Welke voornaam zou je kiezen als je er morgen een nieuwe moest nemen?
-Welk seizoen past het best bij jouw karakter?
+Welk vooroordeel over jou klopt helaas volledig?
 Wat is jouw beste verhaal over een feest dat uit de hand liep?
-Welke spreuk hoort er op een tegeltje in jouw toilet?
+Wat zou er op je grafsteen staan als je beste vriend hem mocht schrijven?
 Wat gaat er altijd mee op reis en komt altijd ongebruikt terug?
 Welk gezelschapsspel zorgde bij jou thuis voor de grootste ruzie?
 Welke kleine luxe zou je nooit meer willen missen?
 Welke mop vertel je al jaren, ook al lacht er nooit iemand?
 Op welk moment van de dag spreken mensen jou beter niet aan?
-Wat geloofde je als kind heel stellig, terwijl het totale onzin was?
+Wat snapte je pas pijnlijk laat over relaties of seks?
 Welke wereldberoemde plek viel jou lelijk tegen?
 Welke combinatie van eten vind jij heerlijk en de rest van de wereld walgelijk?
 Welke serie keek je helemaal uit, terwijl ze na twee afleveringen al slecht was?
@@ -74,11 +74,11 @@ Wat heb je ooit gewonnen, hoe klein de prijs ook was?
 Wat heb jij ooit met plakband opgelost waar eigenlijk een vakman voor nodig was?
 Je bent morgen burgemeester. Wat verander je al op de eerste dag?
 Welk accent of welke stem kun jij verrassend goed nadoen? Laat maar horen.
-Welke taal zou je morgen vlot willen spreken, en wat zeg je dan als eerste?
-Wat was je allereerste gsm, en waarvoor gebruikte je die vooral?
+Voor welk bedrag zou je morgen je job opzeggen zonder uitleg?
+Wat is het gênantste bericht dat nog altijd op je gsm staat?
 Welk bijgeloof heb je, ook al weet je beter?
 Hoeveel wekkers heb jij nodig, en wat gebeurt er tussen de eerste en de laatste?
-Welke schoolfoto van jou mag nooit bovenkomen, en wat staat erop?
+Van welke avond hoop je dat er geen beelden bestaan?
 Aan welk tv-programma zou jij morgen meedoen, en in welke ronde lig je eruit?
 Wat is de slechtste raad die je ooit braaf hebt opgevolgd?`,
   persoonlijk: `Van wie leerde je iets dat je vandaag nog elke week gebruikt?
@@ -119,7 +119,7 @@ Wat mis je het meest aan de plek waar je opgroeide?
 Waarvan krijg je weer energie als de batterij helemaal leeg is?
 Welke gewoonte van jezelf zou je graag kwijt?
 Wie kent jou het best, en waaraan merk je dat?
-Wat zou je tienjarige zelf het tofst vinden aan jouw leven nu?
+Waar zou je twintigjarige zelf om lachen als die jou nu zag?
 Welke kans heb je gegrepen zonder te weten waar je aan begon?
 In welk gezelschap word je vanzelf stiller, en in welk net luider?
 Wat wil je dit jaar nog voor de allereerste keer doen?
@@ -130,15 +130,15 @@ Wat is het liefste dat een onbekende ooit voor je deed?
 Waarin lijk je meer op je familie dan je wilt toegeven?
 Waar was je vroeger bang voor, maar nu niet meer?
 Waarvoor schaamde je je vroeger, terwijl je er nu mee pronkt?
-Hoe ziet jouw ideale zondag eruit, van wakker worden tot slapengaan?
-Van welk klein ding word jij onnozel gelukkig?
+Wat zou je partner of beste vriend aan jou veranderen als dat ongestraft kon?
+Waar ben je jaloers op, ook al geef je het niet graag toe?
 Welke vraag zouden mensen jou vaker mogen stellen?
 Met wie zou je vaker willen afspreken, en wat houdt je tegen?
 Wat weet je nu over de liefde dat je op je zestiende goed had kunnen gebruiken?
 Wat heb je geleerd van iemand die jonger is dan jij?
 Wat pak jij bewust anders aan dan de meeste mensen?
-Welk hoofdstuk van je leven verdient een film, en wie speelt jou?
-Hoe kan iemand jou na een lange dag meteen opvrolijken?
+Welk hoofdstuk van je leven sla je over als mensen ernaar vragen?
+Waarmee kan iemand jou in één zin kwetsen?
 Wanneer deed je voor het laatst iets puur voor jezelf, en wat was het?
 Welke mening durf je hier wel uit te spreken, maar op het werk niet?
 Wat vind je grappig aan jezelf, ook al ziet niemand anders het?
@@ -148,14 +148,14 @@ Welke verhuizing, reis of nieuwe start heeft jou het meest gevormd?
 Wat is het beste advies dat je ooit kreeg, en van wie kwam het?
 Welke vriend of vriendin heb je al het langst, en wat is jullie geheim?
 Waarbij vergeet jij helemaal de tijd?
-Welke belofte aan jezelf heb je echt gehouden?
+Welke belofte heb je gebroken, en weet die persoon dat?
 Wat zou je beste vriend of vriendin over jou vertellen in een feestspeech?
-Welke foto op je gsm maakt je altijd vrolijk? Tonen mag.
-Wat deed je als kind urenlang, en wanneer deed je dat voor het laatst?
+Welke ex heeft je het meest geleerd, en was dat de bedoeling?
+Wanneer heb je voor het laatst gehuild, en waarom?
 Welke maaltijd zul je nooit vergeten, en wie zat er mee aan tafel?
 Wanneer moest je voor het laatst je ongelijk toegeven, en hoe ging dat?
 Wat heb jij nodig om je ergens welkom te voelen?
-Wat is het fijnste dat iemand uit deze groep ooit voor je deed?
+Wie in deze groep vertrouw je het grootste geheim toe, en waarom die?
 Op welke leeftijd was het leven volgens jou het eenvoudigst?`,
   diep: `Wat is een goed leven volgens jou, en hoe dicht zit je erbij?
 Welke vriendschap is verwaterd, en wat zou je die persoon nu willen zeggen?
@@ -191,7 +191,7 @@ Wat heeft een moeilijke keuze je geleerd over wie je bent?
 Waar wil je later met trots op terugkijken?
 Wat geef jij makkelijk in een vriendschap, en wat neem je moeilijk aan?
 Welk verschil wil je maken, hoe klein ook?
-Wat zouden we in het leven vaker moeten vieren?
+Voor wie heb je je ooit kleiner gemaakt dan je bent?
 Wanneer heb je gezwegen, terwijl je liever iets had gezegd?
 Welke vroegere versie van jezelf mis je soms?
 Wat slokt te veel van je tijd op, en aan wie of wat zou je die liever geven?
@@ -210,7 +210,7 @@ Op welke grote vraag in je leven heb je nog geen antwoord?
 Waarin geloof je, ook al kun je het niet bewijzen?
 Wat weegt voor jou zwaarder: gelijk krijgen of begrepen worden? Waaraan merk je dat?
 Welke ontmoeting die je bijna miste, bleek heel belangrijk?
-Je mag de hele wereld één gewoonte afleren. Welke kies je?
+Geloof je dat mensen echt veranderen, en ben jij daar een bewijs van?
 Welke grens heb je leren trekken, en wat heeft dat opgeleverd?
 Wanneer was je gelukkiger dan je op dat moment besefte?
 Wat probeer je nog altijd te leren over jezelf?
@@ -230,9 +230,57 @@ Welke ongeschreven regel in je leven zou je willen schrappen?
 Wat mag deze groep over jou weten, ook al vroeg nog niemand ernaar?
 Wat hoop je dat er over twintig jaar tussen ons hetzelfde is gebleven?
 Wat heeft je de laatste tijd aan het twijfelen gebracht, op een goede manier?
-Welke kleine keuze van elke dag zegt het meest over wie je wilt zijn?
+Wat zou je anders doen als je wist dat je nog vijf jaar had?
 Waaraan merk je dat je op de juiste plek zit?
-Hoe weet je wanneer je moet volhouden en wanneer je mag loslaten?`
+Hoe weet je wanneer je moet volhouden en wanneer je mag loslaten?`,
+  filter: `Wat is het grootste verschil tussen hoe je je voordoet en hoe je bent?
+Wat denk je tijdens seks dat je nooit hardop zou zeggen?
+Wie in deze groep zou je bellen als je een lijk moest verbergen, en waarom net die?
+Wat is het ergste dat je ooit deed zonder betrapt te worden?
+Hoeveel verdien je, en vind je dat je het waard bent? Een ruwe schatting mag.
+Wat is het gemeenste dat je ooit over iemand hier dacht? Een naam hoeft niet.
+Wat vind je stiekem het minst aantrekkelijke aan jezelf in bed?
+Ben je ooit ontrouw geweest, of heb je er ernstig over nagedacht?
+Welke relatie had je veel vroeger moeten stoppen, en wat hield je tegen?
+Wat is het vreemdste dat je ooit opwindend vond?
+Voor welk bedrag zou je een maand lang met niemand hier contact hebben?
+Waar heb je iemand ooit voor gebruikt?
+Wat is de grootste leugen die op dit moment nog loopt?
+Welke mening heb je waarvoor je op je werk ontslagen zou worden?
+Wie van je exen zou je vanavond nog antwoorden als die een bericht stuurde?
+Wat is het langste dat je zonder seks bent geweest, en hoe voelde dat?
+Wat heb je ooit gedaan uit pure wraak?
+Welke persoon in je leven verdraag je alleen uit beleefdheid?
+Waar ben je op je gsm het bangst voor als iemand hem nu zou openen?
+Wat is de slechtste seks die je ooit had? Zonder naam, met details naar keuze.
+Welk familiegeheim ken je dat je eigenlijk niet hoorde te weten?
+Wat zou je doen als je één dag geen gevolgen had?
+Wanneer was je zelf de slechterik in het verhaal?
+Wat vind je van je eigen lichaam, eerlijk en zonder grapje?
+Op wie was je ooit verliefd terwijl dat echt niet kon?
+Wat heb je je ouders nooit verteld, en ga je dat nog doen?
+Welke vriend zou je vandaag niet meer kiezen als je hem nu pas leerde kennen?
+Waar schaam je je voor, ook al zegt iedereen dat het niet hoeft?
+Wat is het duurste dat je ooit deed om indruk te maken op iemand?
+Hoe wil je absoluut niet doodgaan, en hoe eigenlijk wel?
+Wat is het laatste dat je veinsde: interesse, een ziekte of een orgasme?
+Aan wie in deze groep zou je je kinderen toevertrouwen, en aan wie zeker niet?
+Welke fantasie zou je wel willen vertellen, maar niet willen uitvoeren?
+Wat is het ergste dat iemand jou ooit in je gezicht zei, en had die gelijk?
+Heb je ooit iemands berichten gelezen zonder dat die het wist? Wat vond je?
+Wat zou je je partner of je volgende lief liever niet vertellen over vroeger?
+Welk moment zou je uit je geheugen wissen als dat kon?
+Wat is de grofste fout die je op het werk hebt verzwegen?
+Denk je dat jij een goed mens bent? Geef één bewijs en één tegenbewijs.
+Met wie ben je ooit in bed beland om de verkeerde reden?
+Wat mis je aan single zijn, of aan een relatie, dat je niet hardop zegt?
+Welke van je vrienden heeft de slechtste smaak in partners?
+Wat is het laatste waar je echt jaloers op was in deze groep?
+Als iedereen hier je eerlijk een cijfer gaf als vriend, wat zou het zijn?
+Welke verslaving heb je, klein of groot?
+Waarvoor zou je je job, je relatie of je reputatie op het spel zetten?
+Wat is de vuilste streek die je ooit uithaalde?
+Welke vraag hoop je dat niemand je vanavond stelt?`
 };
 for (const k in GESP_VRAGEN) GESP_VRAGEN[k] = GESP_VRAGEN[k].split('\n');
 // Wat de groep doet na het antwoord. Past bij elke vraag en wisselt per kaart.
@@ -244,8 +292,8 @@ const GESP_REACTIE = [
 const GESP_SLOT = [
   'Welk antwoord van vanavond ga je niet snel vergeten?', 'Wat weet je nu over de persoon links van je dat je vanochtend nog niet wist?', 'Wie heeft je vanavond verrast, en waarmee?',
   'Welke vraag wil je volgende keer zelf aan deze groep stellen?', 'Hoe zou je deze avond beschrijven in precies drie woorden?', 'Waarover wil je nog eens rustig verder praten, en met wie?',
-  'Waarvoor wil je iemand in deze kring bedanken?', 'Welk moment van vanavond hoort in het grote verhaal van deze groep?', 'Wat moeten we volgend jaar zeker samen doen?',
-  'Met wie heb je meer gemeen dan je dacht?', 'Wat wens je de persoon rechts van je toe voor morgen?', 'Wat neem je vanavond mee naar huis, behalve een jas die hopelijk van jou is?'
+  'Wie gaf vanavond het minst eerlijke antwoord, en op welke vraag?', 'Welk antwoord van vanavond gaat nog tegen iemand gebruikt worden?', 'Wat moeten we volgend jaar zeker samen doen?',
+  'Met wie heb je meer gemeen dan je dacht?', 'Welke vraag had je liever niet gekregen?', 'Wat neem je vanavond mee naar huis, behalve een jas die hopelijk van jou is?'
 ];
 
 const gespWie = r => S.players[(r.start + r.turn) % S.players.length];
@@ -259,7 +307,7 @@ const gespTrek = r => { r.peil = gespPeil(r); r.q = fresh(GESP_VRAGEN[r.peil]); 
 
 GAMES.push({
   id: 'gesprek', group: 'praten', name: 'Gesprekskaarten', min: 2, time: '15 tot 60 minuten',
-  pitch: 'Trek om beurt een vraag en hoor eens iets nieuws van elkaar.',
+  pitch: 'Trek om beurt een vraag. Van onschuldig tot ongemakkelijk eerlijk.',
   steps: [
     ['Trek een kaart', 'Wie aan de beurt is, krijgt de gsm en leest de vraag hardop voor.'],
     ['Geef je antwoord', 'Neem gerust je tijd. Geen zin in deze vraag? Neem een andere kaart. Niemand vraagt waarom.'],
@@ -268,7 +316,7 @@ GAMES.push({
   ],
   points: 'Er zijn geen punten en geen foute antwoorden. Wat hier gezegd wordt, blijft hier.',
   defaults: { diepte: 'samen' },
-  options: () => choice('Welke vragen?', 'diepte', GESP_DIEP, { samen: 'Jullie beginnen luchtig. Na een tijdje worden de vragen persoonlijker.', luchtig: 'Om te lachen en op te warmen.', persoonlijk: 'Over herinneringen, gewoontes en mensen die tellen.', diep: 'Over keuzes, dromen en vriendschap. Voor later op de avond.' }[opt().diepte]),
+  options: () => choice('Welke vragen?', 'diepte', GESP_DIEP, { samen: 'Jullie beginnen luchtig. Na een tijdje worden de vragen persoonlijker.', luchtig: 'Om te lachen en op te warmen.', persoonlijk: 'Over herinneringen, gewoontes en mensen die tellen.', diep: 'Over keuzes, spijt en vriendschap. Voor later op de avond.', filter: 'Seks, geld, ontrouw en schaamte. Een andere kaart nemen mag altijd.' }[opt().diepte]),
   start() { const r = S.round = { turn: 0, start: rnd(S.players.length), diepte: opt().diepte, log: [] }; gespTrek(r); S.screen = 'kaart'; },
   views: {
     kaart() {
@@ -281,7 +329,7 @@ ${dock(go('next', `Geef door aan ${esc(nameOf(next))}`), link('swap', 'Andere ka
     },
     slot() {
       const r = S.round, n = r.log.length;
-      return `<div class="stage"><div class="in"><button class="link back" data-a="meer">‹ Toch nog een kaart</button><h1 tabindex="-1">${n} ${n === 1 ? 'vraag' : 'vragen'} verder</h1><p>En jullie kennen elkaar weer een stukje beter.</p></div></div>
+      return `<div class="stage"><div class="in"><button class="link back" data-a="meer">‹ Toch nog een kaart</button><h1 tabindex="-1">${n} ${n === 1 ? 'vraag' : 'vragen'} verder</h1><p>Wat hier gezegd is, blijft hier.</p></div></div>
 <div class="body"><div class="in"><section><p>Nog een laatste vraag, voor iedereen in de kring:</p><p class="gespslot">${r.slot}</p></section>
 <section><h2>Hierover ging het</h2><ol class="rows">${r.log.map(l => `<li>${fig(byId(l.id))}<b>${l.q}<small>${esc(nm(l.id))}</small></b></li>`).join('')}</ol></section></div></div>
 ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;

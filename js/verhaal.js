@@ -1,4 +1,4 @@
-// Verhaal in stukjes: elk schrijft één zin en ziet alleen de vorige.
+// Ontspoord verhaal: elk schrijft één zin en ziet alleen de vorige.
 ART.verhaal = shape('M52-6 150-12 158 96 60 102z', K, 'transform="translate(6 4)"') + shape('M52-6 150-12 158 96 60 102z', '#fff')
   + shape('M66 12 138 7 139 17 67 22z', K) + shape('M64 30 144 25 146 45 66 50zM66 57 140 52 142 71 68 76z', '#ff5442')
   + shape('M14 82 186 74 190 100 18 108z', K) + shape('M4 78 18 77 22 114 8 115zM182 68 196 67 200 104 186 105z', '#ffd21f')
@@ -6,74 +6,66 @@ ART.verhaal = shape('M52-6 150-12 158 96 60 102z', K, 'transform="translate(6 4)
   + '<g fill="#fff">' + [[56, 131], [80, 130], [104, 129], [128, 128], [151, 127], [51, 150], [77, 149], [104, 148], [130, 147], [156, 146]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="7.500"/>`).join('') + '</g>' + shape('M56 166 150 162 152 175 54 179z', '#ffd21f');
 
 const VERHAAL_OPEN = [
-  'Niemand in de straat wist dat de buurman een krokodil in zijn garage verborg.',
-  'Om drie uur ’s nachts ging de bel, en voor de deur stond een pinguïn met een koffer.',
-  'De burgemeester had maar één regel, en die werd vanochtend door iedereen overtreden.',
-  'Toen oma haar gebit uit het glas haalde, zat er een briefje bij.',
+  'Niemand in de straat wist wat de buurman in zijn garage verborg, tot het begon te ruiken.',
+  'Om drie uur ’s nachts ging de bel, en voor de deur stond mijn ex met een schop.',
+  'De burgemeester had maar één regel, en die werd vanochtend door zijn eigen vrouw overtreden.',
+  'Toen oma stierf, bleek ze drie echtgenoten te hebben, en ze waren alle drie op de begrafenis.',
   'Het was de eerste dag van de vakantie en de camping stond al in brand.',
-  'In de laatste bus van de avond zat maar één andere passagier, en die droeg een duikpak.',
-  'De bakker verkocht al jaren dezelfde taart, tot iemand vroeg wat erin zat.',
-  'Op de bodem van de frietzak lag een sleutel.',
+  'In de laatste bus van de avond zat maar één andere passagier, en die droeg mijn jas.',
+  'De slager verkocht al jaren hetzelfde gehakt, tot iemand vroeg wat erin zat.',
   'De bruidegom was er, de taart was er, maar van de bruid lag alleen nog een schoen in de kerk.',
-  'Volgens het boekje was de teletijdmachine volkomen veilig.',
   'Al veertig jaar bleef de achterste kamer van het café op slot, en vanavond stond de deur open.',
-  'De kat keek me aan en zei: “We moeten eens praten.”',
   'Het pakje was niet voor mij, maar ik had het al opengemaakt.',
-  'Onze leerkracht wiskunde was vroeger piraat, en dat kwam op een dinsdag uit.',
-  'De lift stopte tussen de derde en de vierde verdieping, en toen ging het licht uit.',
-  'Er stond een koe op het dak van het gemeentehuis, en ze zag er tevreden uit.',
-  'Ik had gezegd dat ik kon paardrijden, en dat was mijn eerste fout.',
-  'De ruimtereis duurde nog acht maanden en het toiletpapier was op.',
-  'Tante Godelieve had nog nooit in haar leven gevloekt, tot die ene zondag aan zee.',
-  'In het hotel was alles perfect, behalve dat er iemand onder het bed lag.',
-  'De koning besloot zich te vermommen als frituuruitbater.',
-  'Alles was goed gegaan als niemand op de rode knop had geduwd.',
-  'Het standbeeld op de markt was gisteren nog een man op een paard, en nu alleen nog een paard.',
-  'De waarzegster keek in haar glazen bol en begon heel hard te lachen.',
-  'Op mijn eerste werkdag kreeg ik een helm, een banaan en geen enkele uitleg.',
-  'De hond kwam terug van zijn wandeling met een baasje dat we niet kenden.',
-  'Diep in het bos stond een automaat die alleen op maandag wensen verkocht.',
-  'We hadden de tent eindelijk recht, en toen hoorden we het gebrul.',
-  'De inbreker had aan alles gedacht, behalve aan de papegaai.',
-  'Sinds de bliksem in de moestuin sloeg, gedroegen de prei en de wortels zich vreemd.',
-  'Op de foto van het familiefeest stond iemand die niemand kende.',
-  'Het schip was niet gezonken, het was gewoon koppig.',
-  'De buschauffeur nam de verkeerde afslag, glimlachte en deed de deuren op slot.',
-  'Mijn dubbelganger bleek een veel leuker leven te hebben dan ik.',
-  'De soep bewoog.',
-  'Er was eens een draak die bang was voor vuur en bij de brandweer ging werken.',
-  'Het geheime recept lag in de kluis, en de kluis lag in de vijver.',
-  'Precies om middernacht begonnen alle tuinkabouters in dezelfde richting te kijken.',
-  'De dokter bekeek de foto van mijn buik en vroeg of ik onlangs een wekker had ingeslikt.',
-  'Op de rommelmarkt kocht ik voor vijftig cent een lamp waar iemand in woonde.',
-  'De wereldkampioen verstoppertje wordt nog altijd gezocht.',
-  'Het liefdesbriefje was duidelijk, alleen was het aan de verkeerde bezorgd.',
-  'Het hele dorp hield de adem in toen de pastoor op zijn skateboard sprong.',
-  'Alles wat ik die nacht droomde, stond ’s ochtends in de krant.',
-  'Het spook in de kelder wilde vooral weten hoe laat het eten klaar was.',
-  'In de achterbak van de huurauto zat een geit met een diploma.',
-  'Na drie weken op het onbewoonde eiland kwam de postbode langs.',
-  'De quizmaster stelde een vraag waar hij zelf van schrok.'
+  'De priester luisterde naar mijn biecht en vroeg toen om een voorschot.',
+  'De lift stopte tussen de derde en de vierde verdieping, en toen begon mijn baas te huilen.',
+  'Ik had gezegd dat ik dokter was, en dat was mijn eerste fout.',
+  'In het hotel was alles perfect, behalve dat er al iemand in ons bed lag.',
+  'Alles was goed gegaan als niemand het licht had aangedaan.',
+  'De waarzegster keek in haar kaarten, werd bleek en gaf me mijn geld terug.',
+  'Op mijn eerste werkdag kreeg ik een pistool, een bonnetje en geen enkele uitleg.',
+  'De hond kwam terug van zijn wandeling met een hand in zijn bek.',
+  'We hadden de tent eindelijk recht, en toen hoorden we iemand graven.',
+  'De inbreker had aan alles gedacht, behalve aan de vrouw des huizes.',
+  'Op de foto van het familiefeest stond iemand die al tien jaar dood was.',
+  'De taxichauffeur nam de verkeerde afslag, glimlachte en deed de deuren op slot.',
+  'Mijn dubbelganger bleek een veel beter seksleven te hebben dan ik.',
+  'De huwelijksnacht begon met een misverstand en eindigde met de brandweer.',
+  'Het testament telde één zin, en die was een belediging.',
+  'Ik werd wakker met een trouwring aan, in een land waar ik nooit geweest was.',
+  'De dokter bekeek de foto van mijn buik en vroeg of ik onlangs een sleutel had ingeslikt.',
+  'Mijn therapeut nam ontslag na onze eerste sessie.',
+  'De liefdesbrief was duidelijk, alleen lag hij in de brievenbus van zijn vrouw.',
+  'Het hele dorp hield de adem in toen de weduwe begon te lachen.',
+  'In de koffer van de huurauto lag een zak geld en een half opgegeten broodje.',
+  'Na drie weken op het onbewoonde eiland stemden we over het menu.',
+  'Niemand op het bedrijfsfeest kon zich herinneren wie de copier had besteld, laat staan die stripper.',
+  'De begrafenisondernemer telde zijn klanten en kwam er één te veel uit.',
+  'Vader zei altijd dat je een lijk nooit alleen moet verhuizen.',
+  'Het etentje bij mijn schoonouders verliep vlot, tot iemand de kelderdeur opendeed.',
+  'De swingersclub had alleen nog plaats op dinsdag, en dinsdag was ook de dag van mijn ouders.',
+  'Ze had hem vier keer verlaten, en deze keer nam ze zijn paspoort mee.',
+  'Om twee uur ’s nachts belde de politie met goed nieuws en een vreemde vraag.',
+  'De minister had zijn toespraak klaar, maar niet zijn broek aan.'
 ];
 const VERHAAL_TAAK = [
-  'Er moet een dier in voorkomen.', 'Iemand begint te huilen.', 'Er moet iets eetbaars in voorkomen.', 'Iemand vertelt een leugen.', 'Er gaat iets kapot.', 'Er moet een geluid in, zoals “krak” of “plof”.',
+  'Er moet een dier in voorkomen.', 'Iemand begint te huilen.', 'Er vloeit bloed.', 'Iemand vertelt een leugen.', 'Er gaat iets kapot.', 'Er moet een geluid in, zoals “krak” of “plof”.',
   'Iemand zegt iets, tussen aanhalingstekens.', 'Er moet een getal boven de honderd in.', 'Er duikt een beroemdheid op.', 'Het begint plots te stinken.', 'Stel een vraag.', 'Noem een kledingstuk.',
-  'Iemand valt.', 'Er moet een kleur in voorkomen.', 'Iemand wordt verliefd.', 'Gebruik het woord “helaas”.', 'Gebruik het woord “waterkoker”.', 'Gebruik het woord “stiekem”.', 'Gebruik het woord “kampioen”.', 'Gebruik het woord “onderbroek”.',
-  'Gebruik het woord “ambtenaar”.', 'Gebruik het woord “bovendien”.', 'Gebruik het woord “snorfiets”.', 'Er belt iemand op.', 'Het weer slaat om.', 'Er verschijnt een familielid.', 'Er moet een plaats uit eigen land in voorkomen.',
-  'Er moet een ver land in voorkomen.', 'Er moet een lichaamsdeel in voorkomen.', 'Iemand begint te zingen.', 'Er wordt iets gestolen.', 'Iemand krijgt een cadeau.', 'Er moet een voertuig in voorkomen.', 'Begin je zin met “Plots”.',
+  'Iemand valt.', 'Er moet een misdaad in voorkomen.', 'Iemand wordt verliefd.', 'Gebruik het woord “helaas”.', 'Gebruik het woord “alimentatie”.', 'Gebruik het woord “stiekem”.', 'Gebruik het woord “minnares”.', 'Gebruik het woord “string”.',
+  'Gebruik het woord “ambtenaar”.', 'Gebruik het woord “bovendien”.', 'Gebruik het woord “kettingzaag”.', 'Er belt iemand op.', 'Het weer slaat om.', 'Er verschijnt een familielid.', 'Er moet een plaats uit eigen land in voorkomen.',
+  'Er moet een ver land in voorkomen.', 'Er moet een lichaamsdeel in voorkomen.', 'Iemand trekt iets uit.', 'Er wordt iets gestolen.', 'Iemand wordt gechanteerd.', 'Er moet een voertuig in voorkomen.', 'Begin je zin met “Plots”.',
   'Begin je zin met “Volgens de politie”.', 'Begin je zin met “Gelukkig”.', 'Begin je zin met “Wat niemand wist”.', 'Begin je zin met “Drie jaar later”.', 'Begin je zin met “Ondertussen”.', 'Houd het op hoogstens vijf woorden.',
-  'Gebruik minstens vijftien woorden.', 'Laat iemand iets heel doms doen.', 'Schrijf alsof het een sportverslag is.', 'Schrijf alsof het een weerbericht is.', 'Schrijf alsof het een sprookje is.', 'Schrijf alsof het een recept is.',
-  'Laat iemand uit deze kamer meespelen.', 'Er moet een beroep in voorkomen.', 'Iemand verkleedt zich.', 'Er moet een meubelstuk in voorkomen.', 'Er wordt gedanst.', 'Iemand heeft dringend een toilet nodig.', 'Er zit iets in een doos.',
-  'Overdrijf schandalig.', 'Laat twee woorden op elkaar rijmen.', 'Er moet een feestdag in voorkomen.', 'Iemand onthult een geheim.', 'Er komt een nieuw personage bij, met een naam.', 'Er wordt ruzie gemaakt om iets kleins.', 'Er moet een muziekinstrument in voorkomen.'
+  'Gebruik minstens vijftien woorden.', 'Laat iemand iets heel doms doen.', 'Schrijf alsof het een sportverslag is.', 'Schrijf alsof het een weerbericht is.', 'Schrijf alsof het een erotische roman is.', 'Schrijf alsof het een recept is.',
+  'Laat iemand uit deze kamer de slechterik zijn.', 'Er moet een beroep in voorkomen.', 'Iemand verkleedt zich.', 'Er moet een meubelstuk in voorkomen.', 'Er wordt vreemdgegaan.', 'Iemand heeft dringend een toilet nodig.', 'Er zit iets in een doos.',
+  'Overdrijf schandalig.', 'Laat twee woorden op elkaar rijmen.', 'Er gaat iemand dood.', 'Iemand onthult een geheim.', 'Er komt een nieuw personage bij, met een naam.', 'Er wordt ruzie gemaakt om iets kleins.', 'Er moet een wapen in voorkomen.'
 ];
 const VERHAAL_SLOT = [
-  'Laat het goed aflopen, maar niet voor iedereen.', 'Eindig met een wijze les.', 'Eindig met een huwelijk.', 'Laat iemand het laatste woord zeggen.', 'Laat zien wie er al die tijd achter zat.', 'Eindig met eten.',
-  'Laat de deur open voor een vervolg.', 'Eindig met een zonsondergang.', 'Laat iemand wakker worden, maar het was geen droom.', 'Eindig met een knal.', 'Vertel wat er vandaag nog van te zien is.', 'Eindig in de gevangenis.',
+  'Laat het goed aflopen, maar niet voor iedereen.', 'Eindig met een wijze les.', 'Eindig met een huwelijk.', 'Laat iemand het laatste woord zeggen.', 'Laat zien wie er al die tijd achter zat.', 'Eindig in bed.',
+  'Laat de deur open voor een vervolg.', 'Eindig met een begrafenis.', 'Laat iemand wakker worden, maar het was geen droom.', 'Eindig met een knal.', 'Vertel wat er vandaag nog van te zien is.', 'Eindig in de gevangenis.',
   'Zorg dat iemand er schatrijk van wordt.', 'Eindig met de woorden “en daarom doen we dat nooit meer”.', 'Laat het verhaal opnieuw beginnen.', 'Eindig met een dier dat het beter weet.'
 ];
 // Titels met een woord uit het verhaal zelf, plus een paar die altijd passen.
 const VERHAAL_TITEL = [
-  w => `De wraak van de ${w}`, w => `Het geheim van de ${w}`, w => `Alles voor de ${w}`, w => `Vaarwel, lieve ${w}`, w => `Een nacht met de ${w}`, w => `Ode aan de ${w}`, w => `De terugkeer van de ${w}`,
+  w => `De wraak van de ${w}`, w => `Het geheim van de ${w}`, w => `Alles voor de ${w}`, w => `Vermoord door de ${w}`, w => `Een nacht met de ${w}`, w => `Ode aan de ${w}`, w => `De terugkeer van de ${w}`,
   w => `Weg met de ${w}`, w => `Het jaar van de ${w}`, w => `Eerst de ${w}, dan de rest`, w => `Wie redt de ${w}?`, w => `Meer dan alleen de ${w}`
 ];
 const VERHAAL_TITEL_LOS = [
@@ -107,11 +99,11 @@ const verhaalLetters = s => `--q:${(1.15 / Math.sqrt(Math.max(14, s.length))).to
 const verhaalNamen = r => esc(list([...new Set(r.lines.map(l => l.name))]));
 
 GAMES.push({
-  id: 'verhaal', group: 'maken', name: 'Verhaal in stukjes', min: 3, time: '10 tot 20 minuten',
+  id: 'verhaal', group: 'maken', name: 'Ontspoord verhaal', min: 3, time: '10 tot 20 minuten',
   pitch: 'Schrijf om beurt een zin. Je ziet alleen de vorige.',
   steps: [
     ['Begin met een openingszin', 'De app geeft een eerste zin, of jullie schrijven er zelf een. Lees die samen hardop.'],
-    ['Schrijf één zin', 'Geef de gsm door. Je ziet alleen de zin van de vorige speler en schrijft er in het geheim één bij. Soms zit er een opdracht bij, zoals “Er moet een dier in voorkomen”.'],
+    ['Schrijf één zin', 'Geef de gsm door. Je ziet alleen de zin van de vorige speler en schrijft er in het geheim één bij. Soms zit er een opdracht bij, zoals “Er wordt vreemdgegaan”.'],
     ['De laatste maakt het af', 'De laatste schrijver krijgt te zien dat het de slotzin wordt, en moet er dus een einde aan breien.'],
     ['Lees het voor', 'Eén speler leest het hele verhaal voor, zin voor zin. Daarna kiezen jullie een titel en zie je wie wat schreef.']
   ],

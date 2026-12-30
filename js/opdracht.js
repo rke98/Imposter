@@ -1,4 +1,4 @@
-// Groepsopdrachten: een stapel uitdagingen die de groep samen doet.
+// Uitdagingen (id opdracht): een stapel uitdagingen die de groep samen doet.
 ART.opdracht = '<g transform="translate(-8 14) scale(.94)">' + shape('M52 118 84 104 104 178 100 204 66 204z', K) + shape('M70 120 86 113 92 134 74 142z', '#5a534c')
   + shape('M24 88 62 68 80 126 40 138 20 118z', '#e3122c') + shape('M40 138 80 126 72 100 24 118z', '#a50a20')
   + shape('M58 68 140 4 172 120 78 130z', '#fff') + shape('M78 130 172 120 158 68 68 100z', '#d8d2cc')
@@ -10,157 +10,150 @@ ART.opdracht = '<g transform="translate(-8 14) scale(.94)">' + shape('M52 118 84
 // Plaats: a = overal, t = thuis, c = op café, b = onderweg of buiten. Wie: g = groep, 1 = gelote speler, 2 = geloot duo.
 // r = rustig, k = gek. Klok in seconden: 60 = binnen de tijd, -60 = zolang volhouden, 0 = geen klok. X en Y worden namen.
 const OPDRACHTEN = `
-a g r 60 Noem samen dertig dieren | Om beurt één dier. Een dier dat al gezegd is, telt niet.
-a g r 0 Zoek drie dingen die jullie allemaal gemeen hebben | “We ademen” telt niet. Hoe vreemder, hoe beter.
-a g r 0 Zoek uit wie het eerst jarig is, zonder te praten | Vingers en gebaren mogen. Daarna zeg je hardop of het klopt.
-a g r -30 Wees dertig seconden muisstil | Lachen, zuchten en giechelen tellen als lawaai.
+a g r 0 Zoek drie dingen uit jullie verleden waar niemand van jullie trots op is | “Gelogen” telt niet, dat is te makkelijk.
+a g r 60 Noem samen twintig bekende mensen die in de cel zaten | Om beurt één naam. Een naam die al gezegd is, telt niet.
+a g r 0 Zet jullie op een rij van braaf naar losbandig | Zonder te praten. Daarna mag iedereen de eigen plaats betwisten.
+a g r -30 Wees dertig seconden muisstil en kijk elkaar aan | Lachen, zuchten en wegkijken tellen als mislukt.
 a g r 0 Tel samen tot vijftien, zonder iets af te spreken | Iedereen mag het volgende getal zeggen. Zeggen twee mensen het tegelijk, dan begin je opnieuw. Je hebt vijf pogingen.
-a g r 0 Vertel samen een verhaal, elk één woord | Ga de kring rond tot het verhaal echt af is. Het moet over iemand uit de groep gaan.
-a g r 0 Bedenk een geheime groet | Minstens drie bewegingen. Hij telt pas als iedereen hem foutloos kan.
-a g r 0 Kies een liedje dat vanaf nu van jullie is | Iedereen moet akkoord zijn. Neurie het om het te bezegelen.
-a g r 60 Noem tien liedjes met een kleur in de titel of de tekst | Een stukje zingen mag, en is zelfs beter.
-a 1 r 0 X, vertel iets dat niemand hier van je weet | Klein mag ook. Wist iemand het al, dan zoek je iets anders.
-a 1 r 0 X, raad wat iedereen vanochtend at | Eén keer juist is genoeg. “Niets” is ook een antwoord.
-a 1 r 30 X, noem tien dingen die je nu kunt zien en die rond zijn | Een neus is twijfelachtig. De groep beslist.
-a 1 r 0 X, geef iedereen een compliment van precies drie woorden | Kijk iedereen in de ogen, en meen het.
+a g r 0 Vertel samen hoe iemand hier aan zijn einde komt | Elk één woord, de kring rond. Kies eerst wie. Het wordt een roemloze dood.
+a g r 0 Bepaal wie van jullie de beste leugenaar is | Iedereen zegt twee waarheden en één leugen. Wie het minst ontmaskerd wordt, wint de titel.
+a g r 60 Noem twintig synoniemen voor dronken | Om beurt. Dialect mag, en is meestal beter.
+a g r 0 Kies het nummer dat op jullie begrafenis wordt gedraaid | Eén nummer voor iedereen, en iedereen moet akkoord zijn.
+a 1 r 0 X, vertel iets dat niemand hier van je weet | Wist iemand het al, dan zoek je iets ergers.
+a 1 r 0 X, raad van drie mensen wat ze per maand verdienen | Ze zeggen alleen hoger, lager of raak. Tot op tweehonderd euro is raak.
+a 1 r 0 X, zeg van iedereen welk misdrijf het best bij hem of haar past | Met een korte motivering. Alleen als iemand zich beledigd voelt, zat je goed.
 a 1 r 0 X, sluit je ogen en beschrijf wat iemand hier aanheeft | De groep kiest wie. Drie juiste dingen is genoeg.
-a 1 r 60 X, laat ons een film raden zonder te praten | Wijzen naar dingen mag. Geluid maken niet.
+a 1 r 60 X, laat ons een film raden zonder te praten | De groep kiest het genre. Geluid maken mag niet.
+a 1 r 0 X, toon de derde foto in je gsm en leg ze uit | De derde van boven, zonder te scrollen. Kan ze echt niet, dan vertel je waarom niet.
+a 1 r 0 X, geef iedereen eerlijke raad in één zin | Raad waar ze iets aan hebben, en die ze liever niet horen.
 a 2 r 0 X en Y, zeg op drie hetzelfde woord | Tel af en zeg elk een woord. Niet hetzelfde? Probeer opnieuw, hoogstens zeven keer.
-a 2 r 0 X en Y, vertel hoe jullie elkaar leerden kennen | Om beurt één zin. Spreken jullie elkaar tegen, dan wordt het pas goed.
+a 2 r 0 X en Y, vertel jullie eerste indruk van elkaar | De echte. Ze moet niet vleiend zijn.
 a 2 r -60 X en Y, praat een minuut zonder “ja” of “nee” | De anderen stellen de vragen, zo gemeen als ze willen.
-a 2 r -30 X en Y, kijk elkaar aan zonder te lachen | Dertig seconden. De rest mag geluiden maken.
-a 2 r 0 X en Y, zoek iets waar jullie het nooit over eens zullen worden | Ananas op pizza is te makkelijk.
-a g k 0 Zing samen een refrein in een taal die niemand spreekt | Kies een liedje dat iedereen kent. Wie per ongeluk een echt woord zingt, begint opnieuw.
+a 2 r -30 X en Y, kijk elkaar diep in de ogen zonder te lachen | Dertig seconden. De rest geeft commentaar.
+a 2 r 0 X en Y, zoek iets waar jullie het nooit over eens zullen worden | Politiek en ananas op pizza zijn te makkelijk.
+a 2 r 0 X en Y, raad elkaars grootste ergernis | Over elkaar. Twee gokken elk. Eén keer raak is genoeg.
 a g k -60 Praat een minuut lang alleen in vragen | Zou dat lukken? Waarom niet? Wie begint er?
-a g k 0 Doe samen een onweer na | Van de eerste druppel tot de laatste. Vingers, handen, keel, alles mag.
-a g k 0 Maak een foto als een band die net ruzie had | Niemand kijkt naar dezelfde kant. Bedenk er meteen de naam van de band bij.
-a g k 120 Beslis samen: is soep een drankje? | Wie wil, pleit één keer. Stem voor de tijd om is. De uitslag geldt voor altijd.
-a g k 0 Zing voor een voorwerp dat vandaag jarig is | Kies samen welk. Geef het een naam, een leeftijd en een welgemeende wens.
-a g k -60 Klink een minuut lang als tovenaars | Ook wie gewoon een glas water wil, vraagt dat plechtig.
-a g k 0 Doe drie keer een wave, en dan achterstevoren | Zonder haperen, en met geluid.
-a g k 0 Bedenk een ramp en red de wereld in vijf zinnen | Iedereen speelt mee en iemand offert zich op.
-a 1 k 60 X, verkoop ons iets dat je nu kunt aanraken | Het is het beste ding ter wereld. Gelukt als iemand het wil kopen voor de tijd om is.
-a 1 k 0 X, doe iemand van ons na | Zeg niet wie en houd het lief. Gelukt als de anderen het raden.
+a g k 0 Maak een politiefoto van iedereen | Van voren, zonder glimlach, met het misdrijf op een blad of op een gsm.
+a g k 0 Maak een foto als een band die net ruzie had om drugs en geld | Niemand kijkt naar dezelfde kant. Bedenk er meteen de naam van de band bij.
+a g k 0 Voer een groepstherapie op | Eén iemand is de therapeut. De anderen hebben allemaal hetzelfde, belachelijke probleem.
+a g k 0 Zing een kinderliedje alsof het een drinklied is | Vuisten op tafel mogen, als de tafel dat aankan.
+a g k 0 Bedenk samen de slechtste datingapp ter wereld | Naam, slagzin en voor wie ze bedoeld is. Iemand hier wordt de eerste gebruiker.
+a g k -60 Praat een minuut lang met de verleidelijkste stem die je hebt | Ook wie gewoon een glas water wil.
+a 1 k 60 X, verkoop ons een seksspeeltje dat je nu kunt aanraken | Neem eender welk voorwerp. Gelukt als iemand het wil kopen voor de tijd om is.
+a 1 k 0 X, doe iemand van ons na in bed, en dan bedoelen we slapend | Zeg niet wie. Gelukt als de anderen het raden.
 a 1 k -60 X, vertel een minuut over jezelf zonder “ik” | Ook “mij”, “me” en “mijn” zijn verboden.
-a 1 k 0 X, vertel wat je gisteren deed als een filmtrailer | Met zware stem en veel te lange stiltes.
-a 1 k 0 X, kondig iemand van ons aan als een bokskampioen | Met bijnaam, gevreesde specialiteit en een lange laatste klinker.
-a 1 k 60 X, leg uit waarom de maan van kaas is | Met een stalen gezicht. Wij stellen de moeilijke vragen.
-a 2 k 60 X en Y, jullie zien elkaar terug na twintig jaar | Speel de scène op de luchthaven. Tranen zijn welkom.
-a 2 k 0 X en Y, zing een reclameliedje voor kraanwater | Vier regels, en een slagzin die blijft hangen.
-a 2 k 0 X, jij bent de stem van Y | Y beweegt alleen de lippen. Wij stellen drie vragen, X antwoordt.
-a 2 k -60 X en Y, zeg een minuut lang alles tegelijk | Traag praten helpt. Wij stellen de vragen.
-a 2 k 60 X en Y, bel elkaar en bestel iets onmogelijks | Zonder echte gsm. De een belt, de ander werkt al dertig jaar bij de klantendienst.
+a 1 k 0 X, vertel je laatste ruzie na als een filmtrailer | Met zware stem en veel te lange stiltes.
+a 1 k 0 X, houd een grafrede voor iemand die hier zit | Wat zeggen we, en wat zeggen we beter niet? De overledene kiest daarna of het gelukt is.
+a 1 k 60 X, pleit je onschuldig voor een moord | Wij zijn de jury en stellen de moeilijke vragen. Overtuig de helft.
+a 1 k 0 X, kreun de melodie van een bekend liedje | Gelukt als iemand het herkent. Overgave helpt.
+a 1 k 0 X, spreek iemand van ons aan als op een slechte date | Drie openingszinnen. Gelukt als die ene persoon lacht of wegkijkt.
+a 2 k 60 X en Y, jullie zijn exen die elkaar tegenkomen | Aan de kassa van een seksshop. Speel de scène.
+a 2 k 0 X, jij bent de stem van Y | Y beweegt alleen de lippen. Wij stellen drie gênante vragen, X antwoordt.
+a 2 k 60 X en Y, maak het uit met elkaar | Met de slechtst mogelijke reden. Wie het eerst lacht, betaalt het volgende rondje.
+a 2 k 60 X en Y, bel elkaar over een lijk dat weg moet | Zonder echte gsm. Jullie worden afgeluisterd, dus noem het nooit bij naam.
+a 2 k 0 X en Y, geef om beurt een compliment tot er iemand bloost | Hoogstens tien elk. De groep is de scheidsrechter.
 t g r 0 Bouw een toren van tien dingen uit deze kamer | Niets breekbaars en niets zwaars. Hij moet tien tellen blijven staan.
-t g r 120 Zoek elk een voorwerp met een verhaal | Twee minuten om het te halen, daarna vertelt iedereen het kort.
-t g r 60 Ruim samen deze kamer op | Eén minuut, iedereen tegelijk. Wie hier woont, geeft het eindoordeel.
-t g r 0 Vouw een vliegtuigje dat de hele kamer over vliegt | Oud papier genoeg. Jullie krijgen vijf vluchten.
-t g r 0 Dek de tafel alsof er een koning komt eten | Met wat er in huis is. Gevouwen servetten maken het af.
+t g r 120 Zoek elk het foutste voorwerp in dit huis | Twee minuten. Kasten van een ander gaan alleen open als dat mag. De bewoner verdedigt zich.
+t g r 0 Reconstrueer een moord in deze kamer | Kies slachtoffer, wapen en dader. Vertel het in vijf zinnen, met bewijsstukken.
 t g r 0 Maak een filmposter na met spullen uit huis | Neem er een foto van. Gelukt als je de film echt herkent.
-t 1 r 0 X, herken drie dingen met je ogen dicht | De anderen leggen ze in je handen. Zacht en ongevaarlijk graag.
-t 1 r 60 X, zoek iets in huis dat ouder is dan jij | Binnen een minuut terug, met bewijs of een goed verhaal.
-t 1 r 0 X, mik een prop papier in een kom | Op drie grote stappen afstand. Drie rake worpen op tien is genoeg.
+t g r 0 Kies de drie dingen uit dit huis die het zouden overleven | De beschaving stort morgen in. Wat gaat mee, en wie blijft achter?
+t 1 r 0 X, herken drie dingen met je ogen dicht | De anderen leggen ze in je handen. Ongevaarlijk graag. Aangenaam hoeft niet.
+t 1 r 60 X, zoek iets in huis dat ouder is dan jij | Binnen een minuut terug. De bewoner zelf telt niet.
 t 1 r 0 X, raad welk voorwerp er weg is | Kijk goed rond en draai je om. Wij verstoppen één ding dat hier nu te zien is.
-t 2 r 0 X en Y, draag een kussen naar de andere kant van de kamer | Zonder handen, met het kussen tussen jullie in. Valt het, dan begin je opnieuw.
-t 2 r 120 X en Y, maak samen een hapje van drie dingen uit de keuken | Vraag eerst wie iets niet mag eten. Gelukt als iemand er spontaan een tweede wil.
-t 2 r 0 X en Y, gooi een kussen tien keer heen en weer | Zet bij elke worp een klein stapje achteruit. Pas op voor de lamp.
-t g k 0 Houd een modeshow met wat voor het grijpen ligt | Een deken, een vergiet, een theemuts. Iemand geeft bloedernstig commentaar.
-t g k 60 Dans een minuut zonder muziek | Iedereen hoort een ander liedje in het hoofd. Stoppen mag niet, ook niet van schaamte.
-t g k 0 Beeld samen een beroemd gebouw uit | Iedereen is er een stuk van. Maak een foto als bewijs.
-t g k 0 Word samen een machine | De eerste maakt één beweging en één geluid, de volgende haakt in. Bedenk daarna wat ze maakt.
-t g k 0 Loop een polonaise door drie kamers, op kousenvoeten | Fluisterend gezongen, want de buren slapen. Of doen alsof.
-t g k 0 Speel een bekende filmscène zonder geluid | Speel ze daarna opnieuw, maar nu met de verkeerde stemmen.
-t 1 k 0 X, kom opnieuw binnen als wereldster | Wij zijn het publiek. We hebben hier uren voor in de rij gestaan.
-t 1 k -60 X, doe een minuut lang alles in slow motion | Blijf gewoon meedoen. Ook knipperen gaat traag.
-t 1 k 0 X, gids ons door deze kamer alsof het een museum is | Drie topstukken, met jaartal, kunstenaar en een roddel.
-t 1 k 60 X, beeld vijf huishoudtoestellen uit | Geluid mag. Wij moeten ze alle vijf raden binnen een minuut.
-t 2 k -60 X en Y, wees elkaars spiegel | Traag bewegen. Wij kijken wie er het eerst naast zit.
-t 2 k 0 X en Y, presenteer een kookprogramma zonder eten | Tot en met het proeven. Er gaat iets mis in de oven.
-t 2 k 0 X en Y, wissel een trui, een jas of een sok | Tot het einde van de avond. Doe daarna elkaars typische houding na.
-c g r 0 Bouw een kasteel op tafel | Viltjes, servetten, wat er maar ligt. Drie verdiepingen, en niemand blaast.
-c g r 0 Open samen een denkbeeldig café | Kies de naam, de specialiteit van het huis en de enige huisregel.
-c g r 60 Noem twintig dingen die je kunt drinken | Om beurt. Water met en zonder bubbels is één drankje.
-c g r 0 Raad van je linkerbuur het lievelingsdrankje | Ga de tafel rond en doe elk één gok. De helft juist is genoeg.
-c g r -60 Fluister een minuut lang | Alsof jullie samen een verrassing voorbereiden. Doe dat gerust echt.
-c g r 0 Maak een portret met wat er op tafel ligt | Kies iemand uit de groep als model. Gelukt als het model zichzelf herkent.
-c g r 0 Kies een tafelregel voor de rest van de avond | Bijvoorbeeld: niemand zegt nog “eigenlijk”. Wie de regel breekt, vertelt een mop.
-c g r 0 Zeg “gezondheid” in vijf talen | Een taal verzinnen telt niet. Met een glas water klink je even goed.
+t 1 r 0 X, analyseer deze woonkamer als een profiler | Drie conclusies over wie hier woont. Gelukt als er één pijnlijk juist is.
+t 2 r 0 X en Y, draag een kussen naar de andere kant van de kamer | Zonder handen, met het kussen tussen jullie lijven. Valt het, dan begin je opnieuw.
+t 2 r 120 X en Y, maak een cocktail van drie dingen uit de keuken | Vraag eerst wie iets niet mag. Alcohol hoeft niet. Gelukt als iemand het glas leegdrinkt.
+t 2 r 0 X en Y, sta recht vanaf de vloer, rug aan rug | Armen in elkaar gehaakt, zonder handen op de grond. Drie pogingen.
+t g k 0 Houd een modeshow met wat voor het grijpen ligt | Een deken, een vergiet, een douchegordijn. Iemand geeft vernietigend commentaar.
+t g k 60 Dans een minuut zonder muziek | Iedereen hoort een ander nummer in het hoofd. Stoppen mag niet, ook niet van schaamte.
+t g k 0 Beeld samen een beroemd schilderij uit | Maak een foto als bewijs. Bloot is niet verplicht, ook niet bij Rubens.
+t g k 0 Speel een bekende liefdesscène zonder geluid | Speel ze daarna opnieuw, maar nu als horrorfilm.
+t g k 0 Leg jullie allemaal neer als slachtoffers van één moordenaar | Maak een foto van de plaats delict. Eén iemand is de verveelde inspecteur.
+t 1 k 0 X, kom opnieuw binnen als wereldster met een schandaal | Wij zijn de pers en stellen drie vragen. Je ontkent alles.
+t 1 k 0 X, geef een lapdance aan een stoel | Eén refrein lang. De stoel hoeft geen fooi te geven.
+t 1 k -60 X, doe een minuut lang alles in slow motion | Blijf gewoon meedoen. Ook drinken gaat traag.
+t 1 k 0 X, gids ons door deze kamer als makelaar met slecht nieuws | Er is hier iets gebeurd. Je moet het vertellen, maar je wilt verkopen.
+t 1 k 60 X, beeld vijf manieren uit om te sterven | Wij moeten ze alle vijf raden binnen een minuut.
+t 2 k 0 X en Y, dans een tango | Een wilde. Eindig met een roos tussen de tanden, of wat er dichtbij ligt.
+t 2 k 0 X en Y, presenteer een kookprogramma voor kannibalen | Tot en met het proeven. Het hoofdgerecht is iemand uit de groep.
+t 2 k 0 X en Y, wissel van trui, jas of sokken | Tot het einde van de avond. Doe daarna elkaars typische houding na.
+c g r 60 Noem twintig sterke dranken en cocktails | Om beurt. Wat hier op de kaart staat, mag je aflezen.
+c g r 0 Open samen een louche café | Kies de naam, de specialiteit van het huis en wat er in de kelder gebeurt.
+c g r 0 Raad van je linkerbuur het drankje na een breuk | Ga de tafel rond en doe elk één gok. De helft juist is genoeg.
+c g r 0 Kies iemand in dit café en verzin zijn dubbelleven | Fluister, en wijs niet. Iedereen voegt één detail toe.
+c g r 0 Kies een tafelregel voor de rest van de avond | Bijvoorbeeld: niemand zegt nog een voornaam. Wie de regel breekt, beantwoordt een vraag naar keuze van de tafel.
+c g r 0 Schat samen de rekening van vanavond | Iedereen gokt één bedrag. Schrijf ze op, en laat wie er het verst naast zit een rondje halen.
 c 1 r 0 X, schuif een viltje tot vlak bij de tafelrand | Drie pogingen. Een duim van de rand is raak, eraf is eraf.
 c 1 r 0 X, onthoud wat er op tafel ligt | Kijk tien tellen en doe je ogen dicht. Zeven juiste dingen is genoeg.
-c 1 r 30 X, noem vier liedjes met een voornaam erin | Wij tellen mee. Neuriën zonder titel telt voor de helft.
-c 1 r 0 X, vouw een dier uit een servet | Zeg niet welk. Gelukt als iemand het raadt binnen drie pogingen.
-c 1 r 0 X, vertel over je leukste avond op café ooit | Zit er iemand van ons in het verhaal, dan is dat mooi meegenomen.
+c 1 r 30 X, noem vijf redenen waarom iemand je niet zou moeten daten | Eerlijk. De tafel vult aan als je vastloopt.
+c 1 r 0 X, vertel over je ergste avond op café | Zit er iemand van ons in het verhaal, des te beter.
+c 1 r 0 X, lees je laatste drie verzonden berichten voor | Namen mag je weglaten. Liever niet? Dan noem je er drie die je nooit had mogen sturen.
 c 2 r 0 X en Y, speel blad, steen, schaar en speel gelijk | Twee keer gelijk in vijf beurten. Niets afspreken, alleen elkaar aanvoelen.
-c 2 r 0 X en Y, bouw om beurt een stapel van tien | Muntjes, viltjes of suikerzakjes. Valt hij, dan mag je één keer opnieuw beginnen.
-c 2 r 60 X en Y, zoek vijf dingen die jullie allebei graag eten | “Chocolade” telt maar één keer, in welke vorm ook.
-c 2 r 0 X en Y, spreek een zin uit, elk om beurt een lettergreep | Minstens twaalf lettergrepen, en hij moet ergens op slaan.
-c g k 0 Zing een refrein als een koor van muizen | Zo hoog en zo zacht mogelijk. De tafel naast jullie mag niets merken.
-c g k 0 Maak een foto als een deftig schilderij | Kin omhoog, blik op oneindig. Lacht er iemand, dan moet het opnieuw.
+c 2 r 60 X en Y, zoek vijf mensen die jullie allebei niet kunnen uitstaan | Beroemdheden zijn veilig. Gemeenschappelijke kennissen zijn leuker.
+c 2 r 0 X en Y, armworstel | Wie verliest, geeft een elegante verklaring.
+c 2 r 0 X en Y, spreek een schunnige zin uit, elk om beurt een lettergreep | Minstens twaalf lettergrepen, en niemand spreekt vooraf iets af.
+c g k 0 Maak een foto als een deftig familieportret met een geheim | Kin omhoog, blik op oneindig. Iemand kijkt schuldig.
 c g k -60 Doe een minuut lang alles met je verkeerde hand | Drinken, zwaaien, op de gsm kijken. Vergeet je het, dan is het mislukt.
-c g k 0 Proef water als echte wijnkenners | Kijk, ruik, slurp en zoek de woorden. Iemand proeft duidelijk een vleugje leiding.
-c g k 0 Dans zittend, een heel refrein lang | Zonder muziek, alleen met schouders en wenkbrauwen. Stop allemaal tegelijk.
-c g k 120 Vertel het levensverhaal van een lepel | Om beurt een hoofdstuk. Er zit een grote liefde in, en een vaatwasser.
-c g k 0 Plan als geheim agenten de overval op een taart | Codenamen zijn verplicht. Fluister, want de taart luistert mee.
-c 1 k 0 X, houd een bedankspeech voor je glas | Bedank ook de tafel, de ober en iemand die je vergeten was.
-c 1 k 60 X, geef het weerbericht van deze tafel | Waar is het zonnig, en boven wie hangt er mist?
-c 1 k 0 X, vertel een mop | Lacht er niemand, dan is het mislukt. Medelijden telt als lachen.
+c g k 0 Proef jullie drankjes als onuitstaanbare kenners | Kijk, ruik, slurp en zoek de woorden. Iemand proeft duidelijk een vleugje echtscheiding.
+c g k 0 Plan een bankoverval, fluisterend | Codenamen zijn verplicht. Iemand van jullie is de mol en verraadt zich.
+c g k 0 Breng een toost uit op iemand die hier niet is | Om beurt één zin. Het begint respectvol.
+c 1 k 0 X, houd een bedankspeech voor een prijs die je niet wou | Voor slechtste minnaar, luiste collega of iets dat de tafel kiest.
+c 1 k 60 X, geef het weerbericht van deze tafel | Waar is het heet, waar is het al maanden droog, en waar komt er onweer?
+c 1 k 0 X, vertel de schunnigste mop die je kent | Lacht er niemand, dan is het mislukt. Plaatsvervangende schaamte telt als lachen.
 c 1 k -60 X, houd een minuut lang een stalen gezicht | Wij mogen alles proberen, behalve aanraken en roepen.
-c 1 k 0 X, bestel een drankje als iemand uit 1850 | Bij ons, niet aan de bar. Wij spelen de verbaasde herbergier.
+c 1 k 0 X, flirt met je glas | Tot het drinkt. Wij kijken toe en voelen ons ongemakkelijk.
 c 2 k 60 X en Y, maak ruzie met alleen groenten en fruit | “Prei!” “Ach, courgette.” Het moet wel weer goedkomen voor de tijd om is.
-c 2 k 0 X en Y, beeld samen één dier uit zonder op te staan | Gelukt als wij het raden. Een slang is te makkelijk.
-c 2 k 0 X en Y, breng de toost van de eeuw uit | Om beurt één woord. Iedereen aan tafel komt erin voor.
-b g r 0 Zoek iets in elke kleur van de regenboog | Een voorbijrijdende auto telt. Een regenboog telt voor alles tegelijk.
-b g r 60 Noem vijftien dingen die je nu ziet en nooit eerder opmerkte | Om beurt. Kijk ook eens omhoog.
+c 2 k 0 X en Y, doe alsof jullie op een mislukte eerste date zijn | De tafel telt de rode vlaggen. Stop bij vijf.
+c 2 k 0 X en Y, geef live commentaar op een koppel in dit café | Fluisterend, als bij een natuurdocumentaire. Kijk niet te hard.
+b g r 60 Noem vijftien plekken hier waar je een lijk kwijt kunt | Alles moet nu zichtbaar zijn. Om beurt.
+b g r 0 Verzin welk misdrijf hier ooit gebeurde | Iedereen voegt een zin toe. Het is nooit opgelost.
 b g r -30 Luister een halve minuut, en noem dan vijf geluiden | Elkaars maag telt mee.
-b g r 0 Zoek een steentje en neem het op in de groep | Geef het een naam, een karakter en een plaats om te slapen.
-b g r 0 Verzin de legende van deze plek | Wat gebeurde hier driehonderd jaar geleden? Iedereen voegt een zin toe.
 b g r 0 Raad hoeveel stappen het is tot iets dat je ziet | Iedereen gokt, één iemand stapt. Zit er een gok hoogstens vijf naast, dan is het gelukt.
-b g r 0 Maak een foto van jullie schaduwen | Straatlicht of zonlicht, allebei goed. Samen vormen ze één monster.
+b g r 0 Kies wie jullie opeten als jullie hier stranden | Met argumenten. De uitverkorene krijgt een laatste pleidooi.
+b g r 0 Maak een foto van jullie schaduwen als één gedrocht | Straatlicht of zonlicht, allebei goed.
 b 1 r 0 X, wijs het noorden aan | Zonder hulp. Wij controleren het daarna met een kaart of kompas.
-b 1 r 60 X, vind iets dat begint met de eerste letter van je naam | Je moet het kunnen aanwijzen. Bijvoeglijke naamwoorden zijn vals spel.
-b 1 r 0 X, zeg hoe laat het is zonder te kijken | Een kwartier ernaast mag. Een uur ernaast is ook een antwoord.
-b 1 r -30 X, sta een halve minuut op één been | De anderen vertellen ondertussen iets spannends.
-b 2 r 0 X en Y, vind twee dingen die op elkaar lijken als een tweeling | Blaadjes, stenen, auto’s. Wij zoeken het verschil.
+b 1 r 0 X, zeg hoe laat het is zonder te kijken | Een kwartier ernaast mag. Een uur ernaast zegt iets over je avond.
+b 1 r -30 X, sta een halve minuut op één been | De politie doet deze test ook. Jij doet hem voor ons.
+b 1 r 0 X, vertel over de keer dat je echt verdwaald was | In het leven of op straat, je mag kiezen.
 b 2 r 0 X, sluit je ogen en laat Y je leiden | Arm in arm, tien rustige stappen, ver van het verkeer. Raad daarna waar je staat.
-b 2 r 0 X en Y, zoek iets dat perfect bij iemand van ons past | Een boom, een bankje, een duif. Leg lief uit waarom.
-b 2 r 60 X en Y, noem tien dingen die in een rugzak horen | Om beurt, en de een mag niet twijfelen aan de keuze van de ander.
-b g k 0 Maak de poster van jullie eigen film | Eén foto, niemand kijkt in de lens. Bedenk de titel en de slagzin erbij.
-b g k 0 Loop twintig stappen als een groep pinguïns | Dicht bij elkaar, want het is koud. Het ei mag niet vallen.
-b g k 0 Begroet iets groens als een oude vriend | Een boom, een struik, desnoods een vuilnisbak. Vraag hoe het met de familie gaat.
-b g k 0 Verzin een lied over wat jullie nu zien | Vier regels die rijmen. Zing het twee keer, de tweede keer met overtuiging.
-b g k -60 Jullie zijn toeristen van een andere planeet | Een minuut lang is alles hier nieuw. Vooral verkeersborden zijn een raadsel.
-b g k 0 Vorm met z’n allen één letter | Neem een foto. Gelukt als iemand de letter meteen leest.
-b 1 k 0 X, vertel een natuurdocumentaire over ons | Zacht en vol bewondering. Wij gedragen ons als wilde dieren.
-b 1 k 0 X, loop tien stappen alsof dit een catwalk is | Met draai en blik. Wij zijn de fotografen.
-b 1 k 0 X, wees onze gids | Drie gewone dingen, drie belachelijke verhalen. Fooi is niet verplicht.
-b 1 k 60 X, laat ons raden welk voertuig je bent | Drie voertuigen binnen een minuut, met geluid en richtingaanwijzer.
-b 2 k 0 X en Y, houd een spurt in slow motion | Tien stappen. Wij geven commentaar, en de foto van de aankomst beslist.
-b 2 k 0 X en Y, word een standbeeld | Met een titel, een jaartal en de reden waarom het hier staat.
+b 2 r 0 X en Y, bedenk jullie valse identiteit | Namen, beroep en hoe jullie elkaar kennen. Wij ondervragen jullie na één minuut overleg.
+b 2 r 60 X en Y, noem tien dingen die je meeneemt op de vlucht voor de politie | Om beurt, en de een mag niet twijfelen aan de keuze van de ander.
+b 2 r 0 X en Y, wijs het huis of de plek aan waar jullie zouden samenwonen | Zonder overleg, tegelijk, op drie. Niet hetzelfde? Dan leggen jullie uit waarom het toch niets zou worden.
+b g k 0 Maak de poster van jullie eigen misdaadfilm | Eén foto, niemand kijkt in de lens. Bedenk de titel en de slagzin erbij.
+b g k 0 Loop twintig stappen als een bende die net iets gedaan heeft | In slow motion, zonder om te kijken. Er ontploft iets achter jullie.
+b g k 0 Zing een bekend refrein als een dronken voetbalploeg na een nederlaag | Armen om de schouders. Slapende buren hebben voorrang.
+b g k 0 Houd een begrafenis voor een voorwerp dat je hier vindt | Eén iemand spreekt, de rest rouwt. Wie lacht, moet ook spreken.
+b 1 k 0 X, vertel een natuurdocumentaire over ons paargedrag | Fluisterend en vol bewondering. Wij gedragen ons ernaar.
+b 1 k 0 X, loop tien stappen alsof dit een catwalk is | Met draai en blik. Wij zijn de fotografen, en we zijn nooit tevreden.
+b 1 k 0 X, wees onze gids langs plaatsen waar het fout liep | Drie gewone dingen, drie verzonnen schandalen.
+b 1 k 60 X, praat je onder een boete uit | Wij zijn de agent. Een minuut om eronderuit te komen, zonder te huilen.
+b 2 k 0 X en Y, neem afscheid alsof een van jullie naar de gevangenis gaat | Twintig jaar. Wij wachten bij het busje en kijken op ons horloge.
 b 2 k 0 X en Y, loop tien stappen als één persoon met vier benen | Zij aan zij, zonder te tellen. Daarna een buiging, ook samen.
-tb g k 0 Maak een foto waarop iedereen zweeft | Spring allemaal tegelijk en druk af op het hoogste punt. Tien pogingen.
-tb g k 0 Dans samen één grote wals | Iedereen houdt iemand vast. Minstens één volledige draai, zonder iets te raken.
+b 2 k 0 X en Y, poseer als het standbeeld van een schandaal | Met een titel, een jaartal en de reden waarom het hier staat.
+tb g k 0 Dans samen één trage slow | Iedereen houdt iemand vast. Minstens een halve minuut, zonder grapjes te maken.
 `.trim().split('\n').map(l => {
   const [, where, who, mad, sec, title, more] = l.match(/^(\w+) (\w) (\w) (-?\d+) (.+?) \| (.+)$/);
   return { where, who, mad: mad === 'k', sec: +sec, title, more };
 });
-// Kleine straffen. Met X voor een gelote speler of duo, anders voor de hele groep.
+// Straffen. Met X voor een gelote speler of duo, anders voor de hele groep.
 const OPD_STRAF = {
-  g: ['Klop jezelf op de schouder en zeg: “Volgende keer beter.”', 'Zucht samen één keer heel diep, op drie.', 'Iedereen geeft de linkerbuur een hand en zegt sorry.', 'Applaudisseer een halve minuut voor jullie eigen moed.', 'Zeg samen het alfabet op, elk om beurt een letter.',
-    'Neem allemaal een denkbeeldig slokje thee, met de pink omhoog.', 'Doe samen één kniebuiging, of kijk alsof je er een doet.', 'Buig diep voor de opdracht. Ze was te sterk.', 'Neurie samen een treurig deuntje van tien tellen.', 'Iedereen geeft een excuus. Het beste excuus geldt voor de hele groep.'],
-  1: ['X zegt tot de volgende opdracht “kapitein” tegen iedereen.', 'X is tot de volgende opdracht de persoonlijke assistent van iedereen.', 'X praat één opdracht lang als een robot.', 'X vertelt een mop. Ook een slechte telt.', 'X geeft iedereen een high five en zegt telkens “dank je, trainer”.',
-    'X neuriet een liedje tot iemand het raadt.', 'X spelt de eigen naam achterstevoren.', 'X doet tien tellen lang een kip na. In stilte.', 'X noemt vijf dingen die vandaag wel gelukt zijn.', 'X krijgt tien tellen lang medelijden van de hele groep.'],
-  2: ['X en Y geven elkaar plechtig een hand, tien tellen lang.', 'X en Y geven elkaar de schuld, elk in één zin.', 'X en Y zeggen samen, exact tegelijk: “Wij hebben dit onderschat.”', 'X en Y buigen naar het publiek, alsof het zo bedoeld was.', 'X en Y geven elkaar een compliment dat niets met de opdracht te maken heeft.',
-    'X en Y zijn tot de volgende opdracht elkaars advocaat.', 'X en Y zingen samen één regel uit een droevig lied.', 'X en Y bedenken een beter einde voor wat net gebeurde.']
+  g: ['Iedereen drinkt een slok. Water mag, medelijden niet.', 'Iedereen zegt één ding waar de linkerbuur slecht in is.', 'Geef samen de schuld aan één iemand. Die krijgt geen weerwoord.', 'Iedereen noemt de laatste leugen die hij of zij vertelde.', 'Kies wie er het minst zijn best deed. Die haalt het volgende drankje.',
+    'Iedereen geeft een excuus. Het slechtste excuus drinkt een slok.', 'Iedereen zegt met wie van de groep een onbewoond eiland een straf zou zijn.', 'Doe samen tien kniebuigingen, of geef toe dat jullie oud worden.', 'De jongste stelt de oudste een ongepaste vraag.', 'Zwijg tien tellen en denk na over jullie keuzes.'],
+  1: ['X beantwoordt één vraag van de groep, zonder omwegen.', 'X drinkt een slok en zegt wie er schuldig is.', 'X vertelt over een blunder op het werk.', 'X vertelt een mop. Een slechte kost een tweede.', 'X haalt het volgende drankje voor de hele groep.',
+    'X geeft zichzelf een cijfer als minnaar, en één reden.', 'X zegt wie hier de meest irritante gewoonte heeft, en welke.', 'X doet tien pompen, of kiest een ander die het doet.', 'X toont de laatste foto op de gsm, of drinkt een slok.', 'X mag tot de volgende opdracht alleen nog fluisteren.'],
+  2: ['X en Y geven elkaar de schuld, elk in één zin.', 'X en Y drinken een slok met de armen in elkaar gehaakt.', 'X en Y zeggen elk wat ze aan de ander zouden veranderen.', 'X en Y houden elkaars hand vast tot de volgende opdracht gedaan is.', 'X en Y vertellen samen, om beurt een woord, waarom het misliep.',
+    'X en Y zijn tot de volgende opdracht elkaars advocaat.', 'X en Y raden elkaars slechtste eigenschap. Wie mis is, drinkt.', 'X en Y kijken elkaar tien tellen teleurgesteld aan.']
 };
 const OPD_WAAR = { t: 'Thuis', c: 'Op café', b: 'Onderweg of buiten' };
 // Titel voor de groep, van slecht naar perfect
 const OPD_TITEL = [
-  ['Dappere Brokkenmakers', 'Meesters van Bijna', 'De Mooie Mislukking'],
-  ['De Half Geslaagden', 'Vrienden met Potentieel', 'De Aanhouders'],
-  ['De Doorzetters', 'De Betrouwbare Bende', 'Kampioenen van de Tafel'],
-  ['De Onstuitbaren', 'Het Droomteam', 'De Helden van Vanavond'],
-  ['De Onverslaanbaren', 'Levende Legendes', 'De Perfecte Bende']
+  ['Een Verloren Zaak', 'De Schande van de Avond', 'Een Waarschuwing voor Anderen'],
+  ['De Halve Garen', 'Net Niet Goed Genoeg', 'De Verzachtende Omstandigheden'],
+  ['De Gewoontedaders', 'Betrouwbaar Slecht Gezelschap', 'De Gedeelde Schuld'],
+  ['De Georganiseerde Misdaad', 'Zonder Berouw', 'De Slechte Invloed'],
+  ['De Onaantastbaren', 'Volledig Zonder Schaamte', 'Staatsgevaarlijk']
 ];
-const OPD_SLOT = ['Er is veel geprobeerd, en dat is het mooiste wat er is.', 'Een deel lukte. Over de rest vertellen jullie morgen.', 'Meer gelukt dan mislukt. Daar mag op geklonken worden, met wat dan ook.', 'Bijna alles gelukt. Jullie zijn gevaarlijk goed samen.', 'Alles gelukt. Niemand kan jullie nog tegenhouden.'];
+const OPD_SLOT = ['Zelfs jullie pogingen waren gênant.', 'Een deel lukte. Over de rest wordt morgen gezwegen.', 'Meer gelukt dan mislukt. Dat had niemand verwacht.', 'Bijna alles gelukt. Jullie zijn samen een slecht idee, en een goed team.', 'Alles gelukt. Jullie hebben geen enkele rem.'];
 
 // Wie het minst aan de beurt was, wordt eerst geloot; zo komt iedereen even vaak aan bod.
 function opdDraw(r, n) {
@@ -185,19 +178,19 @@ const opdHead = r => `<p>Opdracht ${r.step + 1} van ${r.total}${r.again ? ', her
 const opdPair = (no = 'Mislukt') => `<div class="dock opd-dock"><div class="in pair"><button class="go" data-a="ok">Gelukt</button><button class="go skip" data-a="fail">${no}</button></div><div class="in"><p>`;
 
 GAMES.push({
-  id: 'opdracht', group: 'beleven', name: 'Groepsopdrachten', min: 2, time: '15 tot 30 minuten',
-  pitch: 'Voer samen gekke en lieve opdrachten uit. Lukt het jullie?',
+  id: 'opdracht', group: 'beleven', name: 'Uitdagingen', min: 2, time: '15 tot 30 minuten',
+  pitch: 'De app beslist wat jullie doen. Schaamte is optioneel.',
   steps: [
-    ['Kies waar jullie zijn', 'Thuis, op café of onderweg: de app kiest opdrachten die daar kunnen. Je kiest ook hoe gek het mag worden.'],
+    ['Kies waar jullie zijn', 'Thuis, op café of onderweg: de app kiest opdrachten die daar kunnen. Je kiest ook hoe ver jullie gaan.'],
     ['Lees de opdracht voor', 'Soms doet de hele groep mee, soms loot de app een speler of een duo. Iedereen komt ongeveer even vaak aan de beurt.'],
     ['Doe het gewoon', 'Staat er een klok bij, start die dan pas als iedereen klaar is. Voor foto’s neem je het best een andere gsm.'],
-    ['Gelukt of mislukt?', 'De groep beslist. Bij mislukt krijg je één herkansing, of een kleine straf waar niemand pijn van heeft.'],
-    ['Geen zin?', 'Een andere opdracht nemen mag altijd, zonder uitleg en zonder straf.']
+    ['Gelukt of mislukt?', 'De groep beslist. Bij mislukt krijg je één herkansing, of een straf.'],
+    ['Geen zin?', 'Een andere opdracht of een andere straf nemen mag altijd, zonder uitleg. Water drinken is ook drinken.']
   ],
   points: 'Jullie spelen samen: elke gelukte opdracht is 1 punt voor de groep. Op het einde krijgen jullie een titel.',
   defaults: { where: 't', mad: true, n: 10 },
   options: () => choice('Waar zijn jullie?', 'where', Object.entries(OPD_WAAR), opt().where === 'b' ? 'Wie rijdt, houdt de ogen op de weg en doet niet mee. Zijn jullie buiten, blijf dan uit de buurt van het verkeer.' : opt().where === 'c' ? 'Alles kan aan tafel, zonder iemand anders te storen.' : '')
-    + choice('Hoe gek mag het?', 'mad', [[false, 'Rustig'], [true, 'Gek']], opt().mad ? 'Zingen, acteren en jezelf belachelijk maken horen erbij.' : 'Praten, zoeken en bouwen. Niemand hoeft op te treden.')
+    + choice('Hoe ver gaan jullie?', 'mad', [[false, 'Beheerst'], [true, 'Schaamteloos']], opt().mad ? 'Flirten, acteren en jezelf belachelijk maken horen erbij.' : 'Praten, bekennen en bouwen. Niemand hoeft op te treden.')
     + choice('Hoeveel opdrachten?', 'n', [[5], [10], [15]]),
   start() {
     S.round = { step: 0, turn: 0, total: opt().n, where: opt().where, mad: opt().mad, turns: {}, last: [], seen: [], log: [] };
@@ -223,7 +216,7 @@ ${opdPair() + LEAVE}</p></div></div>`;
     },
     failed() {
       const r = S.round;
-      return `<div class="stage solo"><div class="in"><p>${r.again ? 'Ook de herkansing liep mis' : 'Mislukt, en dat is geen ramp'}</p><h1 class="question long" style="--n:${longest(opdText(r, r.penalty))}" tabindex="-1">${esc(opdText(r, r.penalty))}</h1>${opdFigs(r)}</div></div>
+      return `<div class="stage solo"><div class="in"><p>${r.again ? 'Ook de herkansing liep mis' : 'Mislukt. Dit is jullie straf'}</p><h1 class="question long" style="--n:${longest(opdText(r, r.penalty))}" tabindex="-1">${esc(opdText(r, r.penalty))}</h1>${opdFigs(r)}</div></div>
 ${dock(go('next', r.step + 1 === r.total ? 'Naar het einde' : 'Volgende opdracht'), (r.again ? '' : link('retry', 'Herkansing')) + link('other', 'Andere straf') + (r.again ? LEAVE : ''))}`;
     },
     final() {

@@ -56,7 +56,10 @@ function boot(data) {
   for (const g of GAMES) S.opt[g.id] = { ...g.defaults, ...S.opt[g.id] };
   const o = S.opt.imposter;
   o.cats = (o.cats || []).filter(c => WORDS[c]);
-  if (!o.cats.length) o.cats = CATS;
+  // Nieuwe categorie: één keer aanzetten voor wie alles aan had staan.
+  if (!o.cats.length || (!S.known.nacht && CATS.every(c => o.cats.includes(c) || c === 'Na middernacht'))) o.cats = CATS;
+  S.known.nacht = true;
+  if (!DIL_SOORT.some(([k]) => k === S.opt.dilemma.soort)) S.opt.dilemma.soort = 'alles'; // de soorten kregen andere namen
   if (S.round?.timer) S.round.timer.end = null;
   if (S.screen === 'list' && !PARTS.some(p => p.id === S.part)) S.screen = 'home';
   conceal();

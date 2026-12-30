@@ -1,6 +1,6 @@
 # Wat doen we vanavond?
 
-Vermaak voor een avond met 2 tot 16 vrienden, op één gsm. Open `index.html` in een browser en kies op het hoofdscherm wat jullie willen doen; er is geen installatie of server nodig.
+Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html` in een browser en kies op het hoofdscherm wat jullie willen doen; er is geen installatie of server nodig.
 
 ## Spelletjes
 
@@ -23,25 +23,26 @@ Vermaak voor een avond met 2 tot 16 vrienden, op één gsm. Open `index.html` in
 
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
-| Gesprekskaarten | vanaf 2 | Om beurt een vraag, van luchtig tot diep. |
+| Gesprekskaarten | vanaf 2 | Om beurt een vraag, van luchtig tot diep of zonder filter. |
 | Dilemma's | vanaf 3 | Kies tegelijk een kant. De minderheid legt het uit. |
-| Complimentenronde | vanaf 3 | Schrijf elkaar anoniem iets liefs en lees het voor. |
+| Anonieme briefjes | vanaf 3 | Schrijf elkaar anoniem lof of een steek en lees het voor. |
 
-## Samen maken
+## Woord en beeld
 
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
-| Verhaal in stukjes | vanaf 3 | Schrijf om beurt een zin en zie alleen de vorige. |
-| Monster tekenen | vanaf 2 | Hoofd, lijf en benen, elk door iemand anders. |
+| Ontspoord verhaal | vanaf 3 | Schrijf om beurt een zin en zie alleen de vorige. |
+| Het gedrocht | vanaf 2 | Hoofd, lijf en benen, elk door iemand anders. |
 
-## Samen beleven
+## Duistere zaken
 
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
 | Moordmysterie | vanaf 4 | Drie zaken met telkens een andere dader. De app leidt de avond. |
 | Geheime missies | vanaf 4 | Voer de hele avond stiekem je missie uit, ook tijdens andere spellen. |
 | De kraak | vanaf 3 | Iedereen kent een stukje van de oplossing. Open samen de sloten voor de tijd om is. |
-| Groepsopdrachten | vanaf 2 | Uitdagingen voor thuis, op café of onderweg. |
+| Duistere raadsels | vanaf 2 | Reconstrueer een misdaad met ja-neevragen, of kraak een breinbreker. |
+| Uitdagingen | vanaf 2 | Uitdagingen voor thuis, op café of onderweg. |
 
 De volledige uitleg staat in de app: op de startpagina van elk spel en tijdens het spelen achter "Uitleg".
 

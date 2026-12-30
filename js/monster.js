@@ -1,4 +1,4 @@
-// Monster tekenen: hoofd, lijf en benen, elk door iemand anders, zonder elkaars deel te zien.
+// Het gedrocht: hoofd, lijf en benen, elk door iemand anders, zonder elkaars deel te zien.
 ART.monster = shape('M44-6 160-12 164 60 48 66z', '#fff') + shape('M30 70 146 64 150 134 34 140z', '#fff') + shape('M54 143 170 137 174 206 58 210z', '#fff')
   + shape('M66 60 60 26 74 8 80 22 102 10 124 18 134 2 146 24 146 56 122 58 120 64 90 66 88 59z', '#7b3fc4') + shape('M116 14 124 18 134 2 146 24 146 56 122 58 124 34z', '#4d2382') + '<circle cx="104" cy="32" r="13" fill="#fff"/><circle cx="107" cy="34" r="6" fill="#15110e"/>' + shape('M82 48 128 45 124 56 88 58z', K) + shape('M86 48 95 47.500 91 55zM102 47 111 46.500 107 54z', '#fff')
   + shape('M76 67 106 66 128 78 146 66 156 72 134 98 128 136 58 139 54 104 22 124 14 116 48 82z', '#e3122c') + shape('M106 66 128 78 146 66 156 72 134 98 128 136 104 137 112 100z', '#a50a20') + shape('M56 96 122 92 121 104 56 108zM57 118 122 114 121 126 58 130z', '#ffd21f')
@@ -10,13 +10,13 @@ const MONSTER_DEEL = [
   { een: 'de benen', het: 'de benen', kort: 'Benen', tip: 'Begin bovenaan, bij de twee streepjes van de heupen.' }
 ];
 const MONSTER_IDEE = [
-  ['drie ogen', 'één gigantisch oog', 'tanden als een zaag', 'een snor tot op de grond', 'horens met strikjes', 'oren als pannenkoeken', 'een slurf', 'een kroon die te klein is', 'een beugel', 'sproeten en een lange tong', 'een vogelnest als haar', 'een duikbril', 'een neus als een kraan', 'antennes met lampjes', 'een pruik', 'wenkbrauwen die ruzie maken', 'een snavel', 'een koksmuts', 'wallen tot op de kin', 'twee monden'],
-  ['zes armen', 'een buik met een deurtje', 'vleugels die te klein zijn', 'een smoking', 'tentakels', 'een tatoeage met “mama”', 'krabscharen', 'een hawaïhemd', 'heel veel haar', 'een buidel met iets erin', 'een sixpack', 'één arm als hamer', 'een schild', 'stekels', 'een trui van oma', 'een frietzak in elke hand', 'een navelpiercing', 'een zwemband', 'een medaille', 'een ritssluiting'],
-  ['acht pootjes', 'rolschaatsen', 'hoge hakken', 'kippenpoten', 'een staart met een strik', 'een zwembroek', 'één been en een wiel', 'zwemvliezen', 'sokken in sandalen', 'veel te lange tenen', 'een slakkenspoor', 'olifantenpoten', 'een geruite rok', 'behaarde knieën', 'springveren', 'pantoffels met konijnenoren', 'een houten been', 'voetbalschoenen', 'een vissenstaart', 'knieën die achteruit buigen']
+  ['drie ogen', 'één gigantisch bloeddoorlopen oog', 'tanden als een zaag', 'een pornosnor', 'kapotte horens', 'een mislukte facelift', 'een slurf', 'een kroon die te klein is', 'een sigaar', 'een veel te lange tong', 'een blauw oog', 'opgespoten lippen', 'een neus als een kraan', 'een verband', 'een pruik die niet blijft zitten', 'wenkbrauwen die ruzie maken', 'een snavel', 'een zonnebril van de avond ervoor', 'wallen tot op de kin', 'twee monden'],
+  ['zes armen', 'een bierbuik', 'vleugels die te klein zijn', 'een smoking', 'tentakels', 'een tatoeage van een ex', 'krabscharen', 'een openstaand hawaïhemd', 'heel veel borsthaar', 'een extra gezicht op de buik', 'een sixpack, van bier', 'één arm als hamer', 'een bh', 'stekels', 'een mes in de rug', 'een glas in elke hand', 'een navelpiercing', 'een derde tepel', 'een gouden ketting', 'ribben die eruit steken'],
+  ['acht pootjes', 'netkousen', 'hoge hakken', 'kippenpoten', 'een staart', 'een string', 'één been en een wiel', 'zwemvliezen', 'sokken in sandalen', 'veel te lange tenen', 'een slakkenspoor', 'olifantenpoten', 'een broek op de enkels', 'behaarde knieën', 'een enkelband', 'jarretels', 'een houten been', 'een gipsbeen', 'een vissenstaart', 'knieën die achteruit buigen']
 ];
 // Een naam bestaat uit drie delen, voor elk stuk van het monster één.
 const MONSTER_NAAM = [
-  ['Baron', 'Tante', 'Nonkel', 'Kapitein', 'Madame', 'Dokter', 'Juf', 'Graaf', 'Meester', 'Prinses', 'Opa', 'Oma', 'Koning', 'Ridder', 'Zuster', 'Professor', 'Generaal', 'Baby', 'Keizerin', 'Neef', 'Buurvrouw', 'Pastoor', 'Inspecteur', 'Barones'],
+  ['Baron', 'Tante', 'Nonkel', 'Kapitein', 'Madame', 'Dokter', 'Escort', 'Graaf', 'Meester', 'Gravin', 'Opa', 'Oma', 'Koning', 'Ridder', 'Zuster', 'Professor', 'Generaal', 'Dictator', 'Keizerin', 'Neef', 'Buurvrouw', 'Pastoor', 'Inspecteur', 'Barones'],
   ['Slijm', 'Wiebel', 'Kwijl', 'Flap', 'Snot', 'Bibber', 'Pluis', 'Stink', 'Knor', 'Glibber', 'Drab', 'Snurk', 'Kwebbel', 'Schurft', 'Plak', 'Garnaal', 'Frituur', 'Zweet', 'Rammel', 'Puree', 'Hobbel', 'Smurrie', 'Jeuk', 'Boer', 'Zaag', 'Klots', 'Brokkel', 'Griezel', 'Schimmel', 'Knars'],
   ['teen', 'poot', 'knie', 'bil', 'hiel', 'been', 'staart', 'kuit', 'voet', 'dij', 'buik', 'nagel', 'stapper', 'hoef', 'sok', 'enkel', 'schoen', 'slof', 'vin', 'klauw']
 ];
@@ -62,8 +62,8 @@ ${m.parts.map((p, i) => i < open ? `<svg y="${i * MONSTER_H}" width="1000" heigh
 ${[0, 1, 2].filter(i => i >= open - 1).map(i => `<g class="${i < open ? 'los' : 'dicht'}"><path d="${['M-14-12 1012-20 1008 712-8 724z', 'M-8 724 1008 712 1014 1444-14 1434z', 'M-14 1434 1014 1444 1006 2176-12 2184z'][i]}" fill="${i === 1 ? '#3a322c' : K}"/><text x="500" y="${i * MONSTER_H + 420}" text-anchor="middle">${MONSTER_DEEL[i].kort}</text></g>`).join('')}</svg>`;
 
 GAMES.push({
-  id: 'monster', group: 'maken', name: 'Monster tekenen', min: 2, time: '10 tot 20 minuten',
-  pitch: 'Teken elk een stuk van een monster, zonder te spieken.',
+  id: 'monster', group: 'maken', name: 'Het gedrocht', min: 2, time: '10 tot 20 minuten',
+  pitch: 'Teken elk een stuk van hetzelfde lijf, zonder te weten wat er al staat.',
   steps: [
     ['Teken jouw deel', 'Een monster bestaat uit een hoofd, een lijf en benen. De app zegt welk deel jij tekent. Je mag zoveel lijnen trekken als je wilt, met je vinger, in elke kleur.'],
     ['Sluit aan op de streepjes', 'De app zet zelf twee streepjes waar de hals en de heupen komen. Teken daar naartoe, dan past alles straks aan elkaar.'],

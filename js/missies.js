@@ -8,81 +8,81 @@ ART.missies = shape('M22 34 78 28 88 44 176 38 184 176 30 186z', K, 'transform="
 // Eén missie per regel: m = makkelijk (1 punt), l = lastig (2 punten). X wordt een gelote medespeler.
 const MISSIES = `
 m Laat iemand een drankje voor je inschenken.
-m Krijg een compliment over je kleren, zonder erom te vragen.
-m Laat X het woord “eigenlijk” zeggen.
-m Laat X hardop lachen met iets dat jij zegt.
-m Geef X drie complimenten, verspreid over de avond.
-m Zeg drie keer “dat doet me denken aan Portugal”.
-m Laat iemand een foto van jou nemen.
-m Laat X vertellen wat die gisteren at.
-m Kom te weten welk schoolvak X het ergst vond.
-m Laat iemand je kledij, je gsm of je tas bewonderen.
+m Krijg een compliment over je uiterlijk, zonder erom te vissen.
+m Laat X over een ex beginnen.
+m Laat X hardop lachen met iets dat helemaal niet grappig is.
+m Begin drie keer over je hypotheek of je huur.
+m Zeg drie keer “dat doet me denken aan mijn tijd in de gevangenis”.
+m Laat iemand toegeven dat die iemand hier ooit irritant vond.
+m Laat X vertellen over een slechte date.
+m Kom te weten wat X verdient, of toch ongeveer.
+m Laat iemand zijn of haar laatste zoekopdracht voorlezen.
 m Ruil van plaats met X zonder te zeggen waarom.
-m Laat twee anderen samen een high five geven.
+m Laat iemand klagen over de schoonfamilie.
 m Noem X drie keer “chef”.
-m Laat iemand een mop vertellen.
+m Laat iemand een schuine mop vertellen.
 m Laat iemand opzoeken of iets waar is.
-m Neurie een liedje tot iemand anders meezingt of meeneuriet.
-m Klink met iedereen, één voor één.
-m Laat X vertellen over een vakantie.
-m Geeuw tot iemand anders ook geeuwt.
-m Laat iemand zeggen hoe laat het is, zonder het te vragen.
-m Zeg vijf keer “technisch gezien” in een gesprek.
-m Kijk een keer heel lang naar het plafond, tot iemand meekijkt.
-m Laat X een dier nadoen, al is het maar het geluid.
-m Laat iemand je een tip geven voor een film of serie.
-m Vertel een volledig verzonnen weetje, en laat iemand knikken.
-m Laat X iets aan jou doorgeven en bedank overdreven.
-m Kom te weten wat het eerste huisdier van X was, of welk X had gewild.
-m Laat iemand “weet je nog” zeggen.
-m Raak vijf keer je neus aan terwijl X iets tegen je zegt.
-m Laat iemand vertellen over vroeger op school.
-m Zorg dat iemand anders een raam of een deur open- of dichtdoet.
-m Laat X zeggen hoeveel koffie of thee die per dag drinkt.
-m Leg iets van X op een andere plaats, waar X het makkelijk terugvindt.
-m Gebruik vier keer het woord “fenomenaal”.
-m Laat iemand de naam van een bekende zanger of zangeres noemen.
+m Laat X toegeven dat die ongelijk had.
+m Klink met iedereen, één voor één, en hou telkens te lang oogcontact.
+m Laat X vertellen over de ergste kater ooit.
+m Geef iemand een compliment dat eigenlijk een belediging is, en krijg een dankjewel.
+m Laat iemand een collega nadoen.
+m Zeg vijf keer “juridisch gezien” in een gesprek.
+m Fluister X iets in het oor waar niemand anders het fijne van krijgt.
+m Laat X zeggen welke bekende persoon die aantrekkelijk vindt.
+m Laat iemand je een slechte serie aanraden, en verdedig ze.
+m Vertel een volledig verzonnen roddel, en laat iemand knikken.
+m Laat X een geheim toegeven, hoe klein ook.
+m Kom te weten hoe de eerste kus van X verliep.
+m Laat iemand “dat blijft tussen ons” zeggen.
+m Raak vijf keer de arm van X aan tijdens een gesprek.
+m Laat iemand opscheppen over werk.
+m Zorg dat twee anderen het oneens raken over geld.
+m Laat X hardop zeggen hoeveel die drinkt per week.
+m Verstop iets van X op een plaats waar die het vanavond nog vindt.
+m Gebruik vier keer het woord “sensueel”.
+m Laat iemand over politiek beginnen. Jij zegt niets.
 m Laat X je iets uitleggen dat je allang weet.
-m Tel hardop iets, tot iemand vraagt wat je telt.
+m Laat iemand zeggen dat je er moe uitziet.
 m Laat iemand zeggen dat je gelijk hebt.
 m Zit een tijdje in precies dezelfde houding als X.
-m Laat iemand een plan maken voor volgend jaar.
+m Laat iemand een plan maken om samen op reis te gaan.
 l Laat drie mensen tegelijk zwijgen, minstens vijf tellen lang.
 l Laat iemand opstaan en een paar danspassen doen.
-l Laat X een schoen uitdoen.
+l Laat X een kledingstuk uitdoen. Een schoen of een trui is genoeg.
 l Laat iemand een liedje zingen, minstens één hele regel.
 l Overtuig iemand van iets dat helemaal niet waar is. Biecht het op bij de onthulling.
-l Laat twee anderen een discussie voeren over eten.
+l Laat twee anderen kibbelen over wie van hen het beste lief is, of was.
 l Laat X “sorry” zeggen, tegen wie dan ook.
-l Laat iemand van plaats wisselen met X.
-l Laat iemand iets op het hoofd leggen dat daar niet hoort.
-l Laat X een gebaar van jou nadoen zonder dat X het merkt.
+l Laat X vertellen over de meest gênante keer in bed.
+l Laat iemand een ex een cijfer geven.
+l Laat X een gebaar van jou overnemen zonder dat X het merkt.
 l Laat iedereen op hetzelfde moment naar dezelfde plek kijken.
-l Laat iemand in een vreemde taal iets zeggen, meer dan één woord.
-l Laat X je een geheimpje vertellen. Welk, hou je voor jezelf.
-l Laat iemand jou iets lenen, en geef het pas bij de onthulling terug.
+l Laat iemand vuile taal spreken in een vreemde taal.
+l Laat X je iets opbiechten dat nog niemand hier weet. Wat precies, hou je voor jezelf.
+l Leen iets duurs van iemand, en geef het pas bij de onthulling terug.
 l Laat X een hand op jouw schouder leggen.
-l Laat drie anderen samen op één foto staan die jij neemt.
+l Laat X een oude foto op de gsm tonen.
 l Krijg een applausje van minstens twee mensen.
-l Laat iemand anders een vraag stellen over ruimtereizen.
-l Laat X een getal boven de duizend noemen.
+l Laat iemand toegeven ooit iets gestolen te hebben.
+l Laat X raden hoeveel bedpartners een ander had.
 l Laat iemand een kledingstuk van een ander passen.
 l Laat X drie keer na elkaar “ja” antwoorden op jouw vragen.
-l Laat iemand een spreekwoord zeggen, een verkeerd telt ook.
+l Laat iemand een datingprofiel tonen of voorlezen, van vroeger of nu.
 l Laat X vragen of alles wel goed gaat met jou.
-l Laat iemand onder de tafel of achter de zetel kijken.
-l Laat een ander een toost uitbrengen.
-l Laat iemand meten wie het grootst is, of wie de grootste handen heeft.
-l Laat X over het weer beginnen.
+l Laat iemand de telefoon opnemen of iemand bellen waar jij op aandrong.
+l Laat een ander een toost uitbrengen op jou.
+l Laat iemand toegeven wie hier volgens hem of haar het vaakst liegt.
+l Laat X over de dood beginnen.
 l Laat twee mensen tegelijk hetzelfde woord zeggen.
-l Laat iemand een beroemdheid nadoen.
-l Laat X een cijfer op tien geven, aan wat dan ook.
+l Laat iemand een kreun, gil of oerkreet nadoen.
+l Laat X iemand hier een cijfer op tien geven, voor wat dan ook.
 l Laat iemand armworstelen, met jou of met een ander.
-l Laat X het woord “olifant” zeggen.
-l Laat iemand een voorwerp een naam geven.
-l Krijg X zover dat die jouw glas of bord voor je wegzet.
+l Laat X het woord “scheiden” zeggen.
+l Laat X zich verantwoorden voor iets dat nooit gebeurd is.
+l Krijg X zover dat die iets voor jou gaat halen, twee keer.
 l Vertel een verhaal dat nergens naartoe gaat, tot iemand “en toen?” vraagt.
-l Laat iemand knielen of hurken.
+l Laat iemand een vriendschap uit het verleden afkraken.
 `.trim().split('\n').map(l => ({ lastig: l[0] === 'l', tekst: l.slice(2) }));
 
 const missieNu = () => S.keep.missies; // { spelers: [{ id, name }], lijst: { id: [{ tekst, lastig }] }, sinds } of niets
@@ -110,7 +110,7 @@ GAMES.push({
   id: 'missies', group: 'beleven', name: 'Geheime missies', min: 4, time: 'de hele avond',
   pitch: 'Voer je missie uit zonder dat iemand het merkt.',
   steps: [
-    ['Krijg je missies', 'De gsm gaat één keer rond. Iedereen leest in het geheim wat die vanavond moet doen, bijvoorbeeld “Laat iemand een liedje zingen”.'],
+    ['Krijg je missies', 'De gsm gaat één keer rond. Iedereen leest in het geheim wat die vanavond moet doen, bijvoorbeeld “Laat iemand toegeven ooit iets gestolen te hebben”.'],
     ['Leg de gsm weg', 'Eet, praat of speel intussen een ander spel uit de app. Voer je missies uit wanneer het jou uitkomt. Zeg nooit dat het een missie is.'],
     ['Betrap elkaar', 'Verdenk je iemand? Roep “Betrapt!” en zeg wat volgens jou de missie is. Klopt het, dan is die missie mislukt. Je mag dit maar één keer op de hele avond doen, juist of fout.'],
     ['Onthul alles', 'Op het einde van de avond pakken jullie de gsm er weer bij. Iedereen leest de eigen missies voor en vertelt wat er gelukt is.']

@@ -1,0 +1,337 @@
+// Moordmysterie. De verhalen staan in moordzaken.js; hier staan de prenten, de puzzel en de schermen.
+ART.moord = shape('M30 66 172 44 186 158 44 182z', K, 'transform="translate(6 7)"') + shape('M30 66 172 44 186 158 44 182z', '#fff') + shape('M30 66 172 44 112 118z', '#e4dcff') + shape('M30 66 34 65 112 113 169 44 172 44 112 121z', K)
+  + shape('M52 150 92 144 93 152 53 158zM54 164 118 154 119 162 55 172z', K) + '<g transform="translate(0 18) rotate(14 112 100) scale(1 .9)">' + shape('M99 62 126 62 122 142 112 172 103 142z', '#fff') + shape('M112 62 126 62 122 142 112 172z', '#b9b2cf') + shape('M99 62 126 62 122 142 112 172 103 142z', 'none', 'stroke="#15110e" stroke-width="5" stroke-linejoin="round"') + shape('M80 50 146 48 144 64 82 66z', K) + shape('M100 4 124 3 126 50 99 51z', '#e3122c') + shape('M113 4 124 3 126 50 113 50z', '#a50a20') + shape('M99 16 125 15 125 22 99 23zM99 32 126 31 126 38 99 39z', K) + shape('M94 -10 130 -11 127 6 97 7z', K) + '</g>'
+  + shape('M94 126 108 118 128 120 140 132 134 148 116 154 98 146z', '#e3122c') + shape('M116 119 128 120 140 132 134 148 116 154z', '#a50a20') + shape('M104 130 116 125 128 131 124 142 110 143z', '#ff5442');
+ART['moord-ravenhof'] = shape('M150 -4 118 48 138 46 108 92 176 38 152 42 182 -4z', '#ffd21f') + shape('M0 168 34 148 172 146 200 164 200 204 0 204z', K) + shape('M28 82 60 80 60 160 26 160z', K) + shape('M20 84 44 34 70 82z', K) + shape('M60 104 140 100 142 160 58 160z', '#2b2140') + shape('M52 106 74 76 132 74 150 102z', K) + shape('M138 76 172 74 174 160 136 160z', K) + shape('M130 78 156 24 182 74z', K)
+  + shape('M36 96 50 95 50 114 36 115zM150 90 162 89 162 110 150 111zM74 116 86 115 86 132 74 133zM112 114 124 113 124 131 112 132z', '#ffd21f') + shape('M92 160 92 126 100 118 108 126 108 160z', '#e3122c') + shape('M92 160 108 160 128 204 70 204z', '#ffd21f') + shape('M10 60 22 54 30 60 38 52 48 54 34 64 24 66z', K) + shape('M12 128 20 126 22 168 10 168zM2 104 14 122 18 100 24 124 36 108 26 138 10 138z', K);
+ART['moord-trein'] = shape('M0 96 46 24 72 62 108 6 150 70 172 42 200 84 200 204 0 204z', '#fff') + shape('M46 24 72 62 60 96 40 78zM108 6 150 70 134 100 116 66 104 74zM172 42 200 84 200 108 176 84z', '#c9bcff') + '<circle cx="26" cy="22" r="13" fill="#ffd21f"/>' + shape('M-6 104 206 92 206 162 -6 168z', K) + shape('M-6 112 206 100 206 106 -6 118z', '#e3122c')
+  + shape('M8 124 42 122 42 146 8 148zM54 121 88 119 88 143 54 145zM146 116 180 114 180 138 146 140z', '#ffd21f') + shape('M100 118 134 116 134 141 100 143z', '#fff3b0') + shape('M110 143 109 130 116 122 124 129 125 142z', K) + '<circle cx="117" cy="122" r="6" fill="#15110e"/>' + '<g fill="#15110e"><circle cx="22" cy="172" r="12"/><circle cx="54" cy="170" r="12"/><circle cx="126" cy="167" r="12"/><circle cx="158" cy="165" r="12"/></g>' + shape('M-6 178 40 168 92 180 140 166 206 176 206 206 -6 206z', '#fff') + shape('M92 180 140 166 206 176 206 206 120 206z', '#e4dcff');
+ART['moord-kermis'] = shape('M0 204 0 176 96 118 200 74 200 204z', '#2fbf71') + shape('M96 118 200 74 200 204 128 204z', '#0f8f6f') + shape('M46 10 52 34 70 18 62 42 86 42 64 54 78 72 56 62 48 84 42 60 20 70 34 50 12 40 36 38 28 16 44 32z', '#ff5442') + shape('M47 30 52 42 64 44 54 52 48 64 43 52 32 48 42 42z', '#ffd21f') + shape('M160 0 164 12 176 8 168 18 178 26 165 25 162 38 156 26 144 28 153 18 146 8 158 12z', '#fff')
+  + '<g transform="translate(120 84) rotate(-24)"><circle cx="5" cy="6" r="42" fill="#15110e"/><circle r="42" fill="#ffd21f"/>' + shape('M0 0 38 -18A42 42 0 0 1 30 30z', '#e0a900') + '<circle cx="-16" cy="-14" r="8" fill="#e0a900"/><circle cx="-10" cy="18" r="6" fill="#e0a900"/><circle cx="12" cy="-22" r="5" fill="#e0a900"/><circle r="42" fill="none" stroke="#e3122c" stroke-width="7"/></g>'
+  + shape('M20 204 20 164 40 146 62 162 62 204z', '#fff') + shape('M14 168 40 142 68 166 62 172 40 152 20 174z', '#e3122c') + shape('M34 204 34 180 48 179 48 204z', K);
+
+// Voorwerpen bij de aanwijzingen. Een functie krijgt het kenmerk van de dader, zodat prent en tekst samen kloppen.
+const MOORDPRENT = {
+  klok: () => '<circle cx="106" cy="112" r="86" fill="#15110e"/><circle cx="98" cy="106" r="86" fill="#fff"/>' + shape('M98 106 98 32A74 74 0 0 1 162 143z', '#ffd21f') + '<circle cx="98" cy="106" r="80" fill="none" stroke="#15110e" stroke-width="12"/>' + shape('M93 112 94 40 102 40 103 112z', K) + shape('M92 102 158 136 152 146 90 112z', '#e3122c') + '<circle cx="98" cy="106" r="9" fill="#15110e"/>',
+  blad: () => shape('M40 14 160 6 170 180 150 172 134 188 114 176 96 192 78 180 52 190z', K, 'transform="translate(7 6)"') + shape('M40 14 160 6 170 180 150 172 134 188 114 176 96 192 78 180 52 190z', '#fff') + shape('M60 36 124 32 125 46 61 50z', '#e3122c') + shape('M62 66 146 60 147 70 63 76zM64 90 140 85 141 95 65 100zM66 114 148 108 149 118 67 124zM68 138 116 134 117 144 69 148z', K),
+  boek: () => shape('M42 30 150 14 172 166 60 186z', K, 'transform="translate(7 7)"') + shape('M42 30 150 14 172 166 60 186z', '#2b2140') + shape('M42 30 60 27 79 183 60 186z', '#e3122c') + shape('M84 52 140 44 144 76 88 84z', '#fff') + shape('M94 58 132 53 133 60 95 65zM96 70 122 66 123 73 97 77z', K) + shape('M108 104 128 101 131 121 111 124zM112 128 131 126 133 140 114 142z', '#ffd21f'),
+  tekst: () => shape('M14 24 174 8 186 122 104 132 62 178 66 138 24 142z', K, 'transform="translate(7 7)"') + shape('M14 24 174 8 186 122 104 132 62 178 66 138 24 142z', '#fff') + shape('M40 48 150 37 152 50 42 61zM44 74 156 63 157 76 45 87zM47 100 110 94 111 107 48 113z', K) + shape('M30 116 158 22 168 34 40 130z', '#e3122c'),
+  ravenhof: {
+    wapen: () => shape('M40 204 48 166 154 162 164 204z', K) + shape('M66 168 74 134 128 132 140 166z', '#8a5a1e') + shape('M54 84 60 46 88 26 124 32 144 66 138 112 112 142 82 138 60 112z', '#d9963a') + shape('M124 32 144 66 138 112 112 142 100 140 118 96 110 50z', '#8a5a1e') + shape('M46 62 56 26 86 6 126 10 152 40 146 74 128 50 92 44 66 58z', '#8a5a1e') + shape('M66 78 88 74 86 86 70 88zM106 74 128 78 122 88 108 86z', K) + shape('M92 86 102 86 106 108 90 108z', '#8a5a1e') + shape('M80 120 98 114 116 120 98 125z', K) + '<circle cx="74" cy="152" r="7" fill="#fff"/><circle cx="92" cy="157" r="7" fill="#fff"/><circle cx="111" cy="156" r="7" fill="#fff"/><circle cx="129" cy="150" r="7" fill="#fff"/>',
+    0: w => `<g transform="${w === 'rechtshandig' ? 'translate(200 0) scale(-1 1)' : ''}">` + shape('M12 10 178 4 192 204 4 204z', '#d9963a') + shape('M150 5 178 4 192 204 162 204z', '#8a5a1e') + shape('M54 196 50 118 38 74 52 68 68 104 70 38 86 36 90 100 102 28 118 30 112 104 130 46 145 52 128 116 132 126 156 104 166 116 134 160 122 196z', K) + '</g>',
+    1: () => shape('M-4 168 204 160 204 204 -4 204z', K) + shape('M20 118 76 92 108 156 52 176z', '#e3122c') + shape('M54 102 76 92 108 156 84 166z', '#a50a20') + shape('M70 86 84 80 118 158 102 164z', '#ff5442') + shape('M96 118 150 126 178 168 90 168z', '#4a2c14') + shape('M98 116 128 60 140 66 120 112 172 72 180 84 128 122 190 118 190 132 110 128z', '#2fbf71') + shape('M128 60 140 66 120 112 108 116zM180 84 128 122 110 126 118 118z', '#0f8f6f'),
+    2: () => shape('M0 180 200 172 200 204 0 204z', K) + shape('M22 60 172 48 182 80 26 92z', '#d9963a') + shape('M26 84 182 73 182 80 26 92z', '#8a5a1e') + shape('M34 92 56 90 46 190 20 192z', K) + shape('M144 84 166 82 192 184 166 186z', K) + shape('M48 132 158 124 160 138 47 146z', '#e3122c')
+  },
+  trein: {
+    wapen: () => shape('M14 204 26 176 178 170 190 204z', K) + shape('M58 60 124 54 132 182 66 186z', '#e3122c') + shape('M106 56 124 54 132 182 112 183z', '#a50a20') + shape('M56 20 118 14 124 54 58 60z', '#fff') + shape('M102 16 118 14 124 54 106 56z', '#c9bcff') + shape('M62 100 128 94 130 128 64 134z', '#ffd21f') + shape('M140 116 170 112 174 178 146 180z', '#2f6bff') + shape('M146 96 162 94 164 112 148 114z', K) + shape('M144 134 171 130 173 152 146 155z', '#fff') + shape('M157 134 161 144 156 150 151 145z', K),
+    0: w => { const [a, b] = { 'wagon 1': ['#e3122c', '#a50a20'], 'wagon 2': ['#2f6bff', '#1a48bd'], 'wagon 3': ['#ffd21f', '#d9a400'] }[w]; return shape('M24 70 150 34 160 60 176 76 164 92 182 112 178 150 56 184z', K, 'transform="translate(6 7)"') + shape('M24 70 150 34 160 60 176 76 164 92 182 112 178 150 56 184z', a) + shape('M44 172 178 134 178 150 56 184z', b) + shape('M46 84 118 63 121 74 49 95zM54 108 98 95 101 106 57 119z', K) + shape('M122 96 146 89 152 112 128 119z', '#fff'); },
+    1: () => shape('M0 184 200 178 200 204 0 204z', K) + shape('M44 62 156 54 142 188 62 192z', '#fff') + shape('M126 56 156 54 142 188 118 189z', '#d8d2cc') + shape('M36 44 162 36 164 58 38 66z', '#e3122c') + shape('M49 96 152 89 148 132 54 138z', '#e3122c') + shape('M124 91 152 89 148 132 122 134z', '#a50a20') + shape('M78 30 70 18 82 8 74 -4 84 -6 94 8 82 18 90 30zM112 28 104 16 116 6 110 -6 120 -6 128 6 116 16 122 27z', '#fff'),
+    2: w => shape('M30 0 184 0 190 204 36 204z', '#0f8f6f') + shape('M160 0 184 0 190 204 166 204z', '#0a5e49') + shape('M52 20 144 14 146 78 54 84z', '#ffd21f') + shape('M92 24 122 22 96 74 86 76 104 40 91 41z', K) + shape('M52 116 104 112 105 128 53 132z', '#fff') + shape('M52 116 68 115 70 146 54 148z', '#d8d2cc') + shape('M36 178 189 172 190 204 36 204z', K) + (w === 'sjaal' ? shape('M52 118 84 114 90 150 86 166 80 151 76 170 70 153 65 172 60 155 53 168 54 150z', '#ff5fa8') + shape('M54 128 85 124 87 134 55 138z', '#fff') : '<circle cx="92" cy="190" r="11" fill="#ffd21f"/><circle cx="88" cy="189" r="2.500" fill="#15110e"/><circle cx="96" cy="189" r="2.500" fill="#15110e"/>')
+  },
+  kermis: {
+    wapen: () => '<path d="M-6 60C40 30 60 100 98 76" fill="none" stroke="#d9963a" stroke-width="20"/><path d="M122 92C150 70 170 120 206 96" fill="none" stroke="#d9963a" stroke-width="20"/><path d="M4 48l14 16M26 46l14 18M48 58l12 18M70 70l12 16M134 78l10 18M158 88l8 18M180 94l6 16" stroke="#8a5a1e" stroke-width="5"/>' + shape('M94 66 112 62 104 76 116 82 100 88 92 82z', '#fff') + shape('M84 100 116 94 140 178 126 190 106 180z', '#fff') + shape('M104 96 116 94 140 178 126 190z', '#b9b2cf') + shape('M66 40 98 30 118 92 82 102z', '#e3122c', 'transform="translate(0 4)"') + shape('M84 38 98 30 118 92 100 100z', '#a50a20', 'transform="translate(0 4)"'),
+    0: w => shape('M40 172 186 40 192 48 50 182z', K) + '<circle cx="106" cy="110" r="74" fill="#15110e"/><circle cx="98" cy="102" r="74" fill="#ffd21f"/><circle cx="98" cy="102" r="58" fill="#fff"/>' + { kaartclub: shape('M98 54 136 104 128 122 108 118 114 146 82 146 88 118 68 122 60 104z', K), wielerclub: '<circle cx="98" cy="102" r="40" fill="none" stroke="#15110e" stroke-width="10"/><path d="M98 62v80M58 102h80M70 74l56 56M126 74l-56 56" stroke="#15110e" stroke-width="4"/>', fanfare: shape('M54 96 112 92 140 68 144 134 112 110 54 108z', '#e3122c') + shape('M66 84 74 84 74 98 66 98zM80 83 88 83 88 98 80 98zM94 82 102 82 102 98 94 98zM62 108 102 108 98 126 66 126zM70 112 72 120 92 120 94 112z', K, 'fill-rule="evenodd"') }[w],
+    1: w => { const [a, b] = w === 'mosterd' ? ['#e0a900', '#a87c00'] : ['#fff3b0', '#e3cf6c']; return shape('M54 8 72 4 78 96 60 98zM84 0 102 0 102 96 86 96zM112 6 130 10 122 98 106 96zM140 18 156 26 138 98 124 96z', '#ffd21f') + shape('M54 8 60 7 66 97 60 98zM84 0 90 0 92 96 86 96zM112 6 118 7 112 97 106 96zM140 18 145 21 130 97 124 96z', '#d9a400') + shape('M30 82 170 76 128 204 78 204z', '#fff') + shape('M140 77 170 76 128 204 106 204z', '#d8d2cc') + shape('M36 82 58 58 82 66 108 50 134 62 158 60 166 80 150 96 146 124 134 126 132 100 104 94 98 112 86 112 84 96 60 98z', a) + shape('M134 62 158 60 166 80 150 96 146 124 134 126 132 100z', b); },
+    2: w => shape('M0 204 0 150 80 70 122 70 200 160 200 204z', '#2fbf71') + shape('M74 76 126 76 150 204 32 204z', '#8a5a1e') + shape('M108 76 126 76 150 204 116 204z', '#5f3c10') + (w === 'te voet' ? shape('M88 84 97 83 98 100 90 101zM104 104 114 103 116 122 106 123zM80 126 92 125 93 148 82 149zM106 152 120 151 122 178 108 179z', K) : '<path d="M98 76C90 110 112 130 98 206" fill="none" stroke="#15110e" stroke-width="13"/><path d="M98 76C90 110 112 130 98 206" fill="none" stroke="#8a5a1e" stroke-width="5" stroke-dasharray="6 6"/>') + '<circle cx="106" cy="50" r="30" fill="#15110e"/><circle cx="100" cy="46" r="30" fill="#ffd21f"/><circle cx="92" cy="38" r="6" fill="#d9a400"/><circle cx="108" cy="54" r="5" fill="#d9a400"/>'
+  }
+};
+
+// ---------- De puzzel ----------
+const moordZaak = r => MOORDZAKEN.find(z => z.id === r.zaak);
+const moordRol = (r, c) => moordZaak(r).wie10.find(w => w.id === c);
+// Vrijspraken per aantal personages: altijd minstens twee onschuldigen moeten via de sporen afvallen.
+const MOORD_VRIJ = { 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 4, 10: 5 };
+const moordPast = (z, dader, ids, sporen) => { const w = id => z.wie10.find(o => o.id === id).t; return ids.filter(id => sporen.every(i => w(id)[i] === w(dader)[i])); };
+// Wie valt er af door deze aanwijzing? (null: niemand, het is maar een vermoeden)
+function moordWeg(z, dader, ids, c) {
+  if (c.k === 'spoor') return ids.filter(id => !moordPast(z, dader, [id], [c.i]).length);
+  if (c.k === 'vrij' && c.deel === 'ab') return [c.c];
+  return [];
+}
+// Iedereen krijgt iets over iemand anders, en nooit over zichzelf.
+function moordRuil(ids, niet = {}) { for (;;) { const a = shuffle(ids); if (ids.every((id, i) => a[i] !== id && niet[id] !== a[i])) return Object.fromEntries(ids.map((id, i) => [id, a[i]])); } }
+function moordPuzzel(z, k, dader) {
+  const anderen = z.wie10.map(w => w.id).filter(id => id !== dader), max = MOORD_VRIJ[k];
+  for (;;) {
+    const ids = shuffle([dader, ...shuffle(anderen).slice(0, k - 1)]), goed = ids.filter(id => id !== dader);
+    // Spoor 1 (bedrijf 2) laat genoeg verdachten over, spoor 2 (bedrijf 3) minstens twee. Spoor 3 zit bij een speler.
+    const volgorde = shuffle([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]).find(([a, b]) => {
+      const een = moordPast(z, dader, ids, [a]).length, twee = moordPast(z, dader, ids, [a, b]).length;
+      return een >= Math.max(3, k / 2) && een < k && twee >= 2 && twee - 1 <= max;
+    });
+    if (!volgorde) continue;
+    const [a, b, c] = volgorde, moet = moordPast(z, dader, goed, [a, b]);
+    const vrij = shuffle([...moet, ...shuffle(goed.filter(id => !moet.includes(id))).slice(0, max - moet.length)]);
+    const gaten = shuffle(ids).slice(0, k > 5 ? 2 : 1);
+    const kaarten = [{ k: 'spoor', i: c }, ...(gaten.includes(dader) ? [] : [{ k: 'gat', c: dader }])];
+    const half = goed.length - kaarten.length - vrij.length;
+    vrij.forEach((id, i) => kaarten.push(...(i < half ? [{ k: 'vrij', c: id, deel: 'a' }, { k: 'vrij', c: id, deel: 'b' }] : [{ k: 'vrij', c: id, deel: 'ab' }])));
+    // Niemand krijgt een bewijs over zichzelf, en de moordenaar krijgt een waarschuwing in plaats van een bewijs.
+    let rij; do rij = shuffle(kaarten); while (goed.some((id, i) => rij[i].c === id));
+    const open = goed.filter(id => !vrij.includes(id)), zag = moordRuil(ids);
+    // Lokaas voor de moordenaar: liefst iemand over wie nog niets voorgelezen is en bij wie het eerste spoor past.
+    const lok = shuffle(open).sort((x, y) => gaten.includes(x) - gaten.includes(y) || moordPast(z, dader, [y], [a]).length - moordPast(z, dader, [x], [a]).length)[0];
+    return { dader, ids, sporen: volgorde, vrij, gezien: zag, roddel: moordRuil(ids, zag), bewijs: { ...Object.fromEntries(goed.map((id, i) => [id, rij[i]])), [dader]: { k: 'pas', i: c, c: lok } },
+      open2: [{ k: 'spoor', i: a }, ...gaten.map(id => ({ k: 'gat', c: id }))], open3: [{ k: 'spoor', i: b }] };
+  }
+}
+
+// ---------- Tekst ----------
+const moordSpelers = (r, c) => r.cast.find(o => o.c === c).ps;
+const moordNamen = (r, c) => esc(list(moordSpelers(r, c).map(nm)));
+const moordWie = (r, c) => `<b>${moordRol(r, c).n}</b> (${moordNamen(r, c)})`;
+const moordVul = (r, t, c) => t.replace(/\{([xXnN])\}/g, (_, l) => { const s = /x/i.test(l) ? moordWie(r, c) : moordRol(r, c).n; return l === l.toUpperCase() ? s.replace(/^(<b>)?(.)/, (_, b = '', e) => b + e.toUpperCase()) : s; });
+const moordSpoor = (r, i) => { const s = moordZaak(r).sporen[i], w = moordRol(r, r.dader).t[i]; return [s.naam, s.w[w], MOORDPRENT[r.zaak][i](w)]; };
+const moordKen = (r, c, i) => moordZaak(r).ken[i] + moordRol(r, c).t[i];
+const moordKens = (r, c) => cap([0, 1, 2].map(i => moordKen(r, c, i)).join(', '));
+const moordTitel = (r, c) => cap(moordRol(r, c).n);
+const moordDuo = (r, c) => moordSpelers(r, c).length > 1;
+// Een persoonlijke aanwijzing als [titel, tekst, wat je ermee doet]
+function moordKaart(r, c, act) {
+  const z = moordZaak(r), boef = c === r.dader;
+  if (act === 2) { const o = r.roddel[c]; return ['Een roddel', moordVul(r, moordRol(r, o).g, o), boef ? 'Komt goed uit. Begin erover als de vragen te dicht bij jou komen.' : 'Vraag er straks naar, waar iedereen bij is. Een reden is nog geen bewijs.']; }
+  const b = r.bewijs[c], o = b.c && moordRol(r, b.c);
+  if (b.k === 'pas') return ['Pas op, het wordt heet', `${moordSpoor(r, b.i)[1]} Dat past bij jou, en iemand aan tafel weet het.`, r.open2.some(g => g.c === b.c) ? `Doe alsof ook jij iets kreeg en stuur de vragen naar ${moordWie(r, b.c)}. Daar bestaat nog geen alibi voor.`
+    : `Doe alsof er dit op je kaart staat: “${o.h}” Zo kijkt iedereen naar ${moordWie(r, b.c)}, en het is nog waar ook.`];
+  if (b.k === 'spoor') return [moordSpoor(r, b.i)[0], moordSpoor(r, b.i)[1], 'Alleen jij weet dit. Vertel het, en kijk in “Wie is wie” op wie het past.'];
+  if (b.k === 'gat') return ['Er klopt iets niet', o.h, 'Alleen jij weet dit. Wie vertelde daar iets anders over? Vraag door.'];
+  if (b.deel === 'a') return ['Een half bewijs', `${o.a} ${z.vrij}`, 'Zoek uit wie dat was. Iemand anders heeft de andere helft.'];
+  if (b.deel === 'b') return ['Een half bewijs', moordVul(r, o.b, b.c), 'Wat zou dat betekenen? Iemand anders heeft de andere helft.'];
+  return ['Een alibi', `${o.a} ${moordVul(r, o.b, b.c)}`, `${z.vrij} Vertel dit aan de groep: ${moordWie(r, b.c)} gaat vrijuit.`];
+}
+// Wat de app hardop laat voorlezen, per bedrijf
+function moordFeiten(r, act) {
+  const z = moordZaak(r), stuk = c => c.k === 'spoor' ? moordSpoor(r, c.i) : null;
+  if (act === 1) return z.feiten.map((f, i) => [...f, [MOORDPRENT.klok, MOORDPRENT[r.zaak].wapen, () => null][i]()]);
+  const gaten = r.open2.filter(c => c.k === 'gat').map(c => moordRol(r, c.c).h);
+  return act === 2 ? [[...z.twee, MOORDPRENT[r.zaak === 'kermis' ? 'blad' : 'boek']()], stuk(r.open2[0]), [gaten.length > 1 ? 'Twee dingen die niet kloppen' : 'Er klopt iets niet', gaten.join('</p><p>'), MOORDPRENT.tekst()]] : [z.drie, stuk(r.open3[0])];
+}
+const MOORD_NU = {
+  1: ['Vraag door', ['Iedereen zag iets. Vertel wat er op je kaart stond bij “Dit zag je”.', 'Wie gezien is, mag uitleg geven. Of zwijgen, maar dat valt op.']],
+  2: ['Wie had een reden?', ['Iedereen weet nu een roddel. Leg ze een voor een op tafel.', 'Kijk in “Wie is wie” op wie het spoor past. Een reden alleen is geen bewijs.']],
+  3: ['Zoek de moordenaar', ['Vertel wat er op je nieuwe kaart staat en leg halve bewijzen samen.', 'Tik in “Wie is wie” iedereen weg die vrijuit gaat of niet bij een spoor past. Wie blijft er over?']]
+};
+const MOORD_VRAGEN = {
+  1: ['Wie sprak het laatst met {wie}? En waarover?', 'Wie van jullie kende elkaar al langer? Hoe goed?', 'Wie zag er iets vreemds en heeft nog niets gezegd?'],
+  2: ['Wie had de beste reden? Laat die speler eerst antwoorden.', 'Wie vertelde er vanavond al twee keer iets anders?', 'Wie is er opvallend stil? Stel daar nu een vraag aan.', 'Op wie past het spoor dat jullie net hoorden?', 'Iedereen wijst nu al eens iemand aan, gewoon om te kijken. Leg uit waarom.'],
+  3: ['Wie gaat er zeker vrijuit? Zeg ook waarom.', 'Heeft er nog iemand een half bewijs?', 'Loop “Wie is wie” samen af: op wie passen alle sporen?', 'Wie vertelde nog niets over de laatste kaart? Waarom niet?', 'Wie beweerde er iets waar niemand het bewijs van zag?']
+};
+function moordVraag(r) {
+  const [soort, x] = r.vragen[r.vraag % r.vragen.length];
+  return soort === 'q' ? `Vraag aan ${moordWie(r, x)}: “${moordRol(r, x).q}”` : MOORD_VRAGEN[r.act][x].replace('{wie}', moordZaak(r).wieKort);
+}
+// Waarom iemand onschuldig is, voor de ontknoping
+function moordOnschuld(r, c) {
+  const wie = Object.keys(r.bewijs).filter(h => r.bewijs[h].k === 'vrij' && r.bewijs[h].c === c);
+  if (wie.length) return `Vrijgesproken door de ${wie.length > 1 ? 'kaarten' : 'kaart'} van ${list(wie.map(h => moordNamen(r, h)))}.`;
+  const i = r.sporen.find(i => moordRol(r, c).t[i] !== moordRol(r, r.dader).t[i]);
+  return `${cap(moordKen(r, c, i))}, en dat past niet bij het spoor “${moordZaak(r).sporen[i].naam}”.`;
+}
+
+// ---------- Bouwstenen voor schermen ----------
+const moordFigs = (r, c, boef) => moordSpelers(r, c).map(id => fig(byId(id), boef)).join('');
+const moordGroot = (r, c, boef) => moordDuo(r, c) ? `<div class="duo">${moordFigs(r, c, boef)}</div>` : moordFigs(r, c, boef);
+const moordLinks = () => link('wieiswie', 'Wie is wie') + LEAVE;
+const moordGa = scherm => { S.round.step++; S.screen = scherm; };
+const moordLezer = r => S.players[(r.lezer + r.step) % S.players.length];
+const moordBlad = (titel, kop, stukken, knop, links = '') => `<div class="stage"><div class="in"><p class="mkop">${kop}</p><h1 class="mh1" tabindex="-1">${titel}</h1></div></div>
+<div class="body mblad"><div class="in">${stukken.map(([h, t]) => `<section>${h ? `<h2>${h}</h2>` : ''}${/^<(ul|p)/.test(t) ? t : `<p>${t}</p>`}</section>`).join('')}</div></div>${dock(knop, links)}`;
+const moordPas = (r, c, regel, knop, links) => {
+  const ps = moordSpelers(r, c), n = Math.max(...ps.map(id => longest(nm(id)))) + (ps.length > 1 ? 1 : 0);
+  return `<div class="stage solo"><div class="in"><p>${regel}</p><h1 class="fit${ps.length > 1 ? ' mduo' : ''}" style="--n:${n}" tabindex="-1">${ps.map(id => esc(nm(id))).join('<br>&amp; ')}</h1>${ps.length > 1 ? '<p>Jullie spelen samen. Kijk ook samen.</p>' : ''}${moordGroot(r, c)}</div></div>${dock(knop, links)}`;
+};
+// De drie bladzijden van de rol, en daarna de kaarten van bedrijf 2 en 3
+function moordRolblad(r, c, p, knop, kop) {
+  const w = moordRol(r, c), z = moordZaak(r), duo = moordDuo(r, c), boef = c === r.dader;
+  if (p === 0) {
+    const ken = z.ties.filter(([a, b]) => (a === c && r.cast.some(o => o.c === b)) || (b === c && r.cast.some(o => o.c === a))).slice(0, 2);
+    return moordBlad(`${duo ? 'Jullie zijn' : 'Jij bent'} ${w.n}`, kop, [['', w.pub], ['Zo herkent men je', moordKens(r, c) + '.'], ['Zo speel je het', w.st + (duo ? ' Jullie vertellen één verhaal, ook als de anderen jullie apart ondervragen.' : '')],
+      ...(ken.length ? [['Je kent al', ken.map(([a, b, t]) => `${moordVul(r, '{X}', a === c ? b : a)}. ${t}`).join('</p><p>')]] : [])], knop);
+  }
+  if (p === 1) return moordBlad(boef ? (duo ? 'Jullie zijn de moordenaars' : 'Jij bent de moordenaar') : (duo ? 'Jullie zijn onschuldig' : 'Jij bent onschuldig'), kop,
+    [[boef ? 'Waarom je het deed' : 'Toch had je een reden', w.m], [boef ? 'Hoe je het deed' : 'Wat je echt deed', boef ? w.d : w.s], ['', boef ? 'Niemand weet dit. Hou het zo.' : `Zo komt het dat je liever niet zegt waar je was ${z.uur}.`]], knop);
+  if (p === 2) return moordBlad('Wat zeg je straks?', kop, [['Dit zeg je', `“${w.c}”`], ['Dit zag je', moordVul(r, moordRol(r, r.gezien[c]).z, r.gezien[c])],
+    boef ? ['Zo lieg je goed', `<ul class="mtips"><li>Iemand zag jou ook: “${moordVul(r, w.z, c).replace(/<\/?b>| \([^)]*\)/g, '').replace(/“/g, '‘').replace(/”/g, '’')}” Bedenk daar nu al een uitleg voor.</li><li>Zit je vast? Beken dan iets kleiners. Zeg dat ${w.l}.</li><li>Stel evenveel vragen als de anderen. Wie zwijgt, valt op.</li></ul>`]
+      : ['De regel', 'Je geheim mag je verzwijgen. Maar vertel niets dat niet waar is: alleen de moordenaar mag liegen.']], knop);
+  const [t, x, doe] = moordKaart(r, c, p - 1);
+  return moordBlad(t, kop, [['', `<p class="mgrootst">${x}</p>`], ['Wat doe je ermee?', doe]], knop);
+}
+const moordAantal = () => S.players.length > 10 ? 8 : S.players.length;
+const moordKies = (r, aan) => `<ul class="pick mkeus">${r.cast.map(o => `<li><button data-a="pick" data-v="${o.c}" aria-pressed="${aan === o.c}">${o.ps.length > 1 ? `<span class="mpaar">${moordFigs(r, o.c)}</span>` : moordFigs(r, o.c)}${moordTitel(r, o.c)}<small>${moordNamen(r, o.c)}</small></button></li>`).join('')}</ul>`;
+
+GAMES.push({
+  id: 'moord', group: 'beleven', name: 'Moordmysterie', min: 4, time: '45 tot 60 minuten',
+  pitch: 'Eén van jullie is de moordenaar. Ontdek wie, voor het te laat is.',
+  steps: [
+    ['Krijg een personage', 'De gsm gaat rond. Je leest in het geheim wie je bent, waarom je een reden had en wat je liever verzwijgt. Eén speler is de moordenaar.'],
+    ['Drie bedrijven', 'In elk bedrijf komen er aanwijzingen bij: een deel lees je hardop voor, een deel krijg je alleen. Daarna praten, vragen en verdenken jullie.'],
+    ['Zwijgen mag, liegen niet', 'Wie onschuldig is, mag een geheim verzwijgen, maar vertelt niets dat niet waar is. De moordenaar mag wel liegen.'],
+    ['Wat de app voorleest, is waar', 'In “Wie is wie” zie je van elk personage de kenmerken en wat die beweert. Je kunt er verdachten wegtikken.'],
+    ['Wijs de moordenaar aan', 'Na het derde bedrijf wijst iedereen tegelijk. Daarna vertelt de app wat er echt gebeurd is.'],
+    ['Met 11 of meer', 'Dan spelen sommigen per twee één personage. Je hebt dan samen één kaart en één verhaal.']
+  ],
+  points: 'Krijgt de moordenaar de meeste vingers, dan wint de groep. Anders wint de moordenaar.',
+  defaults: { zaak: '', klok: 0 },
+  options: () => choice('Welke zaak?', 'zaak', [['', 'Kies voor ons'], ...MOORDZAKEN.map(z => [z.id, z.kort])], 'De moordenaar is telkens iemand anders, ook in een zaak die je al speelde.')
+    + choice('Klok per bedrijf', 'klok', [[0, 'Geen klok'], [6, '6 minuten'], [10, '10 minuten']], 'Praten jullie graag lang? Kies dan een klok.'),
+  pointScreen: 'point', accuseScreen: 'stem',
+  hide: { mijn: 'mijnpas' },
+  nowText: () => S.players.length > 10 ? 'Blijf wijzen. Vingers naar hetzelfde duo tel je samen.' : 'Blijf wijzen en tel de vingers.',
+  prop() {
+    const r = S.round, eigen = S.screen === 'feit' && moordFeiten(r, r.act)[r.feit][2];
+    return S.screen === 'voorstel' ? moordFigs(r, r.cast[r.turn].c) : eigen ? `<svg viewBox="0 0 200 200" aria-hidden="true">${eigen}</svg>` : poster('moord-' + r.zaak);
+  },
+  start() {
+    const id = opt().zaak || fresh(MOORDZAKEN.map(z => z.id)), z = MOORDZAKEN.find(o => o.id === id), k = moordAantal();
+    const p = moordPuzzel(z, k, fresh(z.wie10.map(w => w.id), w => id + ':' + w));
+    // Meer spelers dan personages: buren aan tafel vormen een duo.
+    const maten = shuffle(Array.from({ length: k }, (_, i) => i < S.players.length - k ? 2 : 1)), rij = S.players.map(o => o.id);
+    const cast = p.ids.map((c, i) => ({ c, ps: rij.splice(0, maten[i]) }));
+    delete p.ids;
+    S.round = { zaak: id, ...p, cast, act: 1, step: 0, turn: 0, page: 0, feit: 0, lezer: rnd(S.players.length), weg: [], accused: [], ties: 0, vragen: [], vraag: 0, terug: null, timer: null, om: false };
+    S.screen = 'decor';
+  },
+  timeUp() { S.round.timer = null; S.round.om = true; },
+  views: {
+    decor() {
+      const r = S.round, z = moordZaak(r), lees = `<p class="mkop">${esc(nameOf(moordLezer(r)))}, lees voor</p>`;
+      const [t, x] = [[z.name, z.decor], ['Het slachtoffer', z.slacht], ['Een van jullie deed het', `Straks weet elk van jullie wie je bent.${r.cast.some(o => o.ps.length > 1) ? ' Sommigen spelen per twee één personage.' : ''}</p><p><b>Onschuldig?</b> Je geheim mag je verzwijgen, maar vertel niets dat niet waar is.</p><p><b>De moordenaar?</b> Die mag liegen dat het kraakt.</p><p>Wat de app voorleest, is altijd waar.`]][r.page];
+      return `<div class="stage mverhaal" style="flex:1"><div class="in">${lees}<h1 tabindex="-1">${t}</h1><p>${x}</p></div></div>${dock(go('decor', ['Wat is er gebeurd?', 'De regels', 'Deel de rollen uit'][r.page]), LEAVE)}`;
+    },
+    pass() {
+      const r = S.round, c = r.cast[r.turn].c;
+      return moordPas(r, c, r.act === 1 ? 'Geef de gsm aan' : `Bedrijf ${r.act}. Geef de gsm aan`, go('toon', `Toon ${moordDuo(r, c) ? 'onze' : 'mijn'} ${r.act === 1 ? 'rol' : 'aanwijzing'}`), moordLinks());
+    },
+    card() {
+      const r = S.round, c = r.cast[r.turn].c, laatst = r.turn + 1 === r.cast.length, einde = laatst ? 'Verberg: iedereen is klaar' : 'Verberg en geef door';
+      return r.act > 1 ? moordRolblad(r, c, r.act + 1, go('klaar', einde), `Alleen voor ${moordNamen(r, c)}`)
+        : moordRolblad(r, c, r.page, go('blad', ['Lees verder', 'Lees verder', einde][r.page]), `Alleen voor ${moordNamen(r, c)}, blad ${r.page + 1} van 3`);
+    },
+    bedrijf() {
+      const r = S.round;
+      return `<div class="stage mverhaal" style="flex:1"><div class="in"><h1 tabindex="-1">Bedrijf ${r.act + 1}: ${r.act === 1 ? 'de roddels' : 'de bewijzen'}</h1><p>${r.act === 1 ? 'Iedereen heeft nu een verhaal. Tijd om te horen wat er níét verteld is.' : 'Dit is het laatste bedrijf. Hierna wijzen jullie iemand aan.'}</p><p>De gsm gaat kort rond, en iedereen krijgt in het geheim één nieuwe aanwijzing. Zeg er nog niets over tot iedereen ze gezien heeft.</p></div></div>
+${dock(go('begin', `Begin bedrijf ${r.act + 1}`), link('terug', 'Nog even praten') + LEAVE)}`;
+    },
+    feit() {
+      const r = S.round, alles = moordFeiten(r, r.act), [t, x] = alles[r.feit], laatst = r.feit + 1 === alles.length;
+      return `<div class="stage mverhaal" style="flex:1"><div class="in"><p class="mkop">Bedrijf ${r.act}. ${esc(nameOf(moordLezer(r)))}, lees voor</p><h1 tabindex="-1">${t}</h1><p>${x}</p></div></div>
+${dock(go('feit', !laatst ? 'Volgende aanwijzing' : r.act === 1 ? 'Stel jullie voor' : 'Begin te praten'), moordLinks())}`;
+    },
+    voorstel() {
+      const r = S.round, c = r.cast[r.turn].c, w = moordRol(r, c), n = r.cast[r.turn + 1];
+      return `<div class="stage mverhaal" style="flex:1"><div class="in"><p class="mkop">${moordNamen(r, c)}, stel ${moordDuo(r, c) ? 'jullie' : 'je'} voor en lees dit voor</p><h1 tabindex="-1">Ik ben ${w.n}</h1><p>${w.pub}</p><p>Waar ik was ${moordZaak(r).uur}? “${w.c}”</p><p class="note">Speeltip: ${w.st[0].toLowerCase() + w.st.slice(1)}</p></div></div>
+${dock(go('voorstel', n ? `Geef door aan ${moordNamen(r, n.c)}` : 'Begin te praten'), moordLinks())}`;
+    },
+    play() {
+      const r = S.round, [t, doe] = MOORD_NU[r.act];
+      return `<div class="stage"><div class="in"><p class="mkop">Bedrijf ${r.act} van 3</p><h1 class="mh1" tabindex="-1">${t}</h1>${r.timer ? `<div class="mklok">${clock()}${link(r.timer.end ? 'pauze' : 'loop', r.timer.end ? 'Pauze' : 'Klok verder')}</div>` : r.om ? '<p><b>De tijd is om.</b> Rond jullie gesprek af.</p>' : ''}
+<ul class="mdoe">${doe.map(d => `<li>${d}</li>`).join('')}</ul></div></div>
+<div class="body mblad"><div class="in"><section><div class="opts mknop"><button class="opt" data-a="wieiswie">Wie is wie</button><button class="opt" data-a="dossier">Dossier</button><button class="opt" data-a="mijne">Mijn kaart</button></div></section>
+<section><h2>Valt het stil?</h2><p class="mvraag">${moordVraag(r)}</p>${link('andere', 'Andere vraag')}</section></div></div>
+${dock(go('verder', r.act < 3 ? `Naar bedrijf ${r.act + 1}` : 'Klaar om te wijzen'), LEAVE)}`;
+    },
+    wie() {
+      const r = S.round;
+      return `<div class="stage"><div class="in"><h1 class="mh1" tabindex="-1">Wie is wie</h1><p>Tik iemand weg die volgens jullie vrijuit gaat. Tik nog eens om dat terug te draaien.</p></div></div>
+<div class="body mblad"><div class="in"><ul class="mwie">${r.cast.map(o => { const w = moordRol(r, o.c); return `<li><button data-a="strike" data-v="${o.c}" aria-pressed="${r.weg.includes(o.c)}"><span class="mgez">${moordFigs(r, o.c)}</span><span><b>${moordTitel(r, o.c)}</b> (${moordNamen(r, o.c)})<span class="mken">${moordKens(r, o.c)}</span><small>“${w.c}”</small></span></button></li>`; }).join('')}</ul></div></div>
+${dock(go('terug', 'Terug'))}`;
+    },
+    dossier() {
+      const r = S.round, stukken = [1, 2, 3].slice(0, r.act).flatMap(a => moordFeiten(r, a).map(f => [f[0], f[1]]));
+      return moordBlad('Het dossier', 'Alles wat al voorgelezen is, en zeker waar is', [...stukken.reverse(), ['Het slachtoffer', moordZaak(r).slacht]], go('terug', 'Terug'));
+    },
+    kies: () => `<div class="stage" style="flex:1"><div class="in"><h1 class="mh1" tabindex="-1">Wie wil de eigen kaart zien?</h1><p>Duid je personage aan en neem de gsm even apart.</p>${moordKies(S.round, S.round.kijk)}</div></div>${dock(go('mijnpas', S.round.kijk ? 'Verder' : 'Duid eerst iemand aan', !S.round.kijk), link('terug', 'Terug'))}`,
+    mijnpas: () => moordPas(S.round, S.round.kijk, 'Alleen voor', go('mijn', 'Toon mijn kaart'), link('terug', 'Terug') + link('mijne', 'Iemand anders')),
+    mijn() {
+      const r = S.round, n = r.act + 2;
+      return moordRolblad(r, r.kijk, r.page, go('bladmijn', r.page + 1 < n ? 'Lees verder' : 'Verberg mijn kaart'), `Alleen voor ${moordNamen(r, r.kijk)}, blad ${r.page + 1} van ${n}`);
+    },
+    point() {
+      const r = S.round;
+      return `<div class="stage mverhaal" style="flex:1"><div class="in"><h1 tabindex="-1">${r.ties ? 'Gelijke stand: wijs opnieuw' : 'Wie is de moordenaar?'}</h1><p>${r.ties ? 'Wijs nu alleen naar iemand uit de gelijke stand. Is het weer gelijk, dan ontsnapt de moordenaar.' : 'Eerst mag elk personage één zin zeggen: “Ik was het niet, want…” Overleg daarna niet meer.'}</p><p>Leg de gsm in het midden. De app telt af van 3, en bij “Wijs!” wijst iedereen tegelijk naar één verdachte. Ook de moordenaar wijst.</p></div></div>
+${dock(go('count', 'Tel af'), (r.ties ? '' : link('terugpraten', 'Terug')) + link('wieiswie', 'Wie is wie') + link('stop', 'Stoppen'))}`;
+    },
+    stem() {
+      const r = S.round, a = r.accused[0];
+      return `<div class="stage" style="flex:1"><div class="in"><h1 class="mh1" tabindex="-1">Wie kreeg de meeste vingers?</h1><p>${r.cast.some(o => o.ps.length > 1) ? 'Vingers naar hetzelfde duo tel je samen.' : 'Duid het personage van die speler aan.'}</p>${moordKies(r, a)}</div></div>${dock(go('beschuldig', a ? `Beschuldig ${moordRol(r, a).n}` : 'Duid eerst iemand aan', !a), link('gelijk', 'Gelijke stand') + link('recount', 'Opnieuw wijzen'))}`;
+    },
+    oordeel() {
+      const r = S.round, a = r.accused[0];
+      return a ? `<div class="stage solo"><div class="in"><p>Jullie beschuldigen</p><h1 class="fit" style="--n:${Math.max(9, longest(moordRol(r, a).n))}" tabindex="-1">${moordTitel(r, a)}</h1><p>${moordNamen(r, a)}, wat zijn ${moordDuo(r, a) ? 'jullie' : 'je'} laatste woorden?</p>${moordGroot(r, a)}</div></div>${dock(go('waarheid', 'Toon wat er echt gebeurde'))}`
+        : `<div class="stage mverhaal" style="flex:1"><div class="in"><h1 tabindex="-1">Jullie raken het niet eens</h1><p>Twee keer gelijk. Terwijl iedereen door elkaar roept, stapt de moordenaar rustig naar buiten.</p></div></div>${dock(go('waarheid', 'Toon wat er echt gebeurde'))}`;
+    },
+    geheimen() {
+      const r = S.round, n = Math.ceil(r.slot.length / 2), nu = r.slot.slice(r.page * 2, r.page * 2 + 2);
+      return `<div class="stage"><div class="in"><p class="mkop">${esc(nameOf(moordLezer(r)))}, lees voor</p><h1 class="mh1" tabindex="-1">${r.page ? 'En wie nog?' : 'Iedereen had iets te verbergen'}</h1></div></div>
+<div class="body mblad"><div class="in">${nu.map(c => `<section class="mgeheim"><span class="mgez">${moordFigs(r, c)}</span><div><p>${moordVul(r, moordRol(r, c).e, c)}</p><p class="note">Onschuldig. ${moordOnschuld(r, c)}</p></div></section>`).join('')}</div></div>
+${dock(go('geheimen', r.page + 1 < n ? 'Wie nog?' : 'Toon de moordenaar'))}`;
+    },
+    ontmasker() {
+      const r = S.round, n = moordRol(r, r.dader).n, duo = moordDuo(r, r.dader);
+      const slot = r.accused[0] === r.dader ? `${duo ? 'zijn' : 'is'} ontmaskerd. De groep wint!` : duo ? 'hebben iedereen bedrogen en winnen!' : 'heeft iedereen bedrogen en wint!';
+      return `<div class="stage solo"><div class="in"><p>De moordenaar is</p><h1 class="fit" style="--n:${Math.max(9, longest(n))}" tabindex="-1">${cap(n)}</h1><p><b>${moordNamen(r, r.dader)}</b> ${slot}</p>${moordGroot(r, r.dader, true)}</div></div>${dock(go('verhaal', 'Hoe is het gebeurd?'))}`;
+    },
+    verhaal() {
+      const r = S.round, w = moordRol(r, r.dader), v = w.v.map(t => moordVul(r, t, r.dader)), lees = `${esc(nameOf(moordLezer(r)))}, lees voor`;
+      return r.page === 0 ? moordBlad('Zo ging het', lees, [['Waarom', v[0]], ['Hoe', v[1]], ['En daarna', v[2]]], go('verhaal2', 'Toon de sporen'))
+        : moordBlad('Zo kon je het weten', 'Alle sporen wijzen naar dezelfde persoon', [...r.sporen.map((i, n) => [moordZaak(r).sporen[i].naam, `De dader: ${moordKen(r, r.dader, i)}. ${n < 2 ? `Voorgelezen in bedrijf ${n + 2}.` : `Dat wist alleen ${moordNamen(r, Object.keys(r.bewijs).find(h => r.bewijs[h].k === 'spoor'))}.`}`]), ['Wat niet klopte', `${moordVul(r, '{X}', r.dader)} zei: “${w.c}”</p><p>${w.h}`]], go('einde', 'Naar het einde'));
+    },
+    einde() {
+      const r = S.round, won = r.accused[0] === r.dader, k = S.keep.moord || {};
+      return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${won ? 'De groep wint' : 'De moordenaar wint'}</h1><p style="margin-inline:auto">${won ? `Jullie hebben ${moordRol(r, r.dader).n} ontmaskerd. Goed gespeurd.` : `${moordTitel(r, r.dader)} is ermee weggekomen. ${r.accused[0] ? `Sorry, ${moordNamen(r, r.accused[0])}.` : ''}`}</p><div class="duo">${moordFigs(r, r.dader, true)}</div></div></div>
+<div class="body"><div class="in"><section><h2>Wie speelde wie?</h2><ul class="rows">${r.cast.flatMap(o => o.ps.map(id => `<li>${fig(byId(id), o.c === r.dader)}<b>${esc(nm(id))}<small>${moordTitel(r, o.c)}</small></b>${o.c === r.dader ? '<span class="tag">dader</span>' : '<span></span>'}</li>`)).join('')}</ul></section>
+<section><h2>Stand op deze gsm</h2><p>Opgelost: ${k.groep || 0}. Ontsnapt: ${k.dader || 0}.</p></section></div></div>${dock(go('start', 'Nog een zaak'), link('home', 'Spelers en instellingen'))}`;
+    }
+  },
+  actions: {
+    decor() { const r = S.round; if (r.page < 2) { r.page++; r.step++; } else { r.page = 0; r.turn = 0; moordGa('pass'); } },
+    toon() { S.round.page = 0; moordGa('card'); },
+    blad() { const r = S.round; if (r.page < 2) { r.page++; r.step++; } else this.klaar(); },
+    klaar() {
+      const r = S.round;
+      r.page = 0;
+      if (++r.turn < r.cast.length) return moordGa('pass');
+      r.turn = 0; r.feit = 0; moordGa('feit');
+    },
+    feit() { const r = S.round; if (r.feit + 1 < moordFeiten(r, r.act).length) { r.feit++; r.step++; } else if (r.act === 1) { r.turn = 0; moordGa('voorstel'); } else this.praat(); },
+    voorstel() { const r = S.round; if (r.turn + 1 < r.cast.length) { r.turn++; r.step++; } else this.praat(); },
+    praat() {
+      const r = S.round, eigen = r.cast.map(o => ['q', o.c]), al = MOORD_VRAGEN[r.act].map((_, i) => ['a', i]);
+      r.vragen = r.act === 1 ? shuffle([...eigen, ...al]) : [...shuffle(al), ...shuffle(eigen)];
+      r.vraag = 0; r.om = false; r.timer = opt().klok ? { left: opt().klok * 60, end: null } : null;
+      moordGa('play');
+      if (r.timer) runClock();
+    },
+    andere() { S.round.vraag++; },
+    loop() { runClock(); },
+    pauze() { stopClock(); },
+    verder() { const r = S.round; stopClock(); moordGa(r.act < 3 ? 'bedrijf' : 'point'); r.terug = 'play'; },
+    begin() { const r = S.round; r.act++; r.timer = null; r.om = false; r.turn = 0; r.page = 0; r.terug = null; moordGa('pass'); },
+    terugpraten() { S.round.terug = null; moordGa('play'); },
+    // Naslag: onthoudt vanwaar je kwam
+    wieiswie() { S.round.terug = S.screen; S.screen = 'wie'; },
+    dossier() { S.round.terug = S.screen; S.screen = 'dossier'; },
+    mijne() { const r = S.round; if (S.screen === 'play') r.terug = 'play'; r.kijk = null; S.screen = 'kies'; },
+    terug() { const r = S.round; S.screen = r.terug || 'play'; r.page = ['pass', 'card'].includes(S.screen) ? 0 : r.page; r.terug = null; r.kijk = null; },
+    mijnpas() { S.screen = 'mijnpas'; },
+    mijn() { S.round.page = 0; moordGa('mijn'); },
+    bladmijn() { const r = S.round; if (r.page + 1 < r.act + 2) { r.page++; r.step++; } else this.terug(); },
+    strike(v) { const r = S.round; r.weg = r.weg.includes(v) ? r.weg.filter(x => x !== v) : [...r.weg, v]; },
+    pick(v) { const r = S.round; if (S.screen === 'stem') r.accused = [v]; else r.kijk = v; },
+    gelijk() { const r = S.round; r.accused = []; if (r.ties++) moordGa('oordeel'); else moordGa('point'); },
+    beschuldig() { moordGa('oordeel'); },
+    waarheid() {
+      const r = S.round, a = r.accused[0], goed = shuffle(r.cast.map(o => o.c).filter(c => c !== r.dader && c !== a));
+      r.slot = a && a !== r.dader ? [...goed, a] : goed; r.page = 0; moordGa('geheimen');
+    },
+    geheimen() {
+      const r = S.round;
+      if ((r.page + 1) * 2 < r.slot.length) { r.page++; r.step++; return; }
+      const k = S.keep.moord ??= { groep: 0, dader: 0 }; k[r.accused[0] === r.dader ? 'groep' : 'dader']++;
+      beep(300, 500); moordGa('ontmasker');
+    },
+    verhaal() { S.round.page = 0; moordGa('verhaal'); },
+    verhaal2() { S.round.page = 1; S.round.step++; },
+    einde() { moordGa('einde'); }
+  }
+});

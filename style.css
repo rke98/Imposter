@@ -478,3 +478,49 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 @media(max-width:350px){.opd-dock .in>p{gap:8px}}
 @media(max-height:480px){.opd-play .clock{font-size:80px}.opd-play h1{font-size:32px}}
 @media(prefers-reduced-motion:no-preference){.opd-snips path{animation:opd-snip 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes opd-snip{from{transform:translateY(-5px) rotate(-25deg)}to{transform:translateY(6px) rotate(30deg)}}}
+
+/* Moordmysterie: verhalende schermen, geheime bladen en het overzicht Wie is wie */
+[data-look=moord][data-screen=ontmasker]{--bg:#ff5442;--dim:#ff8a7c}
+.mkop{font-weight:800}
+.mkop+h1{margin-top:6px}
+.mverhaal h1{font-size:clamp(42px,12vw,72px)}
+.mverhaal p:not(.mkop){font-size:19px;margin-top:12px}
+.mverhaal p.note{font-size:16px;font-weight:700}
+.mh1{font-size:clamp(38px,10.5vw,60px)}
+.mblad{padding-block:20px 24px}
+.mblad.mblad section+section{margin-top:18px}
+.mblad h2{font-size:26px;margin-bottom:4px}
+.mblad p+p{margin-top:8px}
+.mblad .note{font-size:15px}
+.mduo{font-size:min(76px,calc(140vw / var(--n)))}
+.mtips,.mdoe{margin:0;padding-left:20px;max-width:58ch}
+.mtips li+li,.mdoe li+li{margin-top:6px}
+.mdoe{margin-top:12px}
+.mknop{display:grid;grid-template-columns:1fr 1fr 1fr}
+.mknop .opt{padding:9px 0;font-size:16px;background:var(--dim)}
+.mvraag{font-size:20px}
+.mklok{display:flex;align-items:center;gap:18px}
+.mklok .clock{font-size:64px;margin:6px 0 0}
+.mwie{list-style:none;margin:0;padding:0}
+.mwie button{overflow-wrap:anywhere;width:100%;background:none;text-align:left;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:3px solid var(--ink);align-items:center;font-size:17px;line-height:1.35}
+.mwie small{display:block;font-size:15px;font-weight:500}
+.mken{display:block;font-weight:800;font-size:15px}
+.mwie [aria-pressed=true]>span:last-child{text-decoration:line-through;text-decoration-thickness:2px;color:#6d655f}
+.mwie [aria-pressed=true] .mgez{opacity:.35}
+.mgez .fig+.fig{margin-top:4px}
+.mgeheim{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:start}
+.pick small{display:block;font-weight:500;font-size:15px;line-height:1.25}
+.mpaar{display:flex;justify-content:center;width:100%}.mpaar .fig{max-width:52px}
+@media(min-width:700px){.mwie{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.mwie li{display:grid}}
+.mgrootst{font-size:20px}
+.prop .fig{overflow:visible}.prop .fig+.fig{margin-left:-12%}
+@media(max-height:660px),(max-width:350px){.mblad{font-size:16px;line-height:1.38}.mblad h2{font-size:23px;margin-bottom:2px}.mblad.mblad section+section{margin-top:12px}.mgrootst{font-size:18px}.mblad{padding-block:14px 16px}}
+.pick.mkeus{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.pick.mkeus .fig{max-width:84px}.pick.mkeus .mpaar .fig{max-width:60px}
+/* Liggende gsm: kleinere titel, en de tekst in twee kolommen */
+@media(max-height:480px){
+ .mh1{font-size:32px}.mverhaal h1{font-size:40px}.mkop{font-size:15px}
+ .mblad>.in{columns:2;column-gap:28px}.mblad>.in>*{break-inside:avoid}.mblad>.in:has(.mwie){columns:auto}
+ .mblad.mblad section+section{margin-top:0}.mblad section{padding-bottom:10px}
+ .mverhaal p:not(.mkop){font-size:17px;margin-top:6px}
+ .mklok .clock{font-size:40px;margin:0}
+}

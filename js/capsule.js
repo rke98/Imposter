@@ -244,8 +244,8 @@ function capsHash() {
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch { try { location.hash = ''; } catch {} }
   return capsFind(h);
 }
-// De app stond al open en iemand tikt op een link: vóór de terugknop-code van de kern, anders denkt die dat je terugging.
-const capsLate = () => { const got = capsHash(); if (got) setTimeout(() => { dlg.close(); capsReceive(got); render(); }, 0); };
+// De app stond al open en iemand tikt op een link: de terugknop-code van de kern mag dan niet meelopen, anders denkt die dat je terugging.
+const capsLate = e => { const got = capsHash(); if (!got) return; e.stopImmediatePropagation(); setTimeout(() => { dlg.close(); capsReceive(got); render(); }, 0); };
 window.addEventListener('popstate', capsLate, true);
 window.addEventListener('hashchange', capsLate, true);
 // Blijf gelijk met andere tabbladen, en met de kalender als het middernacht wordt

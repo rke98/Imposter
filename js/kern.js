@@ -39,7 +39,7 @@ function fresh(items, key = x => x) {
   const used = S.used[S.game] ??= [];
   let pool = items.filter(x => !used.includes(key(x)));
   if (!pool.length) {
-    const mine = used.filter(u => items.some(x => key(x) === u)), keep = mine.slice(-Math.floor(items.length / 3));
+    const mine = used.filter(u => items.some(x => key(x) === u)), keep = mine.slice(mine.length - Math.floor(items.length / 3)); // niet slice(-n): bij n = 0 is dat alles
     S.used[S.game] = used.filter(u => !mine.includes(u) || keep.includes(u));
     pool = items.filter(x => !keep.includes(key(x)));
   }
@@ -210,6 +210,7 @@ function trap() {
 }
 try { trapped = !!history.state?.app; } catch {}
 window.addEventListener('popstate', () => {
+  if (/^#capsule=/.test(location.hash)) return; // een aangetikte link, geen terugknop: zie capsule.js
   trapped = false;
   const open = document.querySelector('dialog[open]');
   if (open) open.close();

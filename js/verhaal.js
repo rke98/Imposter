@@ -191,7 +191,7 @@ ${dock(go('start', 'Nog een keer'), link('print', 'Lees opnieuw') + link('home',
       r.draft = []; r.step = 0; verhaalTaak(r); S.screen = 'turn';
     },
     write() { S.screen = 'write'; },
-    swap() { verhaalTaak(S.round); S.round.swapped = true; },
+    swap() { verhaalTaak(S.round); S.round.swapped = true; lock(400); }, // de hoofdknop schuift naar deze plek
     submit() {
       const r = S.round, p = verhaalSchrijver(r);
       if (verhaalLeeg(r.draft[0])) return tell('Nog geen zin', 'Schrijf één zin die past bij de vorige. Het mag zo gek als je wilt.');

@@ -13,6 +13,18 @@ body,[data-look=imposter]{--bg:#ff5442;--dim:#ff8a7c}
 [data-look=wievanons]{--bg:#4fc3f7;--dim:#9adffb}
 [data-look=golf]{--bg:#ff8f70;--dim:#ffbca8}
 [data-look=eenwoord]{--bg:#bfe243;--dim:#daf08e}
+[data-look=gesprek]{--bg:#ff9a5c;--dim:#ffc29c}
+[data-look=dilemma]{--bg:#4fd1c5;--dim:#98e6de}
+[data-look=compliment]{--bg:#ff9ecb;--dim:#ffc8e2}
+[data-look=verhaal]{--bg:#7cc4ff;--dim:#b3dcff}
+[data-look=monster]{--bg:#a6e05a;--dim:#cbf09b}
+[data-look=moord]{--bg:#b39dff;--dim:#d3c6ff}
+[data-look=capsule]{--bg:#6fd3a4;--dim:#aae7c9}
+[data-look=opdracht]{--bg:#ffd21f;--dim:#ffe680}
+[data-look=spel]{--bg:#ff5442}
+[data-look=praten]{--bg:#ff9a5c}
+[data-look=maken]{--bg:#7cc4ff}
+[data-look=beleven]{--bg:#b39dff}
 [data-look=home]{--bg:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overflow-anchor:none}
@@ -38,7 +50,7 @@ svg{display:block}
 .mast p{margin-top:8px}
 .shelf{margin:0;padding:20px 18px 14px;max-width:1240px;margin-inline:auto;font-size:34px}
 .games{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.games li:first-child{grid-column:1/-1}
+.games li.wide{grid-column:1/-1}
 .games li{display:grid}
 .tile{position:relative;width:100%;min-height:300px;padding:18px 18px 0;display:flex;flex-direction:column;text-align:left;background:var(--bg);color:var(--ink);overflow:hidden}
 .tile>span{order:-1;width:100%;display:block;container-type:inline-size}
@@ -47,11 +59,19 @@ svg{display:block}
 .tile .pitch{display:block;text-wrap:balance;margin-top:7px;font-size:15px;line-height:1.3}
 /* De prent krijgt de ruimte die overblijft, dus nooit tekst erover */
 .tile .art{flex:1 0 132px;width:100%;height:132px;margin:8px 0 -3px;transition:transform .18s ease-out}
-.games li:first-child .big{--max:72px;font-size:44px;font-size:min(var(--max),calc(100cqw*2.02/var(--len)))}
-.games li:first-child .pitch{width:46%;margin-top:10px;font-size:17px;line-height:1.35}
-.games li:first-child .art{position:absolute;right:-10px;bottom:0;width:56%;height:72%;margin-bottom:-3px}
+.games li.wide .big{--max:72px;font-size:44px;font-size:min(var(--max),calc(100cqw*2.02/var(--len)))}
+.games li.wide .pitch{width:46%;margin-top:10px;font-size:17px;line-height:1.35}
+.games li.wide .art{position:absolute;right:-10px;bottom:0;width:56%;height:72%;margin-bottom:-3px}
 .tile:hover .art,.tile:active .art{transform:rotate(-3deg) scale(1.05)}
 .tile:focus-visible{outline-offset:-6px;box-shadow:none}
+/* Hoofdscherm: vier afdelingen die samen het scherm vullen */
+.front{min-height:calc(var(--vh)*100);display:flex;flex-direction:column}.front::after{display:none!important}
+.parts{list-style:none;margin:0 auto;padding:0;width:100%;max-width:1240px;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+.parts li{display:grid}.parts .tile{min-height:200px}.parts .art{flex-basis:96px;height:96px}
+.front .mast{padding-block:20px}.front h1{font-size:clamp(46px,14vw,96px)}
+.lucky{background:var(--ink);color:#fff;padding:11px 18px 14px;text-align:center;display:block;width:100%}
+.lucky .big{display:block;font-size:34px;margin-bottom:3px}
+.mast .back{margin:-8px 0 4px}
 .home::after{content:"";display:block;height:28px}
 
 /* Podium: de felle kleur loopt over het hele scherm */
@@ -76,7 +96,7 @@ svg{display:block}
 .cast .fig{max-width:96px;margin-inline:auto}
 .cast input{width:100%;min-height:46px;text-align:center;font-weight:800;padding:4px 6px;border:0;border-radius:0;background:#fff;clip-path:polygon(0 4%,100% 0,98% 100%,2% 95%)}
 .cast input:focus{outline:0;clip-path:none;box-shadow:0 0 0 3px var(--ink)}
-.cast input::placeholder,.write input::placeholder{color:#6d655f;opacity:1}
+.cast input::placeholder,.write :is(input,textarea)::placeholder{color:#6d655f;opacity:1}
 .x{position:absolute;top:-12px;right:-6px;width:44px;padding:0;background:none;display:grid;place-items:center}
 .x span{width:28px;height:28px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 18px/1 system-ui;clip-path:polygon(4% 0,100% 6%,94% 100%,0 92%)}
 .add{width:100%;height:100%;min-height:120px;border:3px dashed var(--ink);background:none;font-weight:800;line-height:1.2}
@@ -190,6 +210,7 @@ details .steps{margin-top:14px}
 .corner{position:absolute;z-index:1;right:18px;top:12px}
 .solo{position:relative}
 .write{display:grid;gap:12px;margin:20px auto 0;max-width:460px}
+.write textarea{width:100%;min-height:132px;resize:none;font:700 20px/1.35 Figtree,system-ui,sans-serif;color:inherit;border:0;border-radius:3px 7px 4px 8px;background:#fff;padding:14px}
 .write input{width:100%;min-height:62px;font-size:22px;font-weight:800;text-align:center;border:0;border-radius:3px 7px 4px 8px;background:#fff;padding:6px 10px}
 .hints{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .hints button,.hints li>span{display:block;background:#fff;padding:10px 17px;font:900 31px/1.05 var(--big);overflow-wrap:anywhere;text-align:left;border-radius:3px 7px 4px 8px}
@@ -243,10 +264,12 @@ details .steps{margin-top:14px}
  .hero .in{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-content:end}
  .hero .in>*{grid-column:1;justify-self:start}.hero .art{grid-column:2;grid-row:1/5;margin-bottom:-30px}
  .games{grid-template-columns:repeat(4,minmax(0,1fr))}
- .games li:first-child{grid-column:span 2}
+ .games li.wide{grid-column:span 2}
  .games:has(li:nth-child(5)) li:first-child{grid-row:span 2}
 }
-@media(min-width:1000px){.tile{min-height:320px}.tile .big{--max:50px}.games li:first-child .big{--max:88px}}
+@media(min-width:1000px),(max-height:480px) and (min-width:560px){.parts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:480px) and (min-width:560px){.front h1{font-size:min(8vw,13vh)}.front .mast{padding-block:12px}.parts .tile{padding:12px 14px 0;min-height:150px}.parts .art{flex-basis:70px;height:70px}.lucky{min-height:0;padding:8px}.lucky .big{font-size:26px;display:inline;margin-right:12px}}
+@media(min-width:1000px){.tile{min-height:320px}.tile .big{--max:50px}.games li.wide .big{--max:88px}}
 @media(prefers-reduced-motion:no-preference){
  .solo .fig,.duo .fig{animation:up .32s cubic-bezier(.2,1.3,.5,1) backwards}
  .duo .fig:nth-child(2){animation-delay:.05s}.duo .fig:nth-child(3){animation-delay:.1s}.duo .fig:nth-child(n+4){animation-delay:.15s}

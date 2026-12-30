@@ -48,17 +48,19 @@ function boot(data) {
   if (!d) try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
   const blank = S;
   if (d?.players?.length >= MIN) S = d.v === 2 ? { ...S, ...d } : upgrade(d);
-  for (const k of ['scores', 'opt', 'used', 'known']) S[k] ||= blank[k];
+  for (const k of ['scores', 'opt', 'used', 'known', 'keep']) S[k] ||= blank[k];
   for (const g of GAMES) S.opt[g.id] = { ...g.defaults, ...S.opt[g.id] };
   const o = S.opt.imposter;
   o.cats = (o.cats || []).filter(c => WORDS[c]);
   if (!o.cats.length) o.cats = CATS;
   if (S.round?.timer) S.round.timer.end = null;
+  if (S.screen === 'list' && !PARTS.some(p => p.id === S.part)) S.screen = 'home';
+  for (const g of GAMES) try { g.boot?.(); } catch {} // bv. een meegestuurde link openen
   conceal();
   if (S.screen === 'count') S.screen = game()?.pointScreen;
   try { render(); } catch {
     // Onleesbare ronde: namen en punten blijven, het spel begint opnieuw.
-    S.round = null; S.game = null; S.screen = 'home'; render();
+    S.round = null; DO.top(); render();
   }
 }
 const hot = window.claude?.hot;

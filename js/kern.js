@@ -1,13 +1,13 @@
 // Gedeelde kern: toestand, hulpjes, figuurtjes, en schermen die elk spel gebruikt.
 // Een spel meldt zich aan met GAMES.push({...}); zie README.md voor de velden.
 const GAMES = [];
-const MIN = 3, MAX = 16, KEY = 'imposter-v1';
+const MIN = 2, MAX = 16, KEY = 'imposter-v1';
 
 // ---------- Toestand ----------
 let S = {
   v: 2, screen: 'home', game: null, nextId: 5,
   players: [1, 2, 3, 4].map(id => ({ id, name: '' })),
-  scores: {}, opt: {}, used: {}, known: {}, round: null
+  scores: {}, opt: {}, used: {}, known: {}, keep: {}, part: null, round: null
 };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const game = () => GAMES.find(g => g.id === S.game);
@@ -102,15 +102,33 @@ const ranking = (gain, evil = []) => `<ol class="rows">${[...S.players].sort((a,
 
 const pickList = (ps, on) => `<ul class="pick">${ps.map(p => `<li><button data-a="pick" data-v="${p.id}" aria-pressed="${on.includes(p.id)}">${fig(p)}${esc(nameOf(p))}</button></li>`).join('')}</ul>`;
 
+// De vier afdelingen van het hoofdscherm. Een onderdeel hoort bij een afdeling via zijn group.
+const PARTS = [
+  { id: 'spel', name: 'Spelletjes', line: 'Bluffen, raden en winnen', intro: 'Bluffen, raden en winnen. Bij elk spel lees je eerst de uitleg.', groups: [['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']] },
+  { id: 'praten', name: 'Praten', line: 'Vragen, keuzes en complimenten', intro: 'Leer elkaar beter kennen. Niemand wint, niemand verliest.', groups: [['praten']] },
+  { id: 'maken', name: 'Samen maken', line: 'Schrijf en teken om beurt', intro: 'Maak om beurt iets waar niemand het geheel van kent, tot het einde.', groups: [['maken']] },
+  { id: 'beleven', name: 'Samen beleven', line: 'Een moord, een opdracht, een geheim', intro: 'Voor een avond die jullie niet snel vergeten.', groups: [['beleven']] }
+];
+const partOf = g => PARTS.find(p => p.groups.some(([id]) => id === g.group));
+const how = g => partOf(g).id === 'spel' ? 'Zo speel je' : 'Zo werkt het';
+const tile = (g, wide) => `<li${wide ? ' class="wide"' : ''}><button class="tile" data-look="${g.id}" data-a="open" data-v="${g.id}">${poster(g.id)}<span><span class="big" style="--n:${g.name.length > 10 ? longest(g.name) : g.name.length};--len:${g.name.length}">${g.name}</span><small>${g.min}+ spelers, ${g.time.replace(' tot ', '-').replace('minuten', 'min')}</small><span class="pitch">${g.pitch}</span></span></button></li>`;
+
 let left = 3, timer;
 const VIEW = {
-  home: () => `<div class="home"><header class="mast"><div class="in"><h1 tabindex="-1">Kies een spel</h1><p>Elf spellen voor je groep, met één gsm. Bij elk spel lees je eerst de uitleg.</p></div></header>
-${[['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']].map(([id, title]) => `<h2 class="shelf">${title}</h2><ul class="games">${GAMES.filter(g => g.group === id).map(g => `<li><button class="tile" data-look="${g.id}" data-a="open" data-v="${g.id}">${poster(g.id)}<span><span class="big" style="--n:${g.name.length > 10 ? longest(g.name) : g.name.length};--len:${g.name.length}">${g.name}</span><small>${g.min}+ spelers, ${g.time.replace(' tot ', '-').replace('minuten', 'min')}</small><span class="pitch">${g.pitch}</span></span></button></li>`).join('')}</ul>`).join('')}</div>`,
+  home: () => `<div class="home front"><header class="mast"><div class="in"><h1 tabindex="-1">Wat doen we vanavond?</h1></div></header>
+<ul class="parts">${PARTS.map(p => `<li><button class="tile" data-look="${p.id}" data-a="part" data-v="${p.id}">${poster(p.id)}<span><span class="big" style="--n:10">${p.name}</span><span class="pitch">${p.line}</span></span></button></li>`).join('')}</ul>
+<button class="lucky" data-a="lucky"><span class="big">Kies voor ons</span><span>De app pikt er iets uit voor ${S.players.length} spelers</span></button></div>`,
+
+  list() {
+    const p = PARTS.find(o => o.id === S.part);
+    return `<div class="home"><header class="mast"><div class="in"><button class="link back" data-a="top">‹ Hoofdscherm</button><h1 tabindex="-1">${p.name}</h1><p>${p.intro}</p></div></header>
+${p.groups.map(([id, title]) => { const gs = GAMES.filter(g => g.group === id); return `${title ? `<h2 class="shelf">${title}</h2>` : ''}<ul class="games">${gs.map((g, i) => tile(g, !i || gs.length === 2)).join('')}</ul>`; }).join('')}</div>`;
+  },
 
   intro() {
     const g = game(), n = S.players.length, short = g.min - n;
-    return `<div class="stage hero"><div class="in"><button class="link back" data-a="menu">‹ Alle spellen</button><h1 tabindex="-1">${g.name}</h1><p>${g.pitch}</p></div>${poster(g.id)}</div>
-<div class="body"><div class="in"><section><details id="how" ${S.known[g.id] ? '' : 'open'}><summary>Zo speel je</summary>${steps(g)}</details></section></div></div>
+    return `<div class="stage hero"><div class="in"><button class="link back" data-a="menu">‹ ${partOf(g).name}</button><h1 tabindex="-1">${g.name}</h1><p>${g.pitch}</p></div>${poster(g.id)}</div>
+<div class="body"><div class="in"><section><details id="how" ${S.known[g.id] ? '' : 'open'}><summary>${how(g)}</summary>${steps(g)}</details></section></div></div>
 <div class="stage"><div class="in"><h2>Wie speelt er mee?</h2><p>Vul de namen in, in de volgorde waarin jullie zitten.</p>
 <ul class="cast">${S.players.map((p, i) => `<li>${fig(p)}<input id="name-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Speler ${i + 1}" aria-label="Naam van speler ${i + 1}" maxlength="14" autocomplete="off" enterkeyhint="next">${n > MIN ? `<button class="x" data-a="del" data-v="${p.id}" aria-label="${esc(nameOf(p))} verwijderen"><span>×</span></button>` : ''}</li>`).join('')}
 ${n < MAX ? '<li><button class="add" data-a="add">Speler toevoegen</button></li>' : ''}</ul></div></div>
@@ -149,8 +167,12 @@ document.getElementById('rules-ok').onclick = () => document.getElementById('rul
 // ---------- Bediening die elk spel deelt ----------
 const leave = () => { stopClock(); S.round = null; S.screen = 'intro'; };
 const DO = {
-  open(v) { S.game = v; S.screen = 'intro'; },
-  menu() { S.game = null; S.screen = 'home'; },
+  top() { S.game = null; S.part = null; S.screen = 'home'; },
+  part(v) { S.part = v; S.screen = 'list'; },
+  open(v) { S.game = v; S.part = partOf(game()).id; S.screen = 'intro'; },
+  menu() { S.part = partOf(game()).id; S.game = null; S.screen = 'list'; },
+  // Iets willekeurigs dat past bij het aantal spelers, en niet twee keer na elkaar hetzelfde
+  lucky() { const fit = GAMES.filter(g => g.min <= S.players.length && g.id !== S.lucky); S.lucky = fit[rnd(fit.length)].id; DO.open(S.lucky); },
   add() { S.players.push({ id: S.nextId++, name: '' }); },
   del(v) {
     const p = byId(+v), has = Object.values(S.scores).some(s => s[p.id]);
@@ -167,10 +189,10 @@ const DO = {
     game().start();
   },
   rules() {
-    document.getElementById('rules-in').innerHTML = `<h2>${game().name}: zo speel je</h2>${steps(game())}`;
+    document.getElementById('rules-in').innerHTML = `<h2>${game().name}: ${how(game()).toLowerCase()}</h2>${steps(game())}`;
     const d = document.getElementById('rules'); d.showModal(); d.scrollTop = 0;
   },
-  stop() { ask('Dit spel stoppen?', 'Wat nu bezig is, vervalt.', 'Stoppen', () => { leave(); render(); }); },
+  stop() { ask('Wil je stoppen?', 'Wat nu bezig is, vervalt.', 'Stoppen', () => { leave(); render(); }); },
   home: leave,
   count() { clearTimeout(timer); left = 3; S.screen = 'count'; beep(); timer = setTimeout(tick, 1000); },
   recount() { S.screen = game().pointScreen; },
@@ -179,12 +201,30 @@ const DO = {
   pause() { stopClock(); }
 };
 
+// ---------- Terugknop van de gsm ----------
+// Terug gaat één scherm hoger in plaats van de app te sluiten; midden in een spel vraagt de app het eerst.
+let trapped = false;
+function trap() {
+  if (trapped || S.screen === 'home') return;
+  try { history.pushState({ app: 1 }, ''); trapped = true; } catch {}
+}
+try { trapped = !!history.state?.app; } catch {}
+window.addEventListener('popstate', () => {
+  trapped = false;
+  const open = document.querySelector('dialog[open]');
+  if (open) open.close();
+  else if (S.screen === 'list') DO.top();
+  else if (S.screen === 'intro') DO.menu();
+  else if (S.screen !== 'home') DO.stop();
+  render(); trap();
+});
+
 // ---------- Tekenen op het scherm ----------
 let shown = '', lockedUntil = 0;
 const locked = () => performance.now() < lockedUntil;
 const lock = ms => { lockedUntil = performance.now() + ms; };
 function render() {
-  const key = [S.game, S.screen, S.round?.turn, S.round?.step].join();
+  const key = [S.part, S.game, S.screen, S.round?.turn, S.round?.step].join();
   document.body.dataset.look = S.game || 'home';
   document.body.dataset.screen = S.screen;
   app.innerHTML = (VIEW[S.screen] || game().views[S.screen])();
@@ -197,5 +237,6 @@ function render() {
     if (shown) { lock(400); app.querySelector('h1')?.focus({ preventScroll: true }); }
     scrollTo(0, 0);
     shown = key;
+    trap();
   }
 }

@@ -117,7 +117,7 @@ const PARTS = [
   { id: 'spel', name: 'Spelletjes', line: 'Bluffen, raden en winnen', intro: 'Bluffen, raden en winnen. Bij elk spel lees je eerst de uitleg.', groups: [['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Lachen en raden']] },
   { id: 'praten', name: 'Praten', line: 'Vragen, keuzes en complimenten', intro: 'Leer elkaar beter kennen. Niemand wint, niemand verliest.', groups: [['praten']] },
   { id: 'maken', name: 'Samen maken', line: 'Schrijf en teken om beurt', intro: 'Iedereen maakt een stukje. Pas op het einde zien jullie het geheel.', groups: [['maken']] },
-  { id: 'beleven', name: 'Samen beleven', line: 'Een moord en gekke opdrachten', intro: 'Voor een avond die jullie niet snel vergeten.', groups: [['beleven']] }
+  { id: 'beleven', name: 'Samen beleven', line: 'Een moord, een kraak, een missie', intro: 'Voor een avond die jullie niet snel vergeten.', groups: [['beleven']] }
 ];
 const partOf = g => PARTS.find(p => p.groups.some(([id]) => id === g.group));
 const how = g => partOf(g).id === 'spel' ? 'Zo speel je' : 'Zo werkt het';
@@ -126,13 +126,13 @@ const tile = (g, wide) => `<li${wide ? ' class="wide"' : ''}><button class="tile
 let left = 3, timer;
 const VIEW = {
   home: () => `<div class="home front"><header class="mast"><div class="in"><h1 tabindex="-1">Wat doen we vanavond?</h1></div></header>
-<ul class="parts">${PARTS.map(p => `<li><button class="tile" data-look="${p.id}" data-a="part" data-v="${p.id}">${poster(p.id)}<span><span class="big" style="--n:10">${p.name}</span><span class="pitch">${p.line}</span></span></button></li>`).join('')}</ul>
+<ul class="parts">${PARTS.map(p => `<li><button class="tile" data-look="${p.id}" data-a="part" data-v="${p.id}">${poster(p.id)}<span><span class="big" style="--n:10">${p.name}</span><span class="pitch">${p.line}</span></span></button></li>`).join('')}</ul>${GAMES.map(g => [g, g.banner?.()]).filter(([, b]) => b).map(([g, [t, s]]) => `<button class="loopt" data-look="${g.id}" data-a="open" data-v="${g.id}"><span class="big">${t}</span><span>${s}</span></button>`).join('')}
 <button class="lucky" data-a="lucky"><svg viewBox="96 74 100 116" aria-hidden="true">${ART.steen}</svg><span><span class="big">Kies voor ons</span><span>De app pikt er iets uit${S.players.some(p => p.name.trim()) ? ` voor ${S.players.length} spelers` : ''}</span></span></button></div>`,
 
   list() {
     const p = PARTS.find(o => o.id === S.part);
     return `<div class="home"><header class="mast"><div class="in"><button class="link back" data-a="top">‹ Hoofdscherm</button><h1 tabindex="-1">${p.name}</h1><p>${p.intro}</p></div></header>
-${p.groups.map(([id, title]) => { const gs = GAMES.filter(g => g.group === id); return `${title ? `<h2 class="shelf">${title}</h2>` : ''}<ul class="games">${gs.map((g, i) => tile(g, !i || gs.length === 2)).join('')}</ul>`; }).join('')}</div>`;
+${p.groups.map(([id, title]) => { const gs = GAMES.filter(g => g.group === id); return `${title ? `<h2 class="shelf">${title}</h2>` : ''}<ul class="games">${gs.map((g, i) => tile(g, !i || (gs.length % 2 === 0 && i === gs.length - 1))).join('')}</ul>`; }).join('')}</div>`;
   },
 
   intro() {
@@ -182,7 +182,7 @@ const DO = {
   open(v) { S.game = v; S.part = partOf(game()).id; S.screen = 'intro'; },
   menu() { S.part = partOf(game()).id; S.game = null; S.screen = 'list'; },
   // Iets willekeurigs dat past bij het aantal spelers, en niet twee keer na elkaar hetzelfde
-  lucky() { const fit = GAMES.filter(g => g.min <= S.players.length && g.id !== S.lucky); S.lucky = fit[rnd(fit.length)].id; DO.open(S.lucky); },
+  lucky() { const fit = GAMES.filter(g => g.min <= S.players.length && g.id !== S.lucky && !g.banner?.()); S.lucky = fit[rnd(fit.length)].id; DO.open(S.lucky); },
   names() {}, // start.js zet de cursor in het eerste vakje
   // Het nummer bepaalt gezicht en stiftkleur (16 stuks): neem het laagste dat nog vrij is, dan lijken er geen twee op elkaar.
   add() { let id = 1; while (S.players.some(p => (p.id - id) % MAX === 0)) id++; S.players.push({ id, name: '' }); },

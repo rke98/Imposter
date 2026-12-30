@@ -14,6 +14,7 @@ Vermaak voor een avond met 2 tot 16 vrienden, op één gsm. Open `index.html` in
 | Verboden woord | vanaf 4 | Twee teams leggen woorden uit zonder de verboden woorden te zeggen. |
 | Hoedjesspel | vanaf 4 | Twee teams raden drie rondes lang dezelfde woorden: omschrijven, één woord, uitbeelden. |
 | Tikkende bom | vanaf 3 | Noem iets dat past en geef de gsm door voor hij ontploft. |
+| Durf te bieden | vanaf 4 | Twee teams bieden tegen elkaar op, tot iemand het moet bewijzen. |
 | Wie van ons? | vanaf 3 | Vragen waarbij iedereen tegelijk naar iemand wijst. |
 | Golflengte | vanaf 3 | Raad samen met één hint de juiste plek op een schijf. |
 | Eén hint | vanaf 4 | Iedereen typt een geheime hint voor de rader; dubbele hints vallen weg. |
@@ -38,11 +39,13 @@ Vermaak voor een avond met 2 tot 16 vrienden, op één gsm. Open `index.html` in
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
 | Moordmysterie | vanaf 4 | Drie zaken met telkens een andere dader. De app leidt de avond. |
+| Geheime missies | vanaf 4 | Voer de hele avond stiekem je missie uit, ook tijdens andere spellen. |
+| De kraak | vanaf 3 | Iedereen kent een stukje van de oplossing. Open samen de sloten voor de tijd om is. |
 | Groepsopdrachten | vanaf 2 | Uitdagingen voor thuis, op café of onderweg. |
 
 De volledige uitleg staat in de app: op de startpagina van elk spel en tijdens het spelen achter "Uitleg".
 
-Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor bewaarde verhalen en monsters.
+Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor bewaarde verhalen en monsters, en voor geheime missies die nog lopen.
 
 ## Opbouw van de code
 
@@ -51,7 +54,7 @@ Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en s
 - `js/kern.js`: gedeelde schermen (hoofdscherm, afdelingen, uitleg en spelers, aftellen), scores en klok.
 - `js/plaatjes.js`: de prent van elk spel en de gezichten van de spelers.
 - `js/geheim.js`: de motor voor spellen met een geheime rol. Imposter, Undercover, De spion en De valse kunstenaar gebruiken die.
-- `js/teams.js`: gedeeld door de spellen met twee teams (Verboden woord en Hoedjesspel).
+- `js/teams.js`: gedeeld door de spellen met twee teams (Verboden woord, Hoedjesspel en Durf te bieden).
 - `js/<spel>.js`: één bestand per onderdeel. De nieuwere bevatten ook hun eigen teksten en prent.
 - `js/moordzaken.js`: de verhalen van het Moordmysterie.
 - `js/start.js`: koppelt de knoppen en laadt wat bewaard is.

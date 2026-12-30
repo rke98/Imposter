@@ -1,4 +1,4 @@
-// Gedeeld door de spellen met twee teams (Verboden woord en Hoedjesspel).
+// Gedeeld door de spellen met twee teams (Verboden woord, Hoedjesspel en Durf te bieden).
 // r.step telt de beurten: de teams wisselen af en in elk team schuift de uitlegger door.
 const TEAM = ['Team Zon', 'Team Maan'];
 const vTeam = r => r.step % 2;

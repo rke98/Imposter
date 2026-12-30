@@ -20,6 +20,9 @@ body,[data-look=imposter]{--bg:#ff5442;--dim:#ff8a7c}
 [data-look=monster]{--bg:#a6e05a;--dim:#cbf09b}
 [data-look=moord]{--bg:#b39dff;--dim:#d3c6ff}
 [data-look=opdracht]{--bg:#ffd21f;--dim:#ffe680}
+[data-look=missies]{--bg:#4fd1c5;--dim:#98e6de}
+[data-look=kraak]{--bg:#7cc4ff;--dim:#b3dcff}
+[data-look=durf]{--bg:#ff9a5c;--dim:#ffc29c}
 [data-look=spel]{--bg:#ff5442}
 [data-look=praten]{--bg:#ff9a5c}
 [data-look=maken]{--bg:#7cc4ff}
@@ -278,6 +281,7 @@ details .steps{margin-top:14px}
  .games{grid-template-columns:repeat(4,minmax(0,1fr))}
  .games li.wide{grid-column:span 2}
  .games:has(li:nth-child(5)) li:first-child{grid-row:span 2}
+ .games li.wide:nth-child(4){grid-column:1/-1}
 }
 /* Tablet: iets grotere tekst, en in de hoogte twee affiches naast elkaar */
 @media(min-width:700px) and (min-height:800px){body{font-size:20px}.steps b{font-size:21px}.note{font-size:18px}.pick button{font-size:17px}.tile .pitch,.games li.wide .pitch{font-size:19px}.tile small{font-size:16px}.lucky .big{font-size:42px}.lucky svg{width:68px}.gesppeil{font-size:18px}}
@@ -523,3 +527,61 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
  .mklok .clock{font-size:40px;margin:0}
  .solo .mduo{font-size:44px}.stage:has(.mtaak) .duo{display:none}
 }
+
+/* Geheime missies */
+.loopt{background:var(--bg);padding:12px 18px 14px;text-align:center;width:100%;display:block}
+.loopt .big{display:block;font-size:30px;margin-bottom:3px}
+.front:has(.loopt) .parts .tile{min-height:150px}.front:has(.loopt) .parts .art{flex-basis:70px;height:70px}
+.mis-kop{font-size:clamp(40px,11.5vw,70px)}
+.mis-lijst{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.mis-lijst li{background:#fff;padding:14px 16px;border-radius:3px 7px 4px 8px;overflow-wrap:anywhere}
+.mis-lijst b{display:block;font:900 27px/1.08 var(--big)}
+.mis-lijst small{display:block;font-size:15px;font-weight:700;margin-top:5px}
+.mis-lijst small:first-child{margin:0 0 4px}
+.mis-lijst .link{padding-left:0}
+.mis-tekst{font:900 27px/1.08 var(--big)}
+.body .mis-tekst+.note{margin:4px 0 12px}
+.mis-door{margin:14px 0 8px}
+.mis-log{list-style:none;margin:0;padding:0}
+.mis-log li{padding:10px 0;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
+.mis-log b{display:block}.mis-log small{display:block;font-size:15px}
+
+/* De kraak */
+.kr-plek{font-size:min(76px,calc(158vw / var(--n)))}
+.kr-plan{list-style:none;margin:0;padding:0}.kr-plan li{padding:10px 0;border-bottom:3px solid var(--ink)}.kr-plan b{display:block;font:900 26px/1.1 var(--big)}
+.kr-slot{flex:1}.kr-slot .in{padding-block:12px 14px}
+.kr-slot .clock,[data-look=kraak]:is([data-screen=wie],[data-screen=spiek]) .clock{font-size:64px;margin:0 0 6px}
+.kr-kop h1{font-size:clamp(34px,9.5vw,54px)}.kr-kop p{margin-top:3px}
+.kr-meld{background:var(--dim);padding:8px 12px;margin:10px 0 12px;font-weight:700;border-radius:3px 7px 4px 8px;max-width:none}
+.kr-meld.fout{background:var(--ink);color:#fff}
+.kr-draden{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kr-draden button{position:relative;width:100%;min-height:48px;background:var(--c);color:var(--t);font:900 25px/1 var(--big);display:flex;align-items:center;justify-content:center;border:3px solid var(--ink);border-radius:24px}
+.kr-draden button:disabled{clip-path:polygon(0 0,42% 0,38% 48%,43% 100%,0 100%,0 0,100% 0,60% 0,56% 52%,61% 100%,100% 100%,100% 0);justify-content:space-between;padding-inline:20px;opacity:1}
+.kr-code{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto 12px}
+.kr-code b{background:#fff;height:66px;display:grid;place-items:center;font:900 48px/1 var(--big);border-radius:3px 7px 4px 8px}
+.kr-cijfers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin-inline:auto}
+.kr-cijfers button{background:var(--dim);font:900 32px/1 var(--big);min-height:50px;border-radius:3px 6px 4px 7px}
+.kr-cijfers .wis{grid-column:1/-1;font-size:22px;min-height:44px}.kr-cijfers :disabled{opacity:.45}
+.kr-vloer{display:grid;grid-template-columns:22px repeat(var(--k),1fr);gap:7px;max-width:440px;margin-inline:auto;align-items:center}
+.kr-vloer span{font:900 26px/1 var(--big)}
+.kr-vloer button{min-height:54px;background:#fff;font:900 28px/1 var(--big);border-radius:3px 6px 4px 7px;box-shadow:inset 0 0 0 3px var(--ink)}
+.kr-vloer button:disabled{background:var(--dim);box-shadow:none}.kr-vloer .ok:disabled{background:var(--ink);color:#fff}
+.kr-sleutels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kr-sleutels button{width:100%;background:#fff;padding:6px 4px 5px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:3px 6px 4px 7px}
+.kr-sleutels svg{height:min(76px,calc(var(--vh)*9));flex:0 1 auto}.kr-sleutels b{font:900 24px/1 var(--big)}.kr-sleutels :disabled{opacity:.3}
+.kr-kast{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kr-kast button{width:100%;background:#fff;padding:10px 6px;display:grid;justify-items:center;gap:6px;border-radius:3px 7px 4px 8px;font-weight:800}
+.kr-kast b{font:900 30px/1 var(--big)}.kr-kast i{width:34px;height:52px;background:linear-gradient(var(--ink) 0 0) 50% calc(100% - 4px)/26px 22px no-repeat #d8d2cc;border-radius:4px}
+.kr-kast [aria-pressed=true]{background:#ffd21f}.kr-kast [aria-pressed=true] i{background-position:50% 4px;background-color:#fff}
+@media(prefers-reduced-motion:no-preference){.kr-meld.fout{animation:schud .4s}@keyframes schud{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}}
+@media(max-height:620px){.kr-slot .clock{font-size:44px;float:right;margin:0 0 0 12px}.kr-kop h1{font-size:30px}.kr-kop p{font-size:15px;line-height:1.25}.kr-meld{padding:5px 10px;margin:6px 0 8px;font-size:15px}.kr-slot .in{padding-block:6px 8px}.kr-code b{height:50px;font-size:36px}.kr-kast i{height:36px;background-size:26px 14px}}
+@media(max-height:480px){.kr-slot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:20px;align-items:start}.kr-draden{grid-template-columns:1fr 1fr}.kr-code b{height:42px}.kr-cijfers button{min-height:44px;font-size:26px}.kr-code,.kr-cijfers{max-width:none;gap:6px}.kr-cijfers{grid-template-columns:repeat(5,1fr)}.kr-vloer{gap:4px}.kr-vloer button{min-height:44px}}
+
+/* Durf te bieden */
+.stap{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;max-width:380px;gap:10px;text-align:center}
+.stap button{min-height:72px;background:var(--ink);color:#fff;font:900 46px/1 var(--big);border-radius:3px 7px 4px 8px}.stap button:disabled{opacity:.35}
+.stap b{font:900 84px/.95 var(--big)}.stap small{font-size:28px;margin-left:8px}
+.question.durf-lang{font-size:min(clamp(33px,9vw,60px),calc(168vw / var(--n,6)))}
+.durf-nu{font-size:clamp(30px,8.5vw,52px)}
+.durf-tel{font:900 34px/1 var(--big);margin:12px auto 0}.durf-tel b{font-size:92px}
+@media(max-height:480px){.durf-tel{margin:0 auto}.durf-tel b{font-size:44px}.durf-nu{font-size:28px}}

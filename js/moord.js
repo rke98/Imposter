@@ -39,8 +39,9 @@ const MOORDPRENT = {
 // ---------- De puzzel ----------
 const moordZaak = r => MOORDZAKEN.find(z => z.id === r.zaak);
 const moordRol = (r, c) => moordZaak(r).wie10.find(w => w.id === c);
-// Vrijspraken per aantal personages: altijd minstens twee onschuldigen moeten via de sporen afvallen.
-const MOORD_VRIJ = { 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 4, 10: 5 };
+// Per aantal personages: [meeste alibi's, extra alibi's boven de nodige, dingen die niet kloppen (hardop), meeste gesplitste alibi's].
+// Zo afgesteld dat een gewone groep iets vaker wint dan verliest. Altijd minstens twee onschuldigen krijgen geen alibi.
+const MOORD_MAAT = { 4: [1, 0, 1, 0], 5: [2, 0, 1, 1], 6: [2, 1, 2, 0], 7: [3, 1, 2, 1], 8: [4, 2, 2, 1], 9: [5, 2, 2, 1], 10: [6, 3, 2, 1] };
 const moordPast = (z, dader, ids, sporen) => { const w = id => z.wie10.find(o => o.id === id).t; return ids.filter(id => sporen.every(i => w(id)[i] === w(dader)[i])); };
 // Wie valt er af door deze aanwijzing? (null: niemand, het is maar een vermoeden)
 function moordWeg(z, dader, ids, c) {
@@ -51,28 +52,33 @@ function moordWeg(z, dader, ids, c) {
 // Iedereen krijgt iets over iemand anders, en nooit over zichzelf.
 function moordRuil(ids, niet = {}) { for (;;) { const a = shuffle(ids); if (ids.every((id, i) => a[i] !== id && niet[id] !== a[i])) return Object.fromEntries(ids.map((id, i) => [id, a[i]])); } }
 function moordPuzzel(z, k, dader) {
-  const anderen = z.wie10.map(w => w.id).filter(id => id !== dader), max = MOORD_VRIJ[k];
+  const anderen = z.wie10.map(w => w.id).filter(id => id !== dader), [max, extra, luid, splits] = MOORD_MAAT[k];
+  const kenmerk = (id, i) => z.wie10.find(w => w.id === id).t[i];
   for (;;) {
     const ids = shuffle([dader, ...shuffle(anderen).slice(0, k - 1)]), goed = ids.filter(id => id !== dader);
-    // Spoor 1 (bedrijf 2) laat genoeg verdachten over, spoor 2 (bedrijf 3) minstens twee. Spoor 3 zit bij een speler.
+    // Spoor 1 wordt voorgelezen in bedrijf 2, spoor 2 zit in bedrijf 3 bij een speler. Spoor 3 vindt niemand: daar kan de moordenaar over liegen.
     const volgorde = shuffle([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]).find(([a, b]) => {
       const een = moordPast(z, dader, ids, [a]).length, twee = moordPast(z, dader, ids, [a, b]).length;
       return een >= Math.max(3, k / 2) && een < k && twee >= 2 && twee - 1 <= max;
     });
     if (!volgorde) continue;
+    // Bij wie ook spoor 1 en 2 passen, krijgt zeker een alibi. Zo blijft er precies een dader over.
     const [a, b, c] = volgorde, moet = moordPast(z, dader, goed, [a, b]);
-    const vrij = shuffle([...moet, ...shuffle(goed.filter(id => !moet.includes(id))).slice(0, max - moet.length)]);
-    const gaten = shuffle(ids).slice(0, k > 5 ? 2 : 1);
-    const kaarten = [{ k: 'spoor', i: c }, ...(gaten.includes(dader) ? [] : [{ k: 'gat', c: dader }])];
-    const half = goed.length - kaarten.length - vrij.length;
+    const vrij = shuffle([...moet, ...shuffle(goed.filter(id => !moet.includes(id))).slice(0, Math.min(extra, max - moet.length))]);
+    const gaten = shuffle(ids).slice(0, luid), open = shuffle(goed.filter(id => !vrij.includes(id) && !gaten.includes(id)));
+    const kaarten = [{ k: 'spoor', i: b }, ...(gaten.includes(dader) ? [] : [{ k: 'gat', c: dader }])];
+    const half = Math.min(splits, goed.length - kaarten.length - vrij.length);
+    if (half < 0) continue;
     vrij.forEach((id, i) => kaarten.push(...(i < half ? [{ k: 'vrij', c: id, deel: 'a' }, { k: 'vrij', c: id, deel: 'b' }] : [{ k: 'vrij', c: id, deel: 'ab' }])));
-    // Niemand krijgt een bewijs over zichzelf, en de moordenaar krijgt een waarschuwing in plaats van een bewijs.
-    let rij; do rij = shuffle(kaarten); while (goed.some((id, i) => rij[i].c === id));
-    const open = goed.filter(id => !vrij.includes(id)), zag = moordRuil(ids);
-    // Lokaas voor de moordenaar: liefst iemand over wie nog niets voorgelezen is en bij wie het eerste spoor past.
-    const lok = shuffle(open).sort((x, y) => gaten.includes(x) - gaten.includes(y) || moordPast(z, dader, [y], [a]).length - moordPast(z, dader, [x], [a]).length)[0];
-    return { dader, ids, sporen: volgorde, vrij, gezien: zag, roddel: moordRuil(ids, zag), bewijs: { ...Object.fromEntries(goed.map((id, i) => [id, rij[i]])), [dader]: { k: 'pas', i: c, c: lok } },
-      open2: [{ k: 'spoor', i: a }, ...gaten.map(id => ({ k: 'gat', c: id }))], open3: [{ k: 'spoor', i: b }] };
+    // De overige kaarten gaan over onschuldigen bij wie ook iets niet klopt: zo is zo'n kaart nooit een zeker bewijs.
+    while (kaarten.length < goed.length && open.length) kaarten.push({ k: 'gat', c: open.pop() });
+    if (kaarten.length < goed.length) continue;
+    // Niemand krijgt een kaart over zichzelf, en de moordenaar krijgt een waarschuwing en een vals spoor dat naar een onschuldige wijst.
+    let rij, keer = 0; do rij = shuffle(kaarten); while (goed.some((id, i) => rij[i].c === id) && ++keer < 200);
+    if (keer === 200) continue;
+    const zag = moordRuil(ids), lok = shuffle(moet)[0];
+    return { dader, ids, sporen: volgorde, vrij, gezien: zag, roddel: moordRuil(ids, zag), bewijs: { ...Object.fromEntries(goed.map((id, i) => [id, rij[i]])), [dader]: { k: 'pas', i: b, vals: c, w: kenmerk(lok, c), c: lok } },
+      open2: [{ k: 'spoor', i: a }, ...gaten.map(id => ({ k: 'gat', c: id }))] };
   }
 }
 
@@ -91,12 +97,12 @@ function moordKaart(r, c, act) {
   const z = moordZaak(r), boef = c === r.dader;
   if (act === 2) { const o = r.roddel[c]; return ['Een roddel', moordVul(r, moordRol(r, o).g, o), boef ? 'Komt goed uit. Begin erover als de vragen te dicht bij jou komen.' : 'Vraag er straks naar, waar iedereen bij is. Een reden is nog geen bewijs.']; }
   const b = r.bewijs[c], o = b.c && moordRol(r, b.c);
-  if (b.k === 'pas') return ['Pas op, het wordt heet', `${moordSpoor(r, b.i)[1]} Dat past bij jou, en iemand aan tafel weet het.`, r.open2.some(g => g.c === b.c) ? `Doe alsof ook jij iets kreeg en stuur de vragen naar ${moordWie(r, b.c)}. Daar bestaat nog geen alibi voor.`
-    : `Doe alsof er dit op je kaart staat: “${o.h}” Zo kijkt iedereen naar ${moordWie(r, b.c)}, en het is nog waar ook.`];
-  if (b.k === 'spoor') return [moordSpoor(r, b.i)[0], moordSpoor(r, b.i)[1], 'Alleen jij weet dit. Vertel het, en kijk in “Wie is wie” op wie het past.'];
-  if (b.k === 'gat') return ['Er klopt iets niet', o.h, 'Alleen jij weet dit. Wie vertelde daar iets anders over? Vraag door.'];
-  if (b.deel === 'a') return ['Een half bewijs', `${o.a} ${z.vrij}`, 'Zoek uit wie dat was. Iemand anders heeft de andere helft.'];
-  if (b.deel === 'b') return ['Een half bewijs', moordVul(r, o.b, b.c), 'Wat zou dat betekenen? Iemand anders heeft de andere helft.'];
+  if (b.k === 'pas') return ['Pas op, het wordt heet', `Iemand aan tafel kent een kenmerk van de dader: <b>${moordKen(r, c, b.i)}</b>. Dat ${moordDuo(r, c) ? 'zijn jullie' : 'ben jij'}.</p><p class="mgrootst">Lieg terug. Zeg dat dit op jouw kaart staat: “${z.sporen[b.vals].w[b.w]}”`,
+    `Zo kijkt iedereen naar ${moordWie(r, b.c)}. ${r.open2.some(g => g.c === b.c) ? 'Te gewaagd? Stel die speler dan veel vragen.' : `Te gewaagd? Zeg dan dat er iets niet klopt: “${o.h.replace(/“/g, '‘').replace(/”/g, '’')}”`}`];
+  if (b.k === 'spoor') return [moordSpoor(r, b.i)[0], moordSpoor(r, b.i)[1], 'Alleen jij weet dit. Vertel het, en kijk in “Wie is wie” bij wie het past.'];
+  if (b.k === 'gat') return ['Er klopt iets niet', o.h, 'Alleen jij kreeg dit. Bij wiens verhaal hoort het? Vertel het en vraag door. Verdacht is nog geen bewijs.'];
+  if (b.deel === 'a') return ['Een half bewijs', `${o.a} ${z.vrij}`, 'Vertel het en zoek uit wie dat was. Iemand anders heeft de andere helft.'];
+  if (b.deel === 'b') return ['Een half bewijs', moordVul(r, o.b, b.c), 'Vertel het. Wat zou het betekenen? Iemand anders heeft de andere helft.'];
   return ['Een alibi', `${o.a} ${moordVul(r, o.b, b.c)}`, `${z.vrij} Vertel dit aan de groep: ${moordWie(r, b.c)} gaat vrijuit.`];
 }
 // Wat de app hardop laat voorlezen, per bedrijf
@@ -104,18 +110,30 @@ function moordFeiten(r, act) {
   const z = moordZaak(r), stuk = c => c.k === 'spoor' ? moordSpoor(r, c.i) : null;
   if (act === 1) return z.feiten.map((f, i) => [...f, [MOORDPRENT.klok, MOORDPRENT[r.zaak].wapen, () => null][i]()]);
   const gaten = r.open2.filter(c => c.k === 'gat').map(c => moordRol(r, c.c).h);
-  return act === 2 ? [[...z.twee, MOORDPRENT[r.zaak === 'kermis' ? 'blad' : 'boek']()], stuk(r.open2[0]), [gaten.length > 1 ? 'Twee dingen die niet kloppen' : 'Er klopt iets niet', gaten.join('</p><p>'), MOORDPRENT.tekst()]] : [z.drie, stuk(r.open3[0])];
+  return act === 2 ? [[...z.twee, MOORDPRENT[r.zaak === 'kermis' ? 'blad' : 'boek']()], stuk(r.open2[0]), [gaten.length > 1 ? 'Twee dingen die niet kloppen' : 'Er klopt iets niet', gaten.join('</p><p>'), MOORDPRENT.tekst()]] : [z.drie];
 }
 const MOORD_NU = {
-  1: ['Vraag door', ['Iedereen zag iets. Vertel wat er op je kaart stond bij “Dit zag je”.', 'Wie gezien is, mag uitleg geven. Of zwijgen, maar dat valt op.']],
-  2: ['Wie had een reden?', ['Iedereen weet nu een roddel. Leg ze een voor een op tafel.', 'Kijk in “Wie is wie” op wie het spoor past. Een reden alleen is geen bewijs.']],
-  3: ['Zoek de moordenaar', ['Vertel wat er op je nieuwe kaart staat en leg halve bewijzen samen.', 'Tik in “Wie is wie” iedereen weg die vrijuit gaat of niet bij een spoor past. Wie blijft er over?']]
+  1: ['Vraag door', ['Iedereen zag iets. Vertel wat er op je kaart stond bij “Dit zag je”.', 'Wie gezien is, geeft uitleg of zwijgt. Maar zwijgen valt op.']],
+  2: ['Wie had een reden?', ['Iedereen weet nu een roddel. Leg ze een voor een op tafel.', 'Kijk in “Wie is wie” bij wie het spoor past. Een reden alleen is geen bewijs.']],
+  3: ['Zoek de moordenaar', ['Vertel om beurt wat er op je nieuwe kaart staat. Tonen mag niet.', 'Botsen er twee kaarten? Dan liegt de moordenaar.', 'Tik in “Wie is wie” weg wie een alibi heeft of niet bij een spoor past.']]
 };
 const MOORD_VRAGEN = {
   1: ['Wie sprak het laatst met {wie}? En waarover?', 'Wie van jullie kende elkaar al langer? Hoe goed?', 'Wie zag er iets vreemds en heeft nog niets gezegd?'],
-  2: ['Wie had de beste reden? Laat die speler eerst antwoorden.', 'Wie vertelde er vanavond al twee keer iets anders?', 'Wie is er opvallend stil? Stel daar nu een vraag aan.', 'Op wie past het spoor dat jullie net hoorden?', 'Iedereen wijst nu al eens iemand aan, gewoon om te kijken. Leg uit waarom.'],
-  3: ['Wie gaat er zeker vrijuit? Zeg ook waarom.', 'Heeft er nog iemand een half bewijs?', 'Loop “Wie is wie” samen af: op wie passen alle sporen?', 'Wie vertelde nog niets over de laatste kaart? Waarom niet?', 'Wie beweerde er iets waar niemand het bewijs van zag?']
+  2: ['Wie had de beste reden? Laat die speler eerst antwoorden.', 'Wie vertelde er vanavond al twee keer iets anders?', 'Wie is er opvallend stil? Stel daar nu een vraag aan.', 'Bij wie past het spoor dat jullie net hoorden?', 'Iedereen wijst nu al eens iemand aan, gewoon om te kijken. Leg uit waarom.'],
+  3: ['Wie gaat er zeker vrijuit? Zeg ook waarom.', 'Heeft er nog iemand een half bewijs?', 'Loop “Wie is wie” samen af: wie kan het nog zijn, en waarom?', 'Wie vertelde nog niets over de laatste kaart? Waarom niet?', 'Spreken twee kaarten elkaar tegen? Wie van de twee geloven jullie, en waarom?', 'Wie vertelde er iets dat niemand anders kan bevestigen?']
 };
+// Voor wie wacht terwijl een ander leest: wie de gsm krijgt, leest eerst zo'n zin voor. Eén per personage, dus tien per bedrijf.
+const MOORD_TUSSEN = {
+  2: ['Wie vertelde tot nu toe het beste verhaal?', 'Wie van jullie kan in het echt het slechtst liegen?', 'Wijs allemaal tegelijk naar wie jullie nu het minst vertrouwen.', 'Wie van jullie lacht altijd op het verkeerde moment?', 'Wat zou je meenemen als je nu meteen moest vluchten?', 'Wie van jullie bewaart een geheim het langst?', 'Wie stelde vanavond nog geen enkele vraag? Doe dat nu.', 'Bij wie zou je je verstoppen als de politie kwam?', 'Wie van jullie zou in het echt een goede speurder zijn?', 'Wat is het kleinste misdrijf dat je ooit pleegde?'],
+  3: ['Wie had tot nu toe de beste reden?', 'Welk verhaal klopt er nog altijd niet?', 'Wie werd er zenuwachtig bij de roddels?', 'Wijs allemaal tegelijk naar iemand die het volgens jullie zeker níét was.', 'Wie ontweek vanavond de meeste vragen?', 'Welk spoor hoorden jullie al, en bij wie past het?', 'Wat zou je bestellen als laatste maaltijd voor de gevangenis?', 'Welke vraag heeft nog niemand gesteld?', 'Wie zou je bellen als je maar één telefoontje kreeg?', 'Wie lijkt in het echt het meest op het eigen personage?']
+};
+function moordTussen(r) {
+  const ik = moordDuo(r, r.cast[r.turn].c) ? 'wij lezen' : 'ik lees';
+  if (r.act > 1) return `Terwijl ${ik}: ` + MOORD_TUSSEN[r.act][(r.lezer + r.turn) % 10].replace(/^./, l => l.toLowerCase());
+  if (!r.turn) return `Terwijl ${ik}: wie van jullie zou een moord het snelst opbiechten?`;
+  const v = r.cast[r.turn - 1].c;
+  return `Terwijl ${ik}, ondervragen jullie ${moordWie(r, v)}. Eerste vraag: ${moordRol(r, v).q}`;
+}
 function moordVraag(r) {
   const [soort, x] = r.vragen[r.vraag % r.vragen.length];
   return soort === 'q' ? `Vraag aan ${moordWie(r, x)}: “${moordRol(r, x).q}”` : MOORD_VRAGEN[r.act][x].replace('{wie}', moordZaak(r).wieKort);
@@ -136,36 +154,36 @@ const moordGa = scherm => { S.round.step++; S.screen = scherm; };
 const moordLezer = r => S.players[(r.lezer + r.step) % S.players.length];
 const moordBlad = (titel, kop, stukken, knop, links = '') => `<div class="stage"><div class="in"><p class="mkop">${kop}</p><h1 class="mh1" tabindex="-1">${titel}</h1></div></div>
 <div class="body mblad"><div class="in">${stukken.map(([h, t]) => `<section>${h ? `<h2>${h}</h2>` : ''}${/^<(ul|p)/.test(t) ? t : `<p>${t}</p>`}</section>`).join('')}</div></div>${dock(knop, links)}`;
-const moordPas = (r, c, regel, knop, links) => {
+const moordPas = (r, c, regel, knop, links, taak = '') => {
   const ps = moordSpelers(r, c), n = Math.max(...ps.map(id => longest(nm(id)))) + (ps.length > 1 ? 1 : 0);
-  return `<div class="stage solo"><div class="in"><p>${regel}</p><h1 class="fit${ps.length > 1 ? ' mduo' : ''}" style="--n:${n}" tabindex="-1">${ps.map(id => esc(nm(id))).join('<br>&amp; ')}</h1>${ps.length > 1 ? '<p>Jullie spelen samen. Kijk ook samen.</p>' : ''}${moordGroot(r, c)}</div></div>${dock(knop, links)}`;
+  return `<div class="stage solo"><div class="in"><p>${regel}</p><h1 class="fit${ps.length > 1 ? ' mduo' : ''}" style="--n:${n}" tabindex="-1">${ps.map(id => esc(nm(id))).join('<br>&amp; ')}</h1>${ps.length > 1 ? '<p>Jullie spelen samen. Kijk ook samen.</p>' : ''}${taak ? `<p class="mtaak"><b>Lees dit eerst voor:</b> “${taak}”</p>` : ''}${moordGroot(r, c)}</div></div>${dock(knop, links)}`;
 };
 // De drie bladzijden van de rol, en daarna de kaarten van bedrijf 2 en 3
-function moordRolblad(r, c, p, knop, kop) {
-  const w = moordRol(r, c), z = moordZaak(r), duo = moordDuo(r, c), boef = c === r.dader;
+function moordRolblad(r, c, p, knop, kop, links) {
+  const w = moordRol(r, c), z = moordZaak(r), duo = moordDuo(r, c), boef = c === r.dader, jij = duo ? 'jullie' : 'je', deed = duo ? 'deden' : 'deed';
   if (p === 0) {
     const ken = z.ties.filter(([a, b]) => (a === c && r.cast.some(o => o.c === b)) || (b === c && r.cast.some(o => o.c === a))).slice(0, 2);
-    return moordBlad(`${duo ? 'Jullie zijn' : 'Jij bent'} ${w.n}`, kop, [['', w.pub], ['Zo herkent men je', moordKens(r, c) + '.'], ['Zo speel je het', w.st + (duo ? ' Jullie vertellen één verhaal, ook als de anderen jullie apart ondervragen.' : '')],
-      ...(ken.length ? [['Je kent al', ken.map(([a, b, t]) => `${moordVul(r, '{X}', a === c ? b : a)}. ${t}`).join('</p><p>')]] : [])], knop);
+    return moordBlad(`${duo ? 'Jullie zijn' : 'Jij bent'} ${w.n}`, kop, [['', w.pub], ['Zo herkent men je', moordKens(r, c) + '. Dat geldt voor je personage, niet voor jezelf.'], ['Zo speel je het', w.st + (duo ? ' Jullie vertellen één verhaal, ook als de anderen jullie apart ondervragen. Staat er “je”, dan bedoelen we jullie allebei.' : '')],
+      ...(ken.length ? [['Je kent al', ken.map(([a, b, t]) => `${moordVul(r, '{X}', a === c ? b : a)}. ${t}`).join('</p><p>')]] : [])], knop, links);
   }
   if (p === 1) return moordBlad(boef ? (duo ? 'Jullie zijn de moordenaars' : 'Jij bent de moordenaar') : (duo ? 'Jullie zijn onschuldig' : 'Jij bent onschuldig'), kop,
-    [[boef ? 'Waarom je het deed' : 'Toch had je een reden', w.m], [boef ? 'Hoe je het deed' : 'Wat je echt deed', boef ? w.d : w.s], ['', boef ? 'Niemand weet dit. Hou het zo.' : `Zo komt het dat je liever niet zegt waar je was ${z.uur}.`]], knop);
-  if (p === 2) return moordBlad('Wat zeg je straks?', kop, [['Dit zeg je', `“${w.c}”`], ['Dit zag je', moordVul(r, moordRol(r, r.gezien[c]).z, r.gezien[c])],
-    boef ? ['Zo lieg je goed', `<ul class="mtips"><li>Iemand zag jou ook: “${moordVul(r, w.z, c).replace(/<\/?b>| \([^)]*\)/g, '').replace(/“/g, '‘').replace(/”/g, '’')}” Bedenk daar nu al een uitleg voor.</li><li>Zit je vast? Beken dan iets kleiners. Zeg dat ${w.l}.</li><li>Stel evenveel vragen als de anderen. Wie zwijgt, valt op.</li></ul>`]
-      : ['De regel', 'Je geheim mag je verzwijgen. Maar vertel niets dat niet waar is: alleen de moordenaar mag liegen.']], knop);
+    [[boef ? `Waarom ${jij} het ${deed}` : `Toch ${duo ? 'hadden jullie' : 'had je'} een reden`, w.m], [boef ? `Hoe ${jij} het ${deed}` : `Wat ${jij} echt ${deed}`, boef ? w.d : w.s], ['', boef ? 'Niemand weet dit. Hou het zo.' : `Daarom ${duo ? 'zeggen jullie' : 'zeg je'} liever niet precies waar ${duo ? 'jullie waren' : 'je was'} ${z.uur}.`]], knop, links);
+  if (p === 2) return moordBlad(duo ? 'Wat zeggen jullie straks?' : 'Wat zeg je straks?', kop, [[`Dit ${duo ? 'zeggen jullie' : 'zeg je'}`, `“${w.c}”`], [`Dit ${duo ? 'zagen jullie' : 'zag je'}`, moordVul(r, moordRol(r, r.gezien[c]).z, r.gezien[c])],
+    boef ? ['Zo lieg je goed', `<ul class="mtips"><li>Iemand zag jou ook: “${moordVul(r, w.z, c).replace(/<\/?b>| \([^)]*\)/g, '').replace(/“/g, '‘').replace(/”/g, '’')}” Bedenk al een uitleg.</li><li>Zit je vast? Beken iets kleiners. Zeg dat ${w.l}.</li><li>Stel evenveel vragen als de anderen.</li></ul>`]
+      : ['Zo speel je eerlijk', `<ul class="mtips"><li>Je geheim mag je verzwijgen. Zeg dan: “Dat vertel ik liever niet.”</li><li>Wat je wel vertelt, moet kloppen met je kaart. Alleen de moordenaar mag liegen.</li><li>Kleine details mag je verzinnen, aanwijzingen niet.</li></ul>`]], knop, links);
   const [t, x, doe] = moordKaart(r, c, p - 1);
-  return moordBlad(t, kop, [['', `<p class="mgrootst">${x}</p>`], ['Wat doe je ermee?', doe]], knop);
+  return moordBlad(t, kop, [['', `<p class="mgrootst">${x}</p>`], ['Wat doe je ermee?', doe]], knop, links);
 }
 const moordAantal = () => S.players.length > 10 ? 8 : S.players.length;
 const moordKies = (r, aan) => `<ul class="pick mkeus">${r.cast.map(o => `<li><button data-a="pick" data-v="${o.c}" aria-pressed="${aan === o.c}">${o.ps.length > 1 ? `<span class="mpaar">${moordFigs(r, o.c)}</span>` : moordFigs(r, o.c)}${moordTitel(r, o.c)}<small>${moordNamen(r, o.c)}</small></button></li>`).join('')}</ul>`;
 
 GAMES.push({
-  id: 'moord', group: 'beleven', name: 'Moordmysterie', min: 4, time: '45 tot 60 minuten',
+  id: 'moord', group: 'beleven', name: 'Moordmysterie', min: 4, time: '45 tot 75 minuten',
   pitch: 'Eén van jullie is de moordenaar. Ontdek wie, voor het te laat is.',
   steps: [
-    ['Krijg een personage', 'De gsm gaat rond. Je leest in het geheim wie je bent, waarom je een reden had en wat je liever verzwijgt. Eén speler is de moordenaar.'],
+    ['Krijg een personage', 'De gsm gaat rond. Je leest in het geheim wie je bent, welke reden je had en wat je liever verzwijgt. Daarna stel je jezelf hardop voor. Eén speler is de moordenaar.'],
     ['Drie bedrijven', 'In elk bedrijf komen er aanwijzingen bij: een deel lees je hardop voor, een deel krijg je alleen. Daarna praten, vragen en verdenken jullie.'],
-    ['Zwijgen mag, liegen niet', 'Wie onschuldig is, mag een geheim verzwijgen, maar vertelt niets dat niet waar is. De moordenaar mag wel liegen.'],
+    ['Zwijgen mag, liegen niet', 'Wie onschuldig is, mag een geheim verzwijgen, maar wat je vertelt, moet kloppen met je kaart. Alleen de moordenaar mag liegen. Je scherm toon je nooit aan een ander.'],
     ['Wat de app voorleest, is waar', 'In “Wie is wie” zie je van elk personage de kenmerken en wat die beweert. Je kunt er verdachten wegtikken.'],
     ['Wijs de moordenaar aan', 'Na het derde bedrijf wijst iedereen tegelijk. Daarna vertelt de app wat er echt gebeurd is.'],
     ['Met 11 of meer', 'Dan spelen sommigen per twee één personage. Je hebt dan samen één kaart en één verhaal.']
@@ -195,32 +213,32 @@ GAMES.push({
   views: {
     decor() {
       const r = S.round, z = moordZaak(r), lees = `<p class="mkop">${esc(nameOf(moordLezer(r)))}, lees voor</p>`;
-      const [t, x] = [[z.name, z.decor], ['Het slachtoffer', z.slacht], ['Een van jullie deed het', `Straks weet elk van jullie wie je bent.${r.cast.some(o => o.ps.length > 1) ? ' Sommigen spelen per twee één personage.' : ''}</p><p><b>Onschuldig?</b> Je geheim mag je verzwijgen, maar vertel niets dat niet waar is.</p><p><b>De moordenaar?</b> Die mag liegen dat het kraakt.</p><p>Wat de app voorleest, is altijd waar.`]][r.page];
+      const [t, x] = [[z.name, z.decor], ['Het slachtoffer', z.slacht], ['Een van jullie deed het', `<b>Onschuldig?</b> Je geheim mag je verzwijgen, maar wat je vertelt, is waar.</p><p><b>De moordenaar?</b> Die mag liegen dat het kraakt.</p><p><b>Iedereen:</b> toon je kaart aan niemand. Wat de app hardop laat voorlezen, is altijd waar.${r.cast.some(o => o.ps.length > 1) ? '</p><p>Sommigen spelen per twee één personage.' : ''}`]][r.page];
       return `<div class="stage mverhaal" style="flex:1"><div class="in">${lees}<h1 tabindex="-1">${t}</h1><p>${x}</p></div></div>${dock(go('decor', ['Wat is er gebeurd?', 'De regels', 'Deel de rollen uit'][r.page]), LEAVE)}`;
     },
     pass() {
       const r = S.round, c = r.cast[r.turn].c;
-      return moordPas(r, c, r.act === 1 ? 'Geef de gsm aan' : `Bedrijf ${r.act}. Geef de gsm aan`, go('toon', `Toon ${moordDuo(r, c) ? 'onze' : 'mijn'} ${r.act === 1 ? 'rol' : 'aanwijzing'}`), moordLinks());
+      return moordPas(r, c, r.act === 1 ? 'Geef de gsm aan' : `Bedrijf ${r.act}. Geef de gsm aan`, go('toon', `Toon ${moordDuo(r, c) ? 'onze' : 'mijn'} ${r.act === 1 ? 'rol' : 'aanwijzing'}`), moordLinks(), moordTussen(r));
     },
     card() {
       const r = S.round, c = r.cast[r.turn].c, laatst = r.turn + 1 === r.cast.length, einde = laatst ? 'Verberg: iedereen is klaar' : 'Verberg en geef door';
       return r.act > 1 ? moordRolblad(r, c, r.act + 1, go('klaar', einde), `Alleen voor ${moordNamen(r, c)}`)
-        : moordRolblad(r, c, r.page, go('blad', ['Lees verder', 'Lees verder', einde][r.page]), `Alleen voor ${moordNamen(r, c)}, blad ${r.page + 1} van 3`);
+        : moordRolblad(r, c, r.page, go('blad', ['Lees verder', 'Lees verder', `Verberg en stel ${moordDuo(r, c) ? 'jullie' : 'je'} voor`][r.page]), `Alleen voor ${moordNamen(r, c)}, blad ${r.page + 1} van 3`);
     },
     bedrijf() {
       const r = S.round;
-      return `<div class="stage mverhaal" style="flex:1"><div class="in"><h1 tabindex="-1">Bedrijf ${r.act + 1}: ${r.act === 1 ? 'de roddels' : 'de bewijzen'}</h1><p>${r.act === 1 ? 'Iedereen heeft nu een verhaal. Tijd om te horen wat er níét verteld is.' : 'Dit is het laatste bedrijf. Hierna wijzen jullie iemand aan.'}</p><p>De gsm gaat kort rond, en iedereen krijgt in het geheim één nieuwe aanwijzing. Zeg er nog niets over tot iedereen ze gezien heeft.</p></div></div>
+      return `<div class="stage mverhaal" style="flex:1"><div class="in"><h1 tabindex="-1">Bedrijf ${r.act + 1}: ${r.act === 1 ? 'de roddels' : 'de bewijzen'}</h1><p>${r.act === 1 ? 'Iedereen heeft nu een verhaal. Tijd om te horen wat er níét verteld is.' : 'Dit is het laatste bedrijf. Hierna wijzen jullie iemand aan.</p><p><b>Onschuldig?</b> Hou je aanwijzing straks niet voor jezelf.'}</p><p>De gsm gaat kort rond, en iedereen krijgt in het geheim één nieuwe aanwijzing. Zeg er niets over tot iedereen klaar is.</p></div></div>
 ${dock(go('begin', `Begin bedrijf ${r.act + 1}`), link('terug', 'Nog even praten') + LEAVE)}`;
     },
     feit() {
       const r = S.round, alles = moordFeiten(r, r.act), [t, x] = alles[r.feit], laatst = r.feit + 1 === alles.length;
       return `<div class="stage mverhaal" style="flex:1"><div class="in"><p class="mkop">Bedrijf ${r.act}. ${esc(nameOf(moordLezer(r)))}, lees voor</p><h1 tabindex="-1">${t}</h1><p>${x}</p></div></div>
-${dock(go('feit', !laatst ? 'Volgende aanwijzing' : r.act === 1 ? 'Stel jullie voor' : 'Begin te praten'), moordLinks())}`;
+${dock(go('feit', laatst ? 'Begin te praten' : 'Volgende aanwijzing'), moordLinks())}`;
     },
     voorstel() {
       const r = S.round, c = r.cast[r.turn].c, w = moordRol(r, c), n = r.cast[r.turn + 1];
-      return `<div class="stage mverhaal" style="flex:1"><div class="in"><p class="mkop">${moordNamen(r, c)}, stel ${moordDuo(r, c) ? 'jullie' : 'je'} voor en lees dit voor</p><h1 tabindex="-1">Ik ben ${w.n}</h1><p>${w.pub}</p><p>Waar ik was ${moordZaak(r).uur}? “${w.c}”</p><p class="note">Speeltip: ${w.st[0].toLowerCase() + w.st.slice(1)}</p></div></div>
-${dock(go('voorstel', n ? `Geef door aan ${moordNamen(r, n.c)}` : 'Begin te praten'), moordLinks())}`;
+      return `<div class="stage mverhaal" style="flex:1"><div class="in"><p class="mkop">${moordNamen(r, c)}, stel ${moordDuo(r, c) ? 'jullie' : 'je'} voor: lees dit hardop</p><h1 tabindex="-1">${moordDuo(r, c) ? 'Wij zijn' : 'Ik ben'} ${w.n}</h1><p>${w.pub}</p><p>Waar ${moordDuo(r, c) ? 'wij waren' : 'ik was'} ${moordZaak(r).uur}? “${w.c}”</p><p class="note">Speeltip: ${w.st[0].toLowerCase() + w.st.slice(1)}</p></div></div>
+${dock(go('voorstel', n ? `Geef door aan ${moordNamen(r, n.c)}` : 'Naar de eerste aanwijzingen'), moordLinks())}`;
     },
     play() {
       const r = S.round, [t, doe] = MOORD_NU[r.act];
@@ -243,8 +261,9 @@ ${dock(go('terug', 'Terug'))}`;
     kies: () => `<div class="stage" style="flex:1"><div class="in"><h1 class="mh1" tabindex="-1">Wie wil de eigen kaart zien?</h1><p>Duid je personage aan en neem de gsm even apart.</p>${moordKies(S.round, S.round.kijk)}</div></div>${dock(go('mijnpas', S.round.kijk ? 'Verder' : 'Duid eerst iemand aan', !S.round.kijk), link('terug', 'Terug'))}`,
     mijnpas: () => moordPas(S.round, S.round.kijk, 'Alleen voor', go('mijn', 'Toon mijn kaart'), link('terug', 'Terug') + link('mijne', 'Iemand anders')),
     mijn() {
+      // De nieuwste aanwijzing eerst: daarvoor komt men meestal terug.
       const r = S.round, n = r.act + 2;
-      return moordRolblad(r, r.kijk, r.page, go('bladmijn', r.page + 1 < n ? 'Lees verder' : 'Verberg mijn kaart'), `Alleen voor ${moordNamen(r, r.kijk)}, blad ${r.page + 1} van ${n}`);
+      return moordRolblad(r, r.kijk, r.page < r.act - 1 ? r.act + 1 - r.page : r.page - r.act + 1, go('bladmijn', r.page + 1 < n ? 'Lees verder' : 'Verberg mijn kaart'), `Alleen voor ${moordNamen(r, r.kijk)}, blad ${r.page + 1} van ${n}`, r.page + 1 < n ? link('terug', 'Verberg') : '');
     },
     point() {
       const r = S.round;
@@ -272,9 +291,10 @@ ${dock(go('geheimen', r.page + 1 < n ? 'Wie nog?' : 'Toon de moordenaar'))}`;
       return `<div class="stage solo"><div class="in"><p>De moordenaar is</p><h1 class="fit" style="--n:${Math.max(9, longest(n))}" tabindex="-1">${cap(n)}</h1><p><b>${moordNamen(r, r.dader)}</b> ${slot}</p>${moordGroot(r, r.dader, true)}</div></div>${dock(go('verhaal', 'Hoe is het gebeurd?'))}`;
     },
     verhaal() {
-      const r = S.round, w = moordRol(r, r.dader), v = w.v.map(t => moordVul(r, t, r.dader)), lees = `${esc(nameOf(moordLezer(r)))}, lees voor`;
+      const r = S.round, w = moordRol(r, r.dader), v = w.v.map(t => moordVul(r, t, r.dader)), ook = moordPast(moordZaak(r), r.dader, r.cast.map(o => o.c), r.sporen.slice(0, 2)).filter(c => c !== r.dader), lees = `${esc(nameOf(moordLezer(r)))}, lees voor`;
       return r.page === 0 ? moordBlad('Zo ging het', lees, [['Waarom', v[0]], ['Hoe', v[1]], ['En daarna', v[2]]], go('verhaal2', 'Toon de sporen'))
-        : moordBlad('Zo kon je het weten', 'Alle sporen wijzen naar dezelfde persoon', [...r.sporen.map((i, n) => [moordZaak(r).sporen[i].naam, `De dader: ${moordKen(r, r.dader, i)}. ${n < 2 ? `Voorgelezen in bedrijf ${n + 2}.` : `Dat wist alleen ${moordNamen(r, Object.keys(r.bewijs).find(h => r.bewijs[h].k === 'spoor'))}.`}`]), ['Wat niet klopte', `${moordVul(r, '{X}', r.dader)} zei: “${w.c}”</p><p>${w.h}`]], go('einde', 'Naar het einde'));
+        : moordBlad('Zo kon je het weten', 'Alles samen wijst naar één persoon', [...r.sporen.slice(0, 2).map((i, n) => [moordZaak(r).sporen[i].naam, `De dader: ${moordKen(r, r.dader, i)}. ${n ? `Dat stond op de kaart van ${moordNamen(r, Object.keys(r.bewijs).find(h => r.bewijs[h].k === 'spoor'))}.` : 'Dat is voorgelezen in bedrijf 2.'}`]),
+          ['Wie nog kon', `Beide sporen pasten ook bij ${list(ook.map(c => moordWie(r, c)))}. Maar daar was een alibi voor.`], ['Het valse spoor', `“${moordZaak(r).sporen[r.sporen[2]].naam}” heeft niemand gevonden. Zei iemand van wel? Dan was dat gelogen.`], ['Wat niet klopte', `${moordVul(r, '{X}', r.dader)} zei: “${w.c}”</p><p>${w.h}`]], go('einde', 'Naar het einde'));
     },
     einde() {
       const r = S.round, won = r.accused[0] === r.dader, k = S.keep.moord || {};
@@ -290,14 +310,16 @@ ${dock(go('geheimen', r.page + 1 < n ? 'Wie nog?' : 'Toon de moordenaar'))}`;
     klaar() {
       const r = S.round;
       r.page = 0;
+      if (r.act === 1) return moordGa('voorstel'); // meteen hardop voorstellen: zo gaat de gsm maar één keer rond
       if (++r.turn < r.cast.length) return moordGa('pass');
       r.turn = 0; r.feit = 0; moordGa('feit');
     },
-    feit() { const r = S.round; if (r.feit + 1 < moordFeiten(r, r.act).length) { r.feit++; r.step++; } else if (r.act === 1) { r.turn = 0; moordGa('voorstel'); } else this.praat(); },
-    voorstel() { const r = S.round; if (r.turn + 1 < r.cast.length) { r.turn++; r.step++; } else this.praat(); },
+    feit() { const r = S.round; if (r.feit + 1 < moordFeiten(r, r.act).length) { r.feit++; r.step++; } else this.praat(); },
+    voorstel() { const r = S.round; if (r.turn + 1 < r.cast.length) { r.turn++; moordGa('pass'); } else { r.turn = 0; r.feit = 0; moordGa('feit'); } },
     praat() {
       const r = S.round, eigen = r.cast.map(o => ['q', o.c]), al = MOORD_VRAGEN[r.act].map((_, i) => ['a', i]);
-      r.vragen = r.act === 1 ? shuffle([...eigen, ...al]) : [...shuffle(al), ...shuffle(eigen)];
+      // De vragen aan elk personage zijn in bedrijf 1 al gesteld tijdens het rondgeven, behalve de laatste.
+      r.vragen = r.act === 1 ? [eigen.pop(), ...shuffle(al), ...shuffle(eigen)] : [...shuffle(al), ...shuffle(eigen)];
       r.vraag = 0; r.om = false; r.timer = opt().klok ? { left: opt().klok * 60, end: null } : null;
       moordGa('play');
       if (r.timer) runClock();

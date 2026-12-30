@@ -492,6 +492,9 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 .mblad h2{font-size:26px;margin-bottom:4px}
 .mblad p+p{margin-top:8px}
 .mblad .note{font-size:15px}
+/* Zin die wie de gsm krijgt eerst voorleest, zodat de anderen iets te doen hebben */
+.solo .mtaak{font-size:17px;line-height:1.35;margin:10px auto 0;max-width:44ch}
+@media(max-height:600px) and (orientation:portrait){.stage:has(.mtaak) .fig{display:none}}
 .mduo{font-size:min(76px,calc(140vw / var(--n)))}
 .mtips,.mdoe{margin:0;padding-left:20px;max-width:58ch}
 .mtips li+li,.mdoe li+li{margin-top:6px}
@@ -523,4 +526,5 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
  .mblad.mblad section+section{margin-top:0}.mblad section{padding-bottom:10px}
  .mverhaal p:not(.mkop){font-size:17px;margin-top:6px}
  .mklok .clock{font-size:40px;margin:0}
+ .solo .mduo{font-size:44px}.stage:has(.mtaak) .duo{display:none}
 }

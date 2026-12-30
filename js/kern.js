@@ -52,10 +52,12 @@ const addScore = (id, n) => { (S.scores[S.game] ??= {})[id] = scoreOf(id) + n; }
 
 // ---------- Geluid en klok ----------
 let audio;
+// iPhones laten geluid alleen toe als het in een tik begint; daarna mag de klok ook geluid maken.
+const unlock = () => { try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== 'running') audio.resume(); } catch {} };
+document.addEventListener('click', unlock, true);
 function beep(freq = 660, ms = 120) {
   try {
-    audio ??= new (window.AudioContext || window.webkitAudioContext)();
-    audio.resume?.();
+    unlock();
     const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
     o.frequency.value = freq; g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + ms / 1000);
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000);

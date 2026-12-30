@@ -5,7 +5,7 @@ GAMES.push({
   pitch: 'Noem snel iets dat past en geef de gsm door, voor hij ontploft.',
   art: () => sprite('#e8590c', HAT[0], 0, '', `<g transform="translate(48 58) scale(.56)">${bomb}</g>`),
   steps: [
-    ['Lees de opdracht', 'Bijvoorbeeld “Iets in een koelkast”. Wie de gsm vasthoudt, steekt de lont aan en begint.'],
+    ['Lees de opdracht', 'Bijvoorbeeld “Iets in een koelkast”. Zet het geluid van de gsm aan. Wie hem vasthoudt, steekt de lont aan en begint.'],
     ['Noem en geef door', 'Zeg hardop iets dat past en geef de gsm dan pas aan je linkerbuur. Wat al gezegd is, telt niet meer. Twijfelt de groep aan een antwoord? Dan moet je iets anders zeggen.'],
     ['Boem!', 'Niemand weet wanneer de bom ontploft. Wie de gsm dan vasthoudt, krijgt de bom.'],
     ['Volgende ronde', 'Tik aan wie de bom kreeg. Die speler begint de volgende ronde.']

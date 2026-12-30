@@ -5,7 +5,7 @@ const MIN = 2, MAX = 16, KEY = 'imposter-v1';
 
 // ---------- Toestand ----------
 let S = {
-  v: 2, screen: 'home', game: null, nextId: 5,
+  v: 2, screen: 'home', game: null,
   players: [1, 2, 3, 4].map(id => ({ id, name: '' })),
   scores: {}, opt: {}, used: {}, known: {}, keep: {}, part: null, round: null
 };
@@ -67,11 +67,11 @@ function beep(freq = 660, ms = 120) {
 const clockText = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, 0);
 const clock = () => `<div class="clock" id="clock" role="timer">${clockText(S.round.timer.left)}</div>`;
 let wake;
-const runClock = () => {
-  const t = S.round.timer; t.end = Date.now() + t.left * 1000; t.begun = true;
-  try { navigator.wakeLock?.request('screen').then(w => wake = w, () => {}); } catch {}
-};
-const stopClock = () => { if (S.round?.timer) S.round.timer.end = null; wake?.release?.().catch(() => {}); wake = null; };
+const letSleep = () => { wake?.release().catch(() => {}); wake = null; };
+// Houdt het scherm aan. Stopt de klok terwijl de browser nog antwoordt, dan mag het scherm meteen weer uit.
+const stayAwake = () => { try { navigator.wakeLock?.request('screen').then(w => { letSleep(); wake = w; if (!S.round?.timer?.end) letSleep(); }, () => {}); } catch {} };
+const runClock = () => { const t = S.round.timer; t.end = Date.now() + t.left * 1000; t.begun = true; stayAwake(); };
+const stopClock = () => { if (S.round?.timer) S.round.timer.end = null; letSleep(); };
 setInterval(() => {
   const t = S.round?.timer;
   if (!t?.end) return;
@@ -80,7 +80,7 @@ setInterval(() => {
   t.left = left;
   if (t.tick) beep(left % 2 ? 190 : 150, 45); // een bom verklapt niet hoelang nog
   else if (left > 0 && left <= 5) beep(520, 90);
-  if (!left) { stopClock(); beep(300, 700); dlg.close(); game().timeUp(); return render(); }
+  if (!left) { stopClock(); beep(300, 700); document.querySelectorAll('dialog[open]').forEach(d => d.close()); game().timeUp(); return render(); }
   const c = document.getElementById('clock'); if (c) c.textContent = clockText(left);
   save();
 }, 200);
@@ -184,7 +184,8 @@ const DO = {
   // Iets willekeurigs dat past bij het aantal spelers, en niet twee keer na elkaar hetzelfde
   lucky() { const fit = GAMES.filter(g => g.min <= S.players.length && g.id !== S.lucky); S.lucky = fit[rnd(fit.length)].id; DO.open(S.lucky); },
   names() {}, // start.js zet de cursor in het eerste vakje
-  add() { S.players.push({ id: S.nextId++, name: '' }); },
+  // Het nummer bepaalt gezicht en stiftkleur (16 stuks): neem het laagste dat nog vrij is, dan lijken er geen twee op elkaar.
+  add() { let id = 1; while (S.players.some(p => (p.id - id) % MAX === 0)) id++; S.players.push({ id, name: '' }); },
   del(v) {
     const p = byId(+v), has = Object.values(S.scores).some(s => s[p.id]);
     const away = () => { S.players = S.players.filter(o => o !== p); for (const s of Object.values(S.scores)) delete s[p.id]; };
@@ -203,7 +204,10 @@ const DO = {
     document.getElementById('rules-in').innerHTML = `<h2>${game().name}: ${how(game()).toLowerCase()}</h2>${steps(game())}`;
     const d = document.getElementById('rules'); d.showModal(); d.scrollTop = 0;
   },
-  stop() { ask('Wil je stoppen?', 'Wat nu bezig is, vervalt.', 'Stoppen', () => { leave(); render(); }); },
+  stop() {
+    if (app.querySelector('[data-a="home"]')) return leave(); // een eindscherm: er is niets meer te verliezen
+    ask('Wil je stoppen?', 'Wat nu bezig is, vervalt.', 'Stoppen', () => { leave(); render(); });
+  },
   home: leave,
   count() { clearTimeout(timer); left = 3; S.screen = 'count'; beep(); timer = setTimeout(tick, 1000); },
   recount() { S.screen = game().pointScreen; },

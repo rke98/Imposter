@@ -68,13 +68,13 @@ const turnTo = e => {
 };
 app.addEventListener('pointerdown', e => {
   const svg = e.target.closest?.('.dial.live');
-  if (!svg || locked()) return;
+  if (!svg || !e.isPrimary || locked()) return; // een tweede vinger telt niet mee
   e.preventDefault();
   turning = { svg, id: e.pointerId };
   try { svg.setPointerCapture(e.pointerId); } catch {}
   turnTo(e);
 });
 app.addEventListener('pointermove', e => { if (turning?.id === e.pointerId && turning.svg.isConnected) turnTo(e); });
-for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, () => { turning = null; });
+for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, e => { if (turning?.id === e.pointerId) turning = null; });
 app.addEventListener('touchstart', e => { if (e.target.closest?.('.dial.live')) e.preventDefault(); }, { passive: false });
 app.addEventListener('input', e => { if (e.target.id === 'aim') aim(+e.target.value); });

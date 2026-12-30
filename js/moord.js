@@ -43,12 +43,6 @@ const moordRol = (r, c) => moordZaak(r).wie10.find(w => w.id === c);
 // Zo afgesteld dat een gewone groep iets vaker wint dan verliest. Altijd minstens twee onschuldigen krijgen geen alibi.
 const MOORD_MAAT = { 4: [1, 0, 1, 0], 5: [2, 0, 1, 1], 6: [2, 1, 2, 0], 7: [3, 1, 2, 1], 8: [4, 2, 2, 1], 9: [5, 2, 2, 1], 10: [6, 3, 2, 1] };
 const moordPast = (z, dader, ids, sporen) => { const w = id => z.wie10.find(o => o.id === id).t; return ids.filter(id => sporen.every(i => w(id)[i] === w(dader)[i])); };
-// Wie valt er af door deze aanwijzing? (null: niemand, het is maar een vermoeden)
-function moordWeg(z, dader, ids, c) {
-  if (c.k === 'spoor') return ids.filter(id => !moordPast(z, dader, [id], [c.i]).length);
-  if (c.k === 'vrij' && c.deel === 'ab') return [c.c];
-  return [];
-}
 // Iedereen krijgt iets over iemand anders, en nooit over zichzelf.
 function moordRuil(ids, niet = {}) { for (;;) { const a = shuffle(ids); if (ids.every((id, i) => a[i] !== id && niet[id] !== a[i])) return Object.fromEntries(ids.map((id, i) => [id, a[i]])); } }
 function moordPuzzel(z, k, dader) {

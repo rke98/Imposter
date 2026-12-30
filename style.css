@@ -118,7 +118,7 @@ svg{display:block}
 .link{background:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:700;padding:8px 4px}
 .link.back,.body .link{padding-left:0}
 /* De hoofdknop is een reep zwart papier */
-.go{position:relative;z-index:0;display:block;width:100%;min-height:66px;background:none;color:#fff;font:900 29px/1.05 var(--big);padding:12px 18px;transition:transform .1s}
+.go{position:relative;z-index:0;display:block;width:100%;min-height:66px;background:none;color:#fff;font:900 29px/1.05 var(--big);overflow-wrap:anywhere;padding:12px 18px;transition:transform .1s}
 .go::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:var(--cut)}
 .go:active{transform:scale(.97) rotate(-.6deg)}
 .go:disabled{color:var(--ink);cursor:default}.go:disabled::before{background:var(--dim)}

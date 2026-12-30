@@ -95,8 +95,9 @@ const verhaalLaatste = r => r.turn + 1 === verhaalAantal(r);
 const verhaalTaak = r => { r.task = !r.tasks ? '' : fresh(verhaalLaatste(r) ? VERHAAL_SLOT : VERHAAL_TAAK); };
 const verhaalZinnen = r => [r.open, ...r.lines.map(l => l.text)];
 function verhaalTitels(r) {
+  // Zonder (?<!...): dat kennen iPhones van voor iOS 16.4 niet, en dan laadt dit hele bestand niet.
   // Na “de” staat een zelfstandig naamwoord of een bijvoeglijk naamwoord op -e; dat laatste valt weg.
-  const words = [...new Set([...verhaalZinnen(r).join(' ').matchAll(/(?<![\p{L}])de (\p{Ll}{3,14})(?![\p{L}-])/giu)].map(m => m[1]))].filter(w => !w.endsWith('e') && !VERHAAL_GEEN.includes(w));
+  const words = [...new Set([...verhaalZinnen(r).join(' ').matchAll(/(?:^|[^\p{L}])de (\p{Ll}{3,14})(?![\p{L}-])/giu)].map(m => m[1]))].filter(w => !w.endsWith('e') && !VERHAAL_GEEN.includes(w));
   const n = S.players.length, old = r.titles || [], some = shuffle(words), forms = shuffle(VERHAAL_TITEL);
   const own = some.slice(0, 2).map((w, i) => forms[i](w));
   const loose = shuffle([...VERHAAL_TITEL_LOS, `${verhaalZinnen(r).length} zinnen te ver`, `${n} schrijvers, geen enkel plan`]).filter(t => !old.includes(t));

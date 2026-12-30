@@ -36,11 +36,11 @@ document.addEventListener('visibilitychange', () => {
   if (S.screen === 'play') { stopClock(); render(); }
 });
 // Na het ontgrendelen blijft het scherm weer aan zolang de klok loopt.
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.round?.timer?.end) runClock(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.round?.timer?.end) stayAwake(); });
 
 // Versie 1 kende alleen Imposter: namen, punten en instellingen gaan mee.
 const upgrade = d => ({
-  ...S, screen: 'intro', game: 'imposter', nextId: d.nextId,
+  ...S, screen: 'intro', game: 'imposter',
   players: d.players.map(({ id, name }) => ({ id, name })),
   scores: { imposter: Object.fromEntries(d.players.map(p => [p.id, p.score || 0])) },
   opt: { imposter: { traitors: d.traitors || 1, hint: !!d.hint, cats: d.cats || CATS } },

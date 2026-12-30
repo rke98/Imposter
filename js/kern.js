@@ -89,6 +89,12 @@ setInterval(() => {
 const snips = (c = '') => `<div class="snips ${c}" aria-hidden="true">${Array.from({ length: 30 }, (_, i) =>
   `<i style="left:${(i * 37 + 3) % 97}%;top:${(i * 29) % 90}%;rotate:${i * 53}deg;background:${['#e3122c', K, '#fff', '#2f6bff'][i % 4]};--d:${(i * 7 % 20) / 20}s"></i>`).join('')}</div>`;
 const feest = figs => `<div class="feest">${snips()}${figs}</div>`;
+// Zonder namen heet iedereen “Speler 1”. Daarom vraagt de startpagina eerst de namen, tot er minstens één is ingevuld.
+const introDock = () => {
+  const short = game().min - S.players.length;
+  if (short > 0) return dock(go('start', `Nog ${short} ${short > 1 ? 'spelers' : 'speler'} nodig`, true));
+  return S.players.some(p => p.name.trim()) ? dock(go('start', 'Start')) : dock(go('names', 'Vul de namen in'), link('start', 'Start zonder namen'));
+};
 const crowd = () => `<div class="duo">${S.players.slice(0, 6).map(p => fig(p).replace('class="fig"', 'class="fig" style="width:min(27vw,110px)"')).join('')}</div>`;
 
 // ---------- Bouwstenen voor schermen ----------
@@ -130,7 +136,7 @@ ${p.groups.map(([id, title]) => { const gs = GAMES.filter(g => g.group === id); 
   },
 
   intro() {
-    const g = game(), n = S.players.length, short = g.min - n;
+    const g = game(), n = S.players.length;
     return `<div class="stage hero"><div class="in"><button class="link back" data-a="menu">‹ ${partOf(g).name}</button><h1 style="--n:${longest(g.name)}" tabindex="-1">${g.name}</h1><p>${g.pitch}</p></div>${poster(g.id)}</div>
 <div class="body"><div class="in"><section><details id="how" ${S.known[g.id] ? '' : 'open'}><summary>${how(g)}</summary>${steps(g)}</details></section></div></div>
 <div class="stage"><div class="in"><h2>Wie speelt er mee?</h2><p>Vul de namen in, in de volgorde waarin jullie zitten.</p>
@@ -138,7 +144,7 @@ ${p.groups.map(([id, title]) => { const gs = GAMES.filter(g => g.group === id); 
 ${n < MAX ? '<li><button class="add" data-a="add">Speler toevoegen</button></li>' : ''}</ul></div></div>
 <div class="body"><div class="in">${g.options()}
 ${S.players.some(p => scoreOf(p.id)) ? `<section><h2>Scorebord</h2>${ranking()}<button class="link" data-a="reset">Scores wissen</button></section>` : ''}</div></div>
-${dock(go('start', short > 0 ? `Nog ${short} ${short > 1 ? 'spelers' : 'speler'} nodig` : 'Start', short > 0))}`;
+${introDock()}`;
   },
 
   // Aftellen en tegelijk wijzen
@@ -177,6 +183,7 @@ const DO = {
   menu() { S.part = partOf(game()).id; S.game = null; S.screen = 'list'; },
   // Iets willekeurigs dat past bij het aantal spelers, en niet twee keer na elkaar hetzelfde
   lucky() { const fit = GAMES.filter(g => g.min <= S.players.length && g.id !== S.lucky); S.lucky = fit[rnd(fit.length)].id; DO.open(S.lucky); },
+  names() {}, // start.js zet de cursor in het eerste vakje
   add() { S.players.push({ id: S.nextId++, name: '' }); },
   del(v) {
     const p = byId(+v), has = Object.values(S.scores).some(s => s[p.id]);

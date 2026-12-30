@@ -5,13 +5,17 @@ app.addEventListener('click', e => {
   const { a, v } = b.dataset;
   (game()?.actions?.[a] || DO[a]).call(game()?.actions, v);
   render();
-  if (a === 'add') document.getElementById('name-' + S.players.at(-1).id)?.focus();
+  if (a === 'names') { const i = app.querySelector('.cast input'); i.focus({ preventScroll: true }); i.closest('.stage').scrollIntoView(); }
+  else if (a === 'add') document.getElementById('name-' + S.players.at(-1).id)?.focus();
   else if (v && ['opt', 'cat', 'pick', 'mark', 'fix', 'strike', 'judge'].includes(a)) app.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
 });
 app.addEventListener('input', e => {
   const w = e.target.dataset.w;
   if (w) { S.round.draft[w] = e.target.value; return save(); }
-  const p = byId(+e.target.dataset.id); if (p) { p.name = e.target.value; save(); }
+  const p = byId(+e.target.dataset.id); if (!p) return;
+  p.name = e.target.value; save();
+  const main = app.querySelector('.dock .go').dataset.a;
+  if (S.screen === 'intro' && (main === 'names') === S.players.some(o => o.name.trim())) app.querySelector('.dock').outerHTML = introDock();
 });
 app.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;

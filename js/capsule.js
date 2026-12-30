@@ -309,7 +309,7 @@ ${own ? `<input type="date" id="caps-date" class="caps-date" aria-label="Openen 
   // Tekst bij Stoppen en de terugknop. Leeg betekent: er gaat niets verloren, dus niet vragen.
   stopText() {
     const s = S.screen;
-    if (s === 'backup') return S.round.sent || capsNow()?.safe ? '' : S.round.loose ? 'Deze gsm kon de capsule niet bewaren. Zonder reservekopie ben je ze kwijt.' : 'De capsule is bewaard op deze gsm, maar jullie hebben nog geen reservekopie.';
+    if (s === 'backup' || s === 'sealed') return S.round.sent || capsNow()?.safe ? '' : S.round.loose ? 'Deze gsm kon de capsule niet bewaren. Zonder reservekopie ben je ze kwijt.' : 'De capsule is bewaard op deze gsm, maar jullie hebben nog geen reservekopie.';
     if (['vault', 'incoming', 'paste', 'opened', 'ask', 'answers', 'letter', 'final'].includes(s)) return '';
     return 'Wat nu bezig is, vervalt.';
   },
@@ -365,10 +365,15 @@ ${dock(go('done', 'Klaar, verberg alles'), link('prev', 'Vorige'))}`;
       return `<div class="stage solo"><div class="in"><p>Iedereen is klaar</p><h1 class="question long" tabindex="-1">Leg allemaal een vinger op de gsm</h1><p>Tel samen af van drie en verzegel de capsule. Ze gaat pas weer open op <b>${capsSay(r.open)}</b>.</p>${poster('capsule', 'fig')}</div></div>
 ${dock(go('seal', 'Verzegel de capsule'), LEAVE)}`;
     },
+    sealed() {
+      const c = capsNow(), n = capsDays(capsToday(), c.open);
+      return `<div class="stage solo">${snips('val')}<div class="in"><h1 tabindex="-1">Verzegeld!</h1><p>Nog ${n} ${n === 1 ? 'nacht' : 'nachten'} slapen, tot <b>${capsSay(c.open)}</b>. Wie nu al wil spieken, heeft pech.</p>${poster('capsule', 'fig')}</div></div>
+${dock(go('veilig', 'Maak een reservekopie'))}`;
+    },
     backup() {
       const r = S.round, c = capsNow(), w = capsWord(), text = capsShare(c), fresh = r.fresh, share = !!navigator.share && !r.noShare;
       const said = { deel: ['Doorgestuurd? Kijk even na', 'Staat het bericht in de groepschat? ' + (w === 'link' ? 'Tik dan zelf eens op de link om te zien of alles werkt.' : 'Kijk of de code er helemaal in staat, tot het laatste teken.')], kopie: ['Gekopieerd!', `Plak het bericht nu in jullie groepschat, of mail het naar jezelf. De app kan niet zien of je dat doet.`], zelf: ['Kopieer het bericht zelf', 'Automatisch kopiëren mag hier niet. Tik in het vak, kies Alles selecteren en Kopiëren, en plak het in jullie groepschat.'] }[r.sent];
-      return `<div class="stage"><div class="in"><h1 tabindex="-1">${said ? said[0] : fresh ? 'Verzegeld! Stuur nu een reservekopie' : 'Stuur een reservekopie'}</h1><p>${said ? said[1] : `Eén bericht in jullie groepschat, met de hele capsule erin. Raakt deze gsm ze kwijt, dan open je ze gewoon met die ${w}.`}</p></div></div>
+      return `<div class="stage"><div class="in"><h1 tabindex="-1">${said ? said[0] : fresh ? 'Stuur nu een reservekopie' : 'Stuur een reservekopie'}</h1><p>${said ? said[1] : `Eén bericht in jullie groepschat, met de hele capsule erin. Raakt deze gsm ze kwijt, dan open je ze gewoon met die ${w}.`}</p></div></div>
 <div class="body"><div class="in">${r.show || r.sent === 'zelf' ? `<section><h2>Het bericht</h2><textarea id="caps-code" class="caps-code" readonly aria-label="Bericht met de capsule">${esc(text)}</textarea></section>` : ''}
 <section><h2>Waarom is dat nodig?</h2>${r.loose ? '<p><b>Deze gsm laat de app hier niets bewaren.</b> Zonder reservekopie is de capsule weg zodra je dit venster sluit.</p>' : `<p>De capsule staat alleen in de browser van deze gsm, nergens op internet. Wis je de browsergegevens of koop je een nieuwe gsm, dan is ze weg. Op een iPhone ruimt Safari zulke gegevens zelfs vanzelf op als je deze app een week niet opent, dus daar is een reservekopie echt nodig.</p>`}</section>
 <section><h2>Kan iemand spieken?</h2><p>In het bericht zie je alleen wie meedeed en wanneer de capsule open mag. De antwoorden staan er onleesbaar in, maar wie de ${w} opent, kan de app overhalen om te vroeg te openen. Spreek dus af dat niemand dat doet.</p>${text.length > 3500 ? `<p class="note">Jullie schreven veel: het bericht telt ${text.length} tekens. Sommige chats knippen zoiets af. WhatsApp en mail zijn een goede keuze. ${w === 'link' ? 'Tik daarna zelf eens op de link om te controleren.' : 'Kijk na of het einde er ook in staat.'}</p>` : ''}</section></div></div>
@@ -445,8 +450,9 @@ ${dock(go('home', 'Naar jullie capsules'))}`;
       const kept = capsSave(l => l.push(c));
       try { navigator.storage?.persist?.().catch(() => {}); } catch {} // vraagt de browser om de gegevens niet vanzelf op te ruimen
       beep(520, 120); setTimeout(() => beep(780, 400), 160);
-      S.round = { id: c.id, fresh: true, loose: !kept }; S.screen = 'backup';
+      S.round = { id: c.id, fresh: true, loose: !kept }; S.screen = 'sealed';
     },
+    veilig() { S.screen = 'backup'; },
     // Reservekopie
     backup() { S.round = { id: S.round.id }; S.screen = 'backup'; },
     show() { S.round.show = true; },

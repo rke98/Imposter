@@ -406,7 +406,7 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 .monster-teken h1{font-size:40px}
 .monster-teken .monster-tip{margin-top:4px;min-height:2.5em;line-height:1.25;font-size:16px;display:flex;align-items:center}
 /* Het blad vult wat er overblijft tussen de titel en de knoppen. */
-.monster-blad{display:block;touch-action:none;cursor:crosshair;background:#fff;aspect-ratio:1000/720;width:min(100%,calc((var(--vh)*100 - 354px)*1.389));margin:8px auto 0}
+.monster-blad{display:block;touch-action:none;cursor:crosshair;background:#fff;aspect-ratio:1000/720;width:min(100%,calc((var(--vh)*100 - 366px)*1.389));margin:8px auto 0}
 .monster-kleuren{padding-top:2px}
 .monster-kleuren,.monster-diktes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:500px;margin:8px auto 0}
 .monster-kleuren button{padding:0;height:clamp(46px,calc(var(--vh)*7),58px);background:none;display:grid;place-items:center}

@@ -18,6 +18,9 @@ body,[data-look=imposter]{--bg:#ff5442;--dim:#ff8a7c}
 [data-look=compliment]{--bg:#ff9ecb;--dim:#ffc8e2}
 [data-look=verhaal]{--bg:#7cc4ff;--dim:#b3dcff}
 [data-look=monster]{--bg:#a6e05a;--dim:#cbf09b}
+[data-look=erger]{--bg:#ffd21f;--dim:#ffe680}
+[data-look=schandaal]{--bg:#ff86c2;--dim:#ffb8db}
+[data-look=robotfoto]{--bg:#ff9d2b;--dim:#ffc47f}
 [data-look=moord]{--bg:#b39dff;--dim:#d3c6ff}
 [data-look=opdracht]{--bg:#ffd21f;--dim:#ffe680}
 [data-look=missies]{--bg:#4fd1c5;--dim:#98e6de}
@@ -403,25 +406,25 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 }
 
 /* Het gedrocht */
-.monster-blad,.monster-heel{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.monster-blad path,.monster-heel path{stroke-linecap:round;stroke-linejoin:round}
-.monster-teken,.monster-toon{flex:1}
-.monster-teken .in{padding-block:14px 4px}
-.monster-teken h1{font-size:40px}
-.monster-teken .monster-tip{margin-top:4px;min-height:2.5em;line-height:1.25;font-size:16px;display:flex;align-items:center}
+.teken-blad,.monster-heel{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.teken-blad path,.monster-heel path,.teken-prent path{stroke-linecap:round;stroke-linejoin:round}
+.teken-vel,.monster-toon{flex:1}
+.teken-vel .in{padding-block:14px 4px}
+.teken-vel h1{font-size:40px}
+.teken-vel .teken-tip{margin-top:4px;min-height:2.5em;line-height:1.25;font-size:16px;display:flex;align-items:center}
 /* Het blad vult wat er overblijft tussen de titel en de knoppen. */
-.monster-blad{display:block;touch-action:none;cursor:crosshair;background:#fff;aspect-ratio:1000/720;width:min(100%,calc((var(--vh)*100 - 366px)*1.389));margin:8px auto 0}
-.monster-kleuren{padding-top:2px}
-.monster-kleuren,.monster-diktes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:500px;margin:8px auto 0}
-.monster-kleuren button{padding:0;height:clamp(46px,calc(var(--vh)*7),58px);background:none;display:grid;place-items:center}
-.monster-kleuren i{display:block;width:32px;height:34px;clip-path:polygon(6% 0,100% 6%,93% 100%,0 93%);transition:transform .12s}
-.monster-kleuren [aria-pressed=true]{background:var(--ink)}
-.monster-kleuren [aria-pressed=true]:first-child i{box-shadow:none;background:var(--bg)!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,12% 12%,12% 88%,88% 88%,88% 12%,12% 12%)}
-.monster-diktes{gap:6px;margin-top:6px}
-.monster-diktes button{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--dim);font-weight:800;padding:4px 6px;border-radius:3px 6px 4px 7px}
-.monster-diktes svg{width:36px;height:20px;flex:none}
-@media(max-width:374px){.monster-diktes button{gap:3px;font-size:16px}.monster-diktes svg{width:27px}}
-.monster-diktes [aria-pressed=true]{background:var(--ink);color:#fff}
+.teken-blad{display:block;touch-action:none;cursor:crosshair;background:#fff;aspect-ratio:var(--r);width:min(100%,calc((var(--vh)*100 - 366px)*var(--r)));margin:8px auto 0}
+.teken-kleuren{padding-top:2px}
+.teken-kleuren,.teken-diktes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:500px;margin:8px auto 0}
+.teken-kleuren button{padding:0;height:clamp(46px,calc(var(--vh)*7),58px);background:none;display:grid;place-items:center}
+.teken-kleuren i{display:block;width:32px;height:34px;clip-path:polygon(6% 0,100% 6%,93% 100%,0 93%);transition:transform .12s}
+.teken-kleuren [aria-pressed=true]{background:var(--ink)}
+.teken-kleuren [aria-pressed=true]:first-child i{box-shadow:none;background:var(--bg)!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,12% 12%,12% 88%,88% 88%,88% 12%,12% 12%)}
+.teken-diktes{gap:6px;margin-top:6px}
+.teken-diktes button{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--dim);font-weight:800;padding:4px 6px;border-radius:3px 6px 4px 7px}
+.teken-diktes svg{width:36px;height:20px;flex:none}
+@media(max-width:374px){.teken-diktes button{gap:3px;font-size:16px}.teken-diktes svg{width:27px}}
+.teken-diktes [aria-pressed=true]{background:var(--ink);color:#fff}
 .monster-teller{font-weight:700;font-size:15px}
 
 .monster-toon .in{padding-block:16px 6px}
@@ -448,18 +451,18 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 .monster-zaal [aria-pressed=true] .monster-heel{outline:6px solid var(--ink)}
 @media(max-height:620px){.monster-vouw .fig{width:calc(var(--vh)*5.5)}.monster-vouw b{font-size:15px}.monster-vouw small{font-size:14px}}
 @media(max-height:480px){
- .monster-teken .in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;column-gap:20px;padding-block:12px 4px}
- .monster-teken .in>*{grid-column:1}
- .monster-teken .monster-blad{grid-column:2;grid-row:1/5;margin:0;width:min(52vw,calc((var(--vh)*100 - 100px)*1.389))}
- .monster-teken h1{font-size:34px}
- .monster-teken .monster-tip{align-self:start;align-items:start}
- .monster-kleuren,.monster-diktes{width:100%;margin-inline:0}
- .monster-diktes button{gap:3px}.monster-diktes svg{width:27px}
+ .teken-vel .in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;column-gap:20px;padding-block:12px 4px}
+ .teken-vel .in>*{grid-column:1}
+ .teken-vel .teken-blad{grid-column:2;grid-row:1/5;margin:0;width:min(52vw,calc((var(--vh)*100 - 100px)*var(--r)))}
+ .teken-vel h1{font-size:34px}
+ .teken-vel .teken-tip{align-self:start;align-items:start}
+ .teken-kleuren,.teken-diktes{width:100%;margin-inline:0}
+ .teken-diktes button{gap:3px}.teken-diktes svg{width:27px}
  .monster-toon .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:20px;padding-block:8px 4px}
  .monster-toon h1{height:auto;font-size:min(52px,calc(66vw / var(--n)))}
  .monster-vouw{margin:0;justify-content:start;--h:calc(var(--vh)*100 - 96px)}
 }
-@media(max-height:480px) and (max-width:700px){.monster-diktes svg{display:none}}
+@media(max-height:480px) and (max-width:700px){.teken-diktes svg{display:none}}
 @media(prefers-reduced-motion:no-preference){
  .monster-heel .los{visibility:visible;pointer-events:none;transform-box:fill-box;transform-origin:0 100%;animation:monster-weg .75s .12s cubic-bezier(.5,0,.8,.4) forwards}
  @keyframes monster-weg{20%{transform:rotate(-5deg)}to{transform:translate(18%,150%) rotate(38deg);opacity:0;visibility:hidden}}
@@ -593,3 +596,40 @@ html:has(.verhaal-schrijf){scroll-padding-bottom:140px}
 .raad-hints{margin-top:16px;border-top:3px solid var(--ink)}
 .raad-terug{margin-top:18px}.raad-terug summary{font-size:24px}
 @media(min-width:700px) and (min-height:800px){.raad-tekst{font-size:23px}}
+
+/* Van kwaad tot erger, De robotfoto en Het schandaal */
+.teken-prent{display:block;width:100%;height:auto}
+.erger-vel h1 .clock{font-size:40px;margin:0;line-height:1}
+.erger-kop{font-size:min(44px,11.5vw)}
+.erger-kop~.teken-prent{width:min(100%,calc((var(--vh)*100 - 300px)*1.389));margin:12px auto 10px}
+.erger-kies .teken-prent{width:min(100%,calc((var(--vh)*100 - 460px)*1.389));min-width:180px}
+.erger-kies .hints{margin-top:12px;justify-content:center}
+.hints .aan{font-size:24px}.hints .aan[aria-pressed=true]{text-decoration:none;background:var(--ink);color:#fff}
+.question .mis{text-decoration:line-through;text-decoration-thickness:.09em;opacity:.62}
+.erger-zin{font:900 27px/1.1 var(--big);margin-bottom:10px}
+.erger-rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:10px 0}
+.erger-rij figure,.robot-duel figure{margin:0}.erger-rij figcaption,.robot-duel figcaption{font-weight:700;font-size:15px;line-height:1.3;margin-top:5px;overflow-wrap:anywhere}
+.erger-rij .teken-prent,.robot-duel .teken-prent{outline:3px solid var(--ink)}
+.boef{display:block;width:100%;height:auto;overflow:hidden}
+.robot-zie .in{text-align:center}.robot-zie h1{font-size:40px}.robot-zie .boef{width:min(74vw,calc(var(--vh)*100 - 330px));min-width:120px;margin:6px auto 0}.robot-zie .clock{font-size:64px;margin:4px 0 0}
+.robot-last{font:900 27px/1.08 var(--big);background:#fff;padding:9px 14px 11px;margin-top:10px;border-radius:3px 7px 4px 8px;display:inline-block}
+.robot-kop{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:16px;align-items:center}
+.robot-rij{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.robot-rij button{display:block;width:100%;padding:6px 4px 4px;background:var(--dim);border-radius:3px 6px 4px 7px}
+.robot-rij b{display:block;font:900 28px/1 var(--big);padding:4px 0 3px}
+.robot-rij [aria-pressed=true]{background:var(--ink);color:#fff}
+.robot-duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;max-width:560px}
+.robot-duel .boef{background:var(--dim)}
+.schand-vul .hints{margin-top:14px}
+.schand-vul .write{margin:16px 0 0;gap:6px}.schand-vul .write input{text-align:left;padding-inline:16px}.schand-vul .write p{font-size:15px;font-weight:700;margin:0}
+.schand-titel{font-size:min(50px,calc(165vw/var(--n)))}
+.schand-blad{position:relative;max-width:660px}.schand-blad p{font-size:19px;line-height:1.55;margin-bottom:14px}
+.schand-blad u{text-decoration:none;font-weight:800;background:var(--dim);padding:1px 5px;border-radius:2px 4px 3px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.schand-stempel{display:inline-block;font:900 30px/1 var(--big);color:#c1121f;border:4px solid;padding:5px 12px 7px;rotate:-6deg;margin:4px 0 12px}
+.strafblad{margin:18px 0 0;display:grid;gap:10px;max-width:640px}.strafblad div{background:#fff;padding:9px 14px 11px;border-radius:3px 7px 4px 8px}
+.strafblad dt{font-size:15px;font-weight:700}.strafblad dd{margin:0;font-size:19px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.verhaal-klok .clock{font-size:40px;margin:0 0 4px}
+@media(max-height:620px){.erger-kop{font-size:32px}.erger-vel h1 .clock{font-size:32px}.hints .aan{font-size:20px;padding:8px 12px}.robot-last{font-size:22px}}
+@media(max-height:480px){.robot-rij{grid-template-columns:repeat(6,minmax(0,1fr))}.erger-kies{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:start}.erger-kies .teken-prent{grid-row:1/3;width:40vw;margin:0}}
+.erger-vel .teken-tip b{font-size:21px;line-height:1.2}
+@media (max-height:620px) and (orientation:portrait){.teken-blad{width:min(100%,calc((var(--vh)*100 - 392px)*var(--r)))}.robot-zie .boef{width:min(74vw,calc(var(--vh)*100 - 395px))}}

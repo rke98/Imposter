@@ -7,6 +7,14 @@ const ROLE = {
   jager: ['jager', 'Sterf je, dan neem je meteen iemand mee.'],
   burger: ['burger', 'Je hebt geen speciale kracht. Ontmasker overdag de weerwolven.']
 };
+// Hoe het slachtoffer gevonden wordt, en wat er die dag anders is. {x} is de naam van de dode.
+const WOLF_DOOD = ['Van {x} vonden ze alleen nog een schoen. Met een voet erin.', '{X} lag op het dorpsplein, netjes in porties.', 'De kippen van {x} waren de enige getuigen. Ze leggen niet meer.', '{X} deed de deur open voor een bekende. Dat was de fout.', 'Er hing iets in de kerktoren. Het was {x}.', 'De bakker vond {x} vanochtend, en bakt vandaag niet.', '{X} had nog één been buiten het raam. Alleen dat been.',
+  'Er loopt een spoor van bloed van het bed van {x} tot aan de put.', '{X} heeft gevochten. Er hangt vacht aan het behang.', 'De hond van {x} kwam alleen terug, en keek schuldig.', 'Ze herkenden {x} aan de tanden.', 'In het bed van {x} lag nog een briefje: “Heerlijk. Bedankt.”', '{X} riep om hulp. Iedereen hoorde het en niemand durfde.', 'Vannacht was er gehuil, en daarna gekraak. Daarna geen {x} meer.'];
+const WOLF_STIL = ['Iemand heeft vannacht aan een deur gekrabd, en is dan weggegaan.', 'Er ligt een halve geit op het plein. Niemand mist een geit.', 'De wolven bleven hongerig. Morgen zijn ze dat dubbel.', 'Alle deuren hielden stand. Op een ervan staan klauwen van twintig centimeter.', 'Iedereen is er nog. Dat maakt iedereen verdacht.'];
+const WOLF_DAG = ['Vandaag begint de oudste met een beschuldiging. Zwijgen telt als een bekentenis.', 'Wie vandaag “ik ben geen wolf” zegt, wordt extra verdacht.', 'Iedereen zegt één zin over de dode. Let op wie niet rouwt.', 'Er wordt gefluisterd vandaag. Wie roept, heeft iets te verbergen.', 'Ga de kring rond: elk noemt één verdachte en één onschuldige.', 'Iedereen mag aan één iemand een vraag stellen. Er wordt met ja of nee geantwoord.',
+  'De dorpsgek heeft gedroomd: wie het laatst lachte, moet zich nu verdedigen.', 'Kies samen twee verdachten. Zij krijgen elk een halve minuut voor een pleidooi.', 'De pastoor eist de waarheid: iedereen zegt wat voor beroep hij of zij in dit dorp heeft.', 'Vandaag mag niemand een naam noemen. Alleen wijzen en omschrijven.', 'Wie gisteren iemand beschuldigde, legt uit waarom, en of dat nog klopt.', 'De handen op tafel. Wie ze eraf haalt, moet zich verklaren.',
+  'De jongste is vandaag rechter en bepaalt wie er spreekt.', 'Iedereen sluit de ogen en wijst iemand aan. Doe ze dan open en praat verder.', 'Er is weinig tijd: hou het vandaag op twee minuten.', 'Wie het meest zwijgt, moet nu antwoorden op drie vragen.', 'De herbergier zag licht branden: elk vertelt wat hij of zij vannacht deed.', 'Vandaag spreekt iedereen over zichzelf in de derde persoon. Verdacht genoeg.'];
+const wolfZin = (l, id = 0) => { const n = id ? nm(id) : ''; return fresh(l).replace(/\{[xX]\}/g, n); };
 const SPECIAL = ['ziener', 'genezer', 'jager'];
 const wolfMax = () => Math.max(1, Math.floor((S.players.length - 1) / 3));
 const wolfCount = () => Math.min(opt().wolves || Math.max(1, Math.floor(S.players.length / 4)), wolfMax());
@@ -35,8 +43,9 @@ function sunrise(r) {
   const hit = r.step > 1 && r.prey && r.prey !== r.shield ? r.prey : null;
   r.saved = r.step > 1 ? r.shield : null;
   if (hit) die(r, hit);
-  r.news = hit ? { title: `${nm(hit)} is opgegeten`, text: isA(hit), ids: [hit] }
-    : { title: 'Iedereen leeft nog', text: r.step > 1 ? 'De weerwolven kregen vannacht niemand te pakken.' : 'De eerste nacht gebeurt er niets, maar er lopen wel weerwolven rond.', ids: [] };
+  r.news = hit ? { title: `${nm(hit)} is opgegeten`, text: `${wolfZin(WOLF_DOOD, hit)} ${isA(hit)}`, ids: [hit] }
+    : { title: 'Iedereen leeft nog', text: r.step > 1 ? `De weerwolven kregen vannacht niemand te pakken. ${wolfZin(WOLF_STIL)}` : 'De eerste nacht gebeurt er niets, maar er lopen wel weerwolven rond.', ids: [] };
+  r.dag = wolfZin(WOLF_DAG);
   S.screen = 'news';
 }
 
@@ -85,7 +94,7 @@ GAMES.push({
       const r = S.round, n = r.news, over = winner(r);
       return `<div class="stage"><div class="in" style="text-align:center"><h1 tabindex="-1">${esc(n.title)}</h1><p style="margin-inline:auto">${esc(n.text)}</p><div class="duo ${n.ids.length ? '' : 'small'}">${n.ids.length ? n.ids.map(id => fig(byId(id), r.roles[id] === 'wolf')).join('') : alive(r).map(p => fig(p)).join('')}</div></div></div>
 <div class="body"><div class="in"><section>${r.hunter ? `<h2>${esc(nm(r.hunter))} was de jager</h2><p>De jager neemt nog iemand mee.</p>`
-        : over ? '<h2>Het spel is beslist</h2>' : r.phase === 'ochtend' ? `<h2>Zoek de weerwolven</h2><p>Bespreek wie jullie verdenken. Daarna wijst iedereen die nog leeft op hetzelfde moment.</p>` : '<h2>Het wordt weer donker</h2><p>Er lopen nog weerwolven rond.</p>'}</section>
+        : over ? '<h2>Het spel is beslist</h2>' : r.phase === 'ochtend' ? `<h2>Zoek de weerwolven</h2><p>${r.dag ? `<b>${r.dag}</b></p><p>` : ''}Bespreek wie jullie verdenken. Daarna wijst iedereen die nog leeft op hetzelfde moment.</p>` : '<h2>Het wordt weer donker</h2><p>Er lopen nog weerwolven rond.</p>'}</section>
 <section><h2>Nog in leven</h2><p>${esc(list(alive(r).map(nameOf)))}</p></section></div></div>
 ${dock(go('onward', r.hunter ? `Geef de gsm aan ${esc(nm(r.hunter))}` : over ? 'Naar de uitslag' : r.phase === 'ochtend' ? 'Klaar om te wijzen' : 'De nacht begint'), LEAVE)}`;
     },

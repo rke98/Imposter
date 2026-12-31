@@ -131,6 +131,50 @@ b 2 k 0 X en Y, neem afscheid alsof een van jullie naar de gevangenis gaat | Twi
 b 2 k 0 X en Y, loop tien stappen als één persoon met vier benen | Zij aan zij, zonder te tellen. Daarna een buiging, ook samen.
 b 2 k 0 X en Y, poseer als het standbeeld van een schandaal | Met een titel, een jaartal en de reden waarom het hier staat.
 tb g k 0 Dans samen één trage slow | Iedereen houdt iemand vast. Minstens een halve minuut, zonder grapjes te maken.
+a g r 60 Noem samen vijftien manieren om een lijk te laten verdwijnen | Om beurt. Praktisch én origineel, en niemand schrijft mee.
+a g r 0 Kies wie van jullie het langst zou overleven op straat | Stem tegelijk, met een vinger. De winnaar legt zijn overlevingsplan uit.
+a g r 0 Schrijf samen het slechtste overlijdensbericht ooit | Eén iemand van ons is de dode. Elk levert één zin.
+a g r 0 Fluister een schandaal de kring rond | De eerste verzint het. De laatste zegt hardop wat er aankwam. Gelukt als niemand het herkent.
+a g r 0 Beslis samen wie de volgende president wordt, en wie de coup pleegt | Elk krijgt een functie. Ministers mogen protesteren.
+a 1 r 0 X, noem van iedereen hier de slechtste karaktertrek | Eén woord per persoon. Gelukt als niemand echt kwaad wordt.
+a 1 r 0 X, vertel hoe jij een perfecte moord zou plegen | Wij zoeken het gat in je plan. Vinden we er geen, dan is het gelukt. En eng.
+a 1 r 30 X, noem tien lichaamsdelen van drie of vier letters | Een halve minuut. Wij tellen mee op onze vingers.
+a 1 r 0 X, zeg wie hier een geheim draagt, en hoe je dat merkt | Je moet het niet kennen. Kijk goed naar wie er wegkijkt.
+a 2 r 0 X en Y, schat elk hoeveel mensen de ander al gekust heeft | Tel af en zeg je getal. Wie er het verst naast zit, geeft het eigen getal.
+a 2 r 60 X en Y, bedenk een alibi voor gisteravond | Eén minuut overleg, fluisterend. Daarna ondervragen wij jullie apart. Drie vragen moeten kloppen.
+a 2 r 0 X en Y, verdeel de boedel na jullie scheiding | Wie krijgt de hond, het huis en de vrienden hier? Wij zijn de rechter.
+a g k 0 Speel een begrafenis waar iedereen opgelucht is | Kies een dode, een weduwe en iemand die niemand kent.
+a g k 0 Lach een voor een als een andere slechterik | De ergste lach krijgt een applaus, de braafste een slok.
+a g k 60 Verzin een sekte | Naam, dresscode, groet en wat er gebeurt als je wilt stoppen. Eén minuut.
+a 1 k 0 X, onthul het duistere verleden van een voorwerp | Een vork, een stoel, een lamp. Jij bent de journalist die alles op het spel zette.
+a 1 k -60 X, praat een minuut als een maffiabaas over je weekend | Boodschappen doen wordt “een zaak regelen”. Niemand vraagt door.
+a 1 k 0 X, breng iemand hier slecht nieuws, als arts | Je bent vergeten welke patiënt het was en probeert dat te verbergen.
+a 1 k 0 X, verleid ons met de handleiding van een wasmachine | Traag. Met pauzes. Kijk iemand aan bij “centrifugeren”.
+a 2 k 60 X en Y, jullie begraven iemand en de buur komt kijken | Kies wie de buur is. Er is een spade, en er is geen goede uitleg.
+a 2 k 0 X en Y, geef een vechtscène in slow motion | Met geluiden. Er is een winnaar, en die vindt dat zelf ook erg.
+a 2 k 60 X en Y, onderhandel over losgeld | X belt als ontvoerder. Y wil de gijzelaar eigenlijk niet terug.
+t g r 0 Zoek elk een moordwapen dat niemand verdenkt | Elk één. Een mes is te gemakkelijk. De groep kiest het beste.
+t g r 60 Verstop één iemand in dit huis | De rest doet de ogen dicht en telt samen tot zestig. Vinden jullie die persoon binnen de minuut daarna, dan was het slecht.
+t 1 r 0 X, open de koelkast en stel een galgenmaal samen | Alleen met wat erin zit. Leg uit wat je op je bord wilt, en wat je misdaad was.
+t 1 r 0 X, schenk iedereen blind een even groot glas water in | Ogen dicht. Niets mag overlopen en geen glas mag leeg blijven.
+t 2 r 60 X en Y, bind jullie benen aan elkaar en haal iets uit de keuken | Met een sjaal of een riem. Terug binnen de minuut, zonder iemand te raken.
+t g k 0 Speel de laatste vijf minuten voor het einde van de wereld | Iedereen biecht één ding op. De meteoor slaat in op het slechtst mogelijke moment.
+t 1 k 0 X, sterf op de meest dramatische manier ooit | Je krijgt een kogel, een laatste monoloog en deze hele vloer.
+t 2 k 0 X en Y, maak jullie klaar voor een date, als elkaars spiegelbeeld | Eén leidt, de ander volgt. Wij raden wie leidt.
+c g r 0 Tik tegelijk op je glas zonder iets af te spreken | Drie pogingen. Oogcontact mag, knikken niet.
+c g r 0 Beslis samen wie aan deze tafel een undercoveragent is | Elk geeft één aanwijzing. De verdachte trakteert of ontkent overtuigend.
+c 1 r 0 X, vertel drie dingen over de barman die niet kunnen kloppen | Eentje ervan is waarschijnlijk wel waar. Wij raden welk.
+c 2 r 0 X en Y, drink zonder jullie eigen glas aan te raken | Elk helpt de ander. Morsen is verliezen.
+c g k 0 Klink op de slechtste beslissing van iedereen aan tafel | Elk noemt er één van zichzelf. Daarna gaan de glazen omhoog.
+c 1 k 0 X, bestel je volgende drankje als iemand die op de vlucht is | Zacht, snel, en ga met je rug tegen de muur zitten.
+c 2 k 60 X en Y, wissel een geheim pakje uit onder de tafel | Eender wat. Kan iemand zeggen wat het is, dan zijn jullie gepakt.
+b g r 60 Zoek drie plekken waar je hier een lijk zou verbergen | Een minuut rondkijken en wijzen. De beste plek krijgt een knik van de groep.
+b g r 0 Verzin de criminele geschiedenis van het eerste huis dat je ziet | Elk één zin. Het eindigt vandaag, met de huidige bewoners.
+b 1 r 0 X, loop tien passen met je ogen dicht | De rest gidst je alleen met “warm”, “koud” en “stop”.
+b 2 r 0 X en Y, loop twintig passen perfect in dezelfde maat | Zonder te tellen en zonder te kijken naar elkaars voeten.
+b g k 0 Wandel twintig passen als een begrafenisstoet | Iemand draagt de urne. Een fles, tas of schoen volstaat.
+b 1 k 0 X, geef live verslag van deze plek als oorlogsreporter | Er gebeurt niets. Dat mag de kijker thuis niet merken.
+b 2 k 0 X en Y, speel de laatste scène van een romantische film | Eén vertrekt, één loopt erachteraan. De regen denk je erbij.
 `.trim().split('\n').map(l => {
   const [, where, who, mad, sec, title, more] = l.match(/^(\w+) (\w) (\w) (-?\d+) (.+?) \| (.+)$/);
   return { where, who, mad: mad === 'k', sec: +sec, title, more };
@@ -138,11 +182,14 @@ tb g k 0 Dans samen één trage slow | Iedereen houdt iemand vast. Minstens een 
 // Straffen. Met X voor een gelote speler of duo, anders voor de hele groep.
 const OPD_STRAF = {
   g: ['Iedereen drinkt een slok. Water mag, medelijden niet.', 'Iedereen zegt één ding waar de linkerbuur slecht in is.', 'Geef samen de schuld aan één iemand. Die krijgt geen weerwoord.', 'Iedereen noemt de laatste leugen die hij of zij vertelde.', 'Kies wie er het minst zijn best deed. Die haalt het volgende drankje.',
-    'Iedereen geeft een excuus. Het slechtste excuus drinkt een slok.', 'Iedereen zegt met wie van de groep een onbewoond eiland een straf zou zijn.', 'Doe samen tien kniebuigingen, of geef toe dat jullie oud worden.', 'De jongste stelt de oudste een ongepaste vraag.', 'Zwijg tien tellen en denk na over jullie keuzes.'],
+    'Iedereen geeft een excuus. Het slechtste excuus drinkt een slok.', 'Iedereen zegt met wie van de groep een onbewoond eiland een straf zou zijn.', 'Doe samen tien kniebuigingen, of geef toe dat jullie oud worden.', 'De jongste stelt de oudste een ongepaste vraag.', 'Zwijg tien tellen en denk na over jullie keuzes.',
+    'Iedereen wijst op drie de zwakste schakel aan. Die verdedigt zich.', 'Iedereen zegt welke drank het best bij de linkerbuur past, en waarom dat geen compliment is.', 'Iedereen legt de gsm in het midden. Wie hem voor de volgende opdracht pakt, trakteert.', 'De oudste kiest wie de volgende twee opdrachten geen “ik” mag zeggen.', 'Iedereen bekent iets kleins. Het saaiste geheim drinkt een slok.', 'Stel samen een zondebok aan. Die krijgt de schuld van alles, tot de volgende mislukking.', 'Iedereen kijkt naar de rechterbuur en zucht diep.'],
   1: ['X beantwoordt één vraag van de groep, zonder omwegen.', 'X drinkt een slok en zegt wie er schuldig is.', 'X vertelt over een blunder op het werk.', 'X vertelt een mop. Een slechte kost een tweede.', 'X haalt het volgende drankje voor de hele groep.',
-    'X geeft zichzelf een cijfer als minnaar, en één reden.', 'X zegt wie hier de meest irritante gewoonte heeft, en welke.', 'X doet tien pompen, of kiest een ander die het doet.', 'X toont de laatste foto op de gsm, of drinkt een slok.', 'X mag tot de volgende opdracht alleen nog fluisteren.'],
+    'X geeft zichzelf een cijfer als minnaar, en één reden.', 'X zegt wie hier de meest irritante gewoonte heeft, en welke.', 'X doet tien pompen, of kiest een ander die het doet.', 'X toont de laatste foto op de gsm, of drinkt een slok.', 'X mag tot de volgende opdracht alleen nog fluisteren.',
+    'X laat de groep een woord kiezen dat hij of zij vanavond niet meer mag zeggen.', 'X noemt de naam van een ex, en één ding dat die beter deed.', 'X geeft een compliment aan de persoon die dat het minst verwacht.', 'X is de butler van de groep tot de volgende opdracht gedaan is.', 'X laat de groep één vraag stellen over geld.', 'X zegt wat hij of zij op de eigen grafsteen vreest.', 'X ruilt een kledingstuk of juweel met de linkerbuur, voor twee opdrachten.'],
   2: ['X en Y geven elkaar de schuld, elk in één zin.', 'X en Y drinken een slok met de armen in elkaar gehaakt.', 'X en Y zeggen elk wat ze aan de ander zouden veranderen.', 'X en Y houden elkaars hand vast tot de volgende opdracht gedaan is.', 'X en Y vertellen samen, om beurt een woord, waarom het misliep.',
-    'X en Y zijn tot de volgende opdracht elkaars advocaat.', 'X en Y raden elkaars slechtste eigenschap. Wie mis is, drinkt.', 'X en Y kijken elkaar tien tellen teleurgesteld aan.']
+    'X en Y zijn tot de volgende opdracht elkaars advocaat.', 'X en Y raden elkaars slechtste eigenschap. Wie mis is, drinkt.', 'X en Y kijken elkaar tien tellen teleurgesteld aan.',
+    'X en Y verzinnen een koosnaam voor elkaar en gebruiken die de hele avond.', 'X en Y spelen dertig seconden een koppel dat net ruzie had.', 'X en Y mogen tot de volgende opdracht alleen tegen elkaar praten.', 'X en Y zeggen tegelijk wie van hen de schuldige is. Zijn ze het eens, dan drinkt die.', 'X en Y ruilen van stoel en van drankje. Terugruilen kost een geheim.', 'X en Y brengen samen een toost uit op hun mislukking.']
 };
 const OPD_WAAR = { t: 'Thuis', c: 'Op café', b: 'Onderweg of buiten' };
 // Titel voor de groep, van slecht naar perfect

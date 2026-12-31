@@ -31,14 +31,17 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
-| Ontspoord verhaal | vanaf 3 | Schrijf om beurt een zin en zie alleen de vorige. |
-| Het gedrocht | vanaf 2 | Hoofd, lijf en benen, elk door iemand anders. |
+| Van kwaad tot erger | vanaf 4 | Teken een absurde zin, fluister door wat je ziet, en zie wat ervan overblijft. |
+| Het schandaal | vanaf 3 | Geef blind een paar woorden. De app maakt er een uitgelekt document van. |
+| De robotfoto | vanaf 3 | Een getuige beschrijft de dader, iemand tekent, de rest wijst aan. |
+| Het gedrocht | vanaf 2 | Hoofd, lijf en benen, elk door iemand anders. Ook van iemand van jullie, of van een crimineel. |
+| Ontspoord verhaal | vanaf 3 | Schrijf om beurt een zin tegen de klok en zie alleen de vorige. |
 
 ## Duistere zaken
 
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
-| Moordmysterie | vanaf 4 | Drie zaken met telkens een andere dader. De app leidt de avond. |
+| Moordmysterie | vanaf 4 | Vijf zaken, waarvan twee inktzwart, met telkens een andere dader. De app leidt de avond. |
 | Geheime missies | vanaf 4 | Voer de hele avond stiekem je missie uit, ook tijdens andere spellen. |
 | De kraak | vanaf 3 | Iedereen kent een stukje van de oplossing. Open samen de sloten voor de tijd om is. |
 | Duistere raadsels | vanaf 2 | Reconstrueer een misdaad met ja-neevragen, of kraak een breinbreker. |
@@ -55,6 +58,7 @@ Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en s
 - `js/kern.js`: gedeelde schermen (hoofdscherm, afdelingen, uitleg en spelers, aftellen), scores en klok.
 - `js/plaatjes.js`: de prent van elk spel en de gezichten van de spelers.
 - `js/geheim.js`: de motor voor spellen met een geheime rol. Imposter, Undercover, De spion en De valse kunstenaar gebruiken die.
+- `js/teken.js`: het tekenblad van Van kwaad tot erger, De robotfoto en Het gedrocht.
 - `js/teams.js`: gedeeld door de spellen met twee teams (Verboden woord, Hoedjesspel en Durf te bieden).
 - `js/<spel>.js`: één bestand per onderdeel. De nieuwere bevatten ook hun eigen teksten en prent.
 - `js/moordzaken.js`: de verhalen van het Moordmysterie.

@@ -48,7 +48,30 @@ De slechtste van een topploeg|De beste van een ploeg die altijd verliest
 Je ouders vinden je op een datingapp|Jij vindt je ouders op een datingapp
 Een dobbelsteen beslist met wie je trouwt|Je collega’s stemmen over je partner
 Je leven lang karaoke voor elke maaltijd|Je leven lang een quiz voor elke wc-beurt
-Voor altijd de leeftijd van nu|Honderd worden, maar vanaf nu elk jaar een gebrek erbij`,
+Voor altijd de leeftijd van nu|Honderd worden, maar vanaf nu elk jaar een gebrek erbij
+Een zoemer bij elke fout die je maakt|Een lachband bij alles wat je zegt
+Je stem voor altijd die van een smurf|Je gezicht voor altijd dat van een pasfoto
+Elke ochtend begraven worden|Elke avond geboren worden
+Een jaar lang alleen in rijm spreken|Een jaar lang alleen in vloeken spreken
+Je doodsoorzaak wordt een spreekwoord|Je naam wordt een scheldwoord
+Een tweeling die alles beter kan|Een tweeling die in jouw naam misdaden pleegt
+Een maand als standbeeld op de markt|Een maand als mascotte van een braadworstmerk
+Je leven verfilmd, met de slechtste acteur ooit|Je leven verfilmd, en jij speelt een bijrol
+Alles wat je eet smaakt naar kip|Alles wat je drinkt is lauw
+Je baas in badpak op elk scherm|Jij in badpak op elk scherm van je baas
+Een week wonen in een meubelzaak|Een week wonen in een doodskistenwinkel
+Je bent onzichtbaar, maar alleen naakt|Je kunt vliegen, maar niet sneller dan je stapt
+Een grafsteen met een spelfout|Een geboortekaartje met een doodskop
+Huilen bij elke reclame|Lachen bij elk overlijdensbericht
+Een huisdier dat al je geheimen verklapt|Een plant die huilt als je weggaat
+Elke deur opent op je vroegere klaslokaal|Elke droom gaat over je belastingaangifte
+Je wordt gearresteerd op live televisie|Je wordt vrijgelaten en er komt niemand kijken
+Je laatste woorden zijn “ik kan dat wel”|Je laatste woorden zijn “hou eens vast”
+Een eigen talkshow waar niemand komt|Een eigen sekte waar iedereen blijft
+Elke dag een klein leugentje van een ander geloven|Elke dag een groot geheim van jezelf vertellen
+Je favoriete lied nooit meer horen|Je favoriete lied horen telkens als je plast
+Een dag ruilen met een beul|Een dag ruilen met een veroordeelde
+Je huis is een toeristische trekpleister|Je huis is een bekende plaats delict`,
   moreel: `Een onschuldige veroordelen|Tien schuldigen laten lopen
 Je beste vriend vertellen dat hij bedrogen wordt|Zwijgen en het hem later horen ontdekken
 Eén vriend redden|Vijf onbekenden redden
@@ -88,7 +111,31 @@ Al je geld weggeven en gelukkig zijn|Schatrijk zijn en altijd wantrouwig
 Voor altijd dertig, maar je overleeft iedereen|Gewoon oud worden, samen met de rest
 De waarheid op je grafsteen|Een mooie leugen op je grafsteen
 Een straf voor iets dat je deed en niemand weet|Je leven lang zwijgen en het blijven weten
-Nooit meer liegen|Nooit meer weten wanneer iemand liegt`,
+Nooit meer liegen|Nooit meer weten wanneer iemand liegt
+Eén kind redden uit een brandend huis|Een koffer met een geneesmiddel voor duizenden
+Je broer verklikken voor een moord|Zijn onschuldige celgenoot laten boeten
+Je partner is stervende en wil de waarheid|Je partner is stervende en je liegt voor de vrede
+Een nier geven aan iemand die je haat|Toekijken hoe die persoon sterft
+De moordenaar van je kind vergeven|Hem doden en ervoor boeten
+Een dictator doden als baby|Hem laten opgroeien en hopen op beter
+Je redt je partner en vijf anderen sterven|Je redt de vijf en je partner sterft
+Eten wat je overleden medereiziger je nalaat|Zelf verhongeren in de sneeuw
+Je ouders waren oorlogsmisdadigers en je zegt het|Je neemt het mee in je graf
+Een vriend helpen sterven die erom smeekt|Weigeren, en blijven tot het vanzelf gebeurt
+Je beste herinnering blijkt gelogen|Je slechtste herinnering blijkt jouw schuld
+Een held zijn die niemand kan uitstaan|Een geliefde lafaard zijn
+Folteren om een aanslag te voorkomen|Het niet doen en het risico nemen
+Je vindt honderdduizend euro van een drugsbende|Je vindt duizend euro van een weduwe
+Je kind krijgt de job door jouw leugen|Je kind krijgt ze niet door jouw eerlijkheid
+Een ex die ziek is terug in huis nemen|Neen zeggen en horen hoe het afliep
+De laatste reddingsboot: jij erin|De laatste reddingsboot: je grootste rivaal erin
+Weten dat je partner ooit iemand doodreed|Het nooit weten, maar iets vermoeden
+Tien jaar cel voor iets dat je echt deed|Eén jaar cel voor iets dat je niet deed
+Eerlijke kritiek die iemand kapotmaakt|Zwijgen, waardoor die persoon zich belachelijk maakt
+Een orgaan kopen op de zwarte markt|Wachten op een lijst die te lang is
+Je erft alles en je broers niets|Eerlijk delen, ook met wie nooit kwam
+Iedereen weet dat je het deed, zonder bewijs|Niemand weet het, maar er is één getuige
+Een robot die alle beslissingen juist neemt|Zelf blijven kiezen, vaak verkeerd`,
   liefde: `Nooit meer seks|Alleen nog slechte seks
 Een partner die perfect is in bed, maar oersaai|Een partner die geweldig is, maar waardeloos in bed
 Je partner gaat één keer vreemd en zegt het|Je partner gaat één keer vreemd en je komt het nooit te weten
@@ -131,7 +178,30 @@ Betrapt worden op kantoor|Betrapt worden in de kerk
 Een liefdesbrief van een stalker|Een klacht van de buren, met tijdstippen
 Samen in therapie|Samen in een realityprogramma
 Drie maanden seksloos na elke ruzie|Seks na elke ruzie, dus jullie maken er veel
-Je bedpartners schrijven een recensie|Je moet er zelf een schrijven over je laatste`,
+Je bedpartners schrijven een recensie|Je moet er zelf een schrijven over je laatste
+Een partner met een geheim verleden als pornoster|Een partner met een geheim verleden in de gevangenis
+Je partner kust iemand hier voor een miljoen|Jij kust iemand hier voor honderd euro
+Seks met iemand die non-stop praat|Seks met iemand die achteraf applaudisseert
+Vastgebonden zijn en de sleutel is zoek|Een ander vastbinden en de brandweer moeten bellen
+Je partner kijkt porno tijdens het eten|Je partner leest filosofie voor tijdens de seks
+Je minnaar blijkt de buur|Je buur blijkt je minnaar te kennen
+Altijd zelf het initiatief nemen|Nooit zelf het initiatief mogen nemen
+Een sekstape die uitlekt en slecht is|Een sekstape die uitlekt en te kort is
+Je partner vergeet je naam tijdens de seks|Je partner valt in slaap tijdens de seks
+Trouwen in je blootje|Trouwen met een elektronische enkelband
+Een relatie met iemand die altijd liegt|Een relatie met iemand die altijd de waarheid zegt
+Je partner heeft er honderd gehad|Je partner heeft er geen enkele gehad
+Een nacht met iemand die hier zit|Een nacht met de ex van iemand die hier zit
+Je partner bekent een misdaad|Je partner bekent een tweede gezin
+Een parenclub met je collega’s|Een naaktstrand met je schoonfamilie
+Een liefdesbrief hardop voorlezen op het werk|Je vuilste bericht voorlezen aan je oma
+Scheiden na tien gelukkige jaren|Samenblijven na tien slechte
+Je grote liefde trouwt met een ander|Jij trouwt met een ander dan je grote liefde
+Alleen seks bij volle maan|Alleen seks in de auto
+Een te luide partner|Een partner die geen kik geeft
+Een speeltje op afstand in handen van je partner|De afstandsbediening in handen van een onbekende
+Iemand hier geeft je partner tips|Je partner geeft iemand hier jouw tips
+Eén keer vreemdgaan met toestemming|Je partner één keer toestemming geven`,
   smerig: `Een week dezelfde onderbroek|Eén dag de onderbroek van een ander
 Een glas badwater van een onbekende|De tandenborstel van een onbekende
 Een haar in elke maaltijd|Een nagel in elke tiende maaltijd
@@ -165,7 +235,28 @@ Een hap uit een zeep van iemand anders|Een hap uit een spons van een cafétoog
 Je baas snuit zijn neus in je sjaal|Je baas snijdt zijn nagels aan je bureau
 De handdoek van het hele voetbalteam|De bidon van het hele voetbalteam
 Een moedervlek die praat|Een litteken dat elke nacht jeukt
-Een kater met kokhalzen|Een kater met diarree`
+Een kater met kokhalzen|Een kater met diarree
+Een pleister in je soep|Een pleister in je cocktail, na de laatste slok
+Je tong op de vloer van een trein|Je tong op de knop van een lift in een ziekenhuis
+De douche delen met een berg haar|De douche delen met een berg voetschimmel
+Elke dag de sokken van je baas aan|Elke dag de mondmaskers van een tandarts aan
+Een spin die eitjes legt in je oor|Een worm die slaapt in je neus
+Mayonaise van vorige zomer|Een oester van vorige week
+Een navel vol pluis van een ander leegmaken|Je eigen navel laten leegmaken op het podium
+Een zwembad vol snot|Een zwembad vol zweet
+Een rauwe varkenskop uitbenen|Slapen naast een rauwe varkenskop
+Een vuilniszak met een gat, op je rug|Een vuilniszak met een gat, boven je hoofd
+De wond van een vriend hechten|Je eigen wond hechten, met visdraad
+Een pruik van iemands gevallen haar|Een ketting van iemands melktanden
+De kattenbak met je handen|De barbecue van vorig jaar met je tong
+Elke kus smaakt naar tonijn|Elke knuffel ruikt naar natte hond
+Een sprinkhaan levend inslikken|Een slak heel traag opzuigen
+Een lijk moeten wassen|Een lijk moeten schminken, terwijl het zucht
+Iets dat borrelt onder je tapijt|Iets dat ritselt achter je behang
+Het laatste restje uit een drankautomaat likken|Het rooster van een festivalurinoir poetsen
+Diarree in een tent|Overgeven in een motorhelm
+Je teennagel scheurt helemaal af|Je vulling valt uit in je brood
+Een bloedworst, nog warm, van een buur|Een smoothie die een ander voorkauwde`
 };
 for (const k in DILEMMAS) DILEMMAS[k] = DILEMMAS[k].split('\n').map(s => s.split('|'));
 const DIL_PLEIT = [

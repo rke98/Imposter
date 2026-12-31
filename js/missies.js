@@ -83,6 +83,46 @@ l Laat X zich verantwoorden voor iets dat nooit gebeurd is.
 l Krijg X zover dat die iets voor jou gaat halen, twee keer.
 l Vertel een verhaal dat nergens naartoe gaat, tot iemand “en toen?” vraagt.
 l Laat iemand een vriendschap uit het verleden afkraken.
+m Laat X iets vertellen over een buur die niet deugt.
+m Laat iemand “eerlijk gezegd” zeggen.
+m Laat X je drankje proeven.
+m Laat iemand een pijnlijke stilte opvullen die jij veroorzaakt.
+m Vraag aan drie mensen of ze ooit gearresteerd zijn.
+m Laat iemand een moordzaak of true crime samenvatten.
+m Laat X zeggen welke klus die nog nooit gedaan heeft in het huishouden.
+m Prijs X de hemel in voor iets heel gewoons, tot iemand het raar vindt.
+m Laat iemand een beroemdheid beledigen.
+m Laat twee mensen hun leeftijd zeggen.
+m Laat iemand iets zeggen over jouw drankgebruik.
+m Laat X uitleggen wat die zou doen met een miljoen.
+m Vertel iemand een geheim dat je ter plekke verzint.
+m Laat iemand zeggen wie hier de beste moordenaar zou zijn.
+m Laat X klagen over een pijntje of een kwaal.
+m Verdedig een mening waar je het helemaal niet mee eens bent, tot iemand toegeeft.
+m Laat iemand “vroeger was alles beter” zeggen, of iets dat erop lijkt.
+m Laat iemand twee keer hetzelfde verhaal vertellen.
+m Noem iemand de hele avond een keer of vier bij de verkeerde voornaam.
+m Laat X je iets lenen: een pen, een aansteker, een oplader, wat dan ook.
+l Laat X een belofte doen tegenover jou, met een hand erop.
+l Laat iemand op een stoel of een bank gaan staan.
+l Laat X iemand hier hardop verdedigen.
+l Laat iemand jou beschuldigen van iets wat je niet deed.
+l Laat X fluisteren zonder dat jij erom vraagt.
+l Laat iemand hardop een bericht voorlezen van een familielid.
+l Laat X vertellen over de laatste keer dat die huilde.
+l Laat twee mensen van plaats ruilen zonder dat ze weten dat jij erachter zit.
+l Laat iemand bekennen ooit vreemdgegaan te zijn, of het bijna gedaan te hebben.
+l Laat X een complottheorie uitleggen.
+l Laat iemand een wapen vastpakken. Een keukenmes of een paraplu telt.
+l Laat X zeggen wie hier het slechtst gekleed is.
+l Laat iemand je haar aanraken.
+l Laat iemand een accent nadoen.
+l Laat X en iemand anders tegelijk van hun drank drinken, drie keer na elkaar.
+l Laat iemand een som uit het hoofd maken en zich vergissen.
+l Laat X “ik geef het toe” zeggen.
+l Laat iemand beschrijven hoe die later begraven wil worden.
+l Krijg iemand zover dat die jou een geheim over X vertelt.
+l Laat iemand je alibi bevestigen voor iets dat nooit gebeurd is.
 `.trim().split('\n').map(l => ({ lastig: l[0] === 'l', tekst: l.slice(2) }));
 
 const missieNu = () => S.keep.missies; // { spelers: [{ id, name }], lijst: { id: [{ tekst, lastig }] }, sinds } of niets

@@ -1,16 +1,16 @@
 const WORDS = {
-  'Dieren': 'olifant,pinguïn,giraf,egel,dolfijn,krokodil,vlinder,kameel,eekhoorn,haai,uil,kangoeroe,schildpad,papegaai,spin,octopus,wolf,flamingo,mol,zebra,kikker,ijsbeer,slak,paard,vleermuis',
-  'Eten en drinken': 'pizza,wafel,frietjes,spaghetti,chocolade,soep,pannenkoek,sushi,kaas,koffie,ijsje,mosselen,banaan,hamburger,popcorn,croissant,limonade,ananas,stoofvlees,boterham,honing,aardbei,lasagne,mayonaise,taart',
-  'Plaatsen': 'strand,ziekenhuis,bibliotheek,luchthaven,zwembad,supermarkt,kasteel,dierentuin,museum,bakkerij,camping,gevangenis,kerk,pretpark,bioscoop,boerderij,station,kapsalon,restaurant,sauna,begraafplaats,casino,apotheek,rechtbank,hotel',
-  'Beroepen': 'brandweerman,tandarts,kok,piloot,leraar,kapper,politieagent,loodgieter,rechter,fotograaf,astronaut,boer,dokter,begrafenisondernemer,architect,slager,goochelaar,postbode,duiker,journalist,dirigent,imker,elektricien,ober,detective',
-  'Sport en spel': 'voetbal,tennis,schaken,zwemmen,wielrennen,boksen,judo,golf,basketbal,skiën,bowling,surfen,turnen,darts,roulette,poker,hockey,klimmen,badminton,marathon,monopoly,paardrijden,schermen,biljart,schaatsen',
-  'In huis': 'stofzuiger,koelkast,spiegel,bed,wasmachine,paraplu,tandenborstel,kaars,klok,zetel,sleutel,lamp,schaar,kussen,trap,gordijn,strijkijzer,douche,afstandsbediening,broodrooster,ladder,hamer,deurbel,emmer,wekker',
-  'Vervoer': 'fiets,trein,vliegtuig,tractor,duikboot,helikopter,bus,step,luchtballon,ambulance,zeilboot,raket,tram,motor,taxi,vrachtwagen,skateboard,kano,caravan,kabelbaan,metro,slee,bulldozer,ferry,limousine',
-  'Natuur': 'regenboog,vulkaan,woestijn,waterval,sneeuw,onweer,bos,eiland,maan,paddenstoel,cactus,storm,rivier,grot,zonnebloem,mist,gletsjer,komeet,oerwoud,zonsondergang,berg,koraal,hagel,moeras,ster',
-  'Kleding': 'hoed,laars,sjaal,bikini,stropdas,pyjama,handschoen,riem,jeans,zonnebril,trouwjurk,sok,regenjas,pet,hakschoen,ring,badjas,trui,smoking,pantoffel,short,rugzak,oorbel,muts,horloge',
-  'Feest en vrije tijd': 'verjaardag,vuurwerk,kerstboom,carnaval,barbecue,festival,huwelijk,karaoke,picknick,discobal,sinterklaas,halloween,ballon,vakantie,kampvuur,confetti,circus,toneelstuk,puzzel,dansen,kermis,wijnproeverij,vissen,quiz,champagne',
-  'Bekende figuren': 'Harry Potter,Batman,Shrek,Kuifje,Super Mario,Darth Vader,Sherlock Holmes,Pinokkio,James Bond,Dracula,Robin Hood,Barbie,King Kong,Hannibal Lecter,Homer Simpson,Rambo,Frankenstein,Cleopatra,Napoleon,Elvis Presley,Marilyn Monroe,Einstein,Casanova,Al Capone,Freddie Mercury',
-  'Na middernacht': 'kater,onenightstand,stripclub,tequila,handboeien,condoom,vrijgezellenfeest,nachtclub,lingerie,datingapp,buitenwipper,tattoo,alcoholtest,striptease,massage,shotje,ex,vreemdgaan,nachtbus,zatlap,naaktstrand,kebab,politiecel,voorspel,wandeling van schaamte'
+  'Dieren': 'olifant,pinguïn,giraf,egel,dolfijn,krokodil,vlinder,kameel,eekhoorn,haai,uil,kangoeroe,schildpad,papegaai,spin,octopus,wolf,flamingo,mol,zebra,kikker,ijsbeer,slak,paard,vleermuis,struisvogel,piranha,luipaard,kwal,vleesvlieg,nijlpaard,gier,ratelslang,schorpioen,gorilla,kreeft,bloedzuiger,fret,zwarte weduwe',
+  'Eten en drinken': 'pizza,wafel,frietjes,spaghetti,chocolade,soep,pannenkoek,sushi,kaas,koffie,ijsje,mosselen,banaan,hamburger,popcorn,croissant,limonade,ananas,stoofvlees,boterham,honing,aardbei,lasagne,mayonaise,taart,oester,knoflook,bitterbal,kaviaar,bloedworst,chilipeper,tiramisu,kroket,garnaal,slagroom,tartaar,tapas,whisky,absint,espresso',
+  'Plaatsen': 'strand,ziekenhuis,bibliotheek,luchthaven,zwembad,supermarkt,kasteel,dierentuin,museum,bakkerij,camping,gevangenis,kerk,pretpark,bioscoop,boerderij,station,kapsalon,restaurant,sauna,begraafplaats,casino,apotheek,rechtbank,hotel,moskee,klooster,kelder,snelweg,vuurtoren,crematorium,ambassade,loopgraaf,bordeel,rusthuis,festivalweide,parkeergarage,rommelmarkt,wijnkelder,redactie',
+  'Beroepen': 'brandweerman,tandarts,kok,piloot,leraar,kapper,politieagent,loodgieter,rechter,fotograaf,astronaut,boer,dokter,begrafenisondernemer,architect,slager,goochelaar,postbode,duiker,journalist,dirigent,imker,elektricien,ober,detective,chirurg,priester,barman,makelaar,deurwaarder,therapeut,beul,spion,tatoeëerder,croupier,crimineel,influencer,politicus,verpleger,escorte',
+  'Sport en spel': 'voetbal,tennis,schaken,zwemmen,wielrennen,boksen,judo,golf,basketbal,skiën,bowling,surfen,turnen,darts,roulette,poker,hockey,klimmen,badminton,marathon,monopoly,paardrijden,schermen,biljart,schaatsen,kaartspel,duivensport,yoga,sumoworstelen,formule 1,parachutespringen,armworstelen,curling,polsstokspringen,schieten,lotto,paaldansen,boogschieten,bungeejump,strippoker',
+  'In huis': 'stofzuiger,koelkast,spiegel,bed,wasmachine,paraplu,tandenborstel,kaars,klok,zetel,sleutel,lamp,schaar,kussen,trap,gordijn,strijkijzer,douche,afstandsbediening,broodrooster,ladder,hamer,deurbel,emmer,wekker,kluis,matras,vuilnisbak,dildo,zolder,sigarettenpeuk,tapijt,toiletborstel,wijnrek,vaatwasser,bewakingscamera,diepvries,kruimeldief,behang,gootsteen',
+  'Vervoer': 'fiets,trein,vliegtuig,tractor,duikboot,helikopter,bus,step,luchtballon,ambulance,zeilboot,raket,tram,motor,taxi,vrachtwagen,skateboard,kano,caravan,kabelbaan,metro,slee,bulldozer,ferry,limousine,lijkwagen,cabrio,rolstoel,cruiseschip,vluchtauto,heftruck,koets,jetski,ruimteschip,riksja,combi,gondel,hovercraft,winkelkar,zwemvest',
+  'Natuur': 'regenboog,vulkaan,woestijn,waterval,sneeuw,onweer,bos,eiland,maan,paddenstoel,cactus,storm,rivier,grot,zonnebloem,mist,gletsjer,komeet,oerwoud,zonsondergang,berg,koraal,hagel,moeras,ster,aardbeving,lawine,drijfzand,eclips,orkaan,klif,krater,poollicht,bliksem,savanne,dageraad,vloedgolf,varen,brandnetel,kadaver',
+  'Kleding': 'hoed,laars,sjaal,bikini,stropdas,pyjama,handschoen,riem,jeans,zonnebril,trouwjurk,sok,regenjas,pet,hakschoen,ring,badjas,trui,smoking,pantoffel,short,rugzak,oorbel,muts,horloge,string,korset,bontjas,netkous,kilt,onderbroek,toga,bivakmuts,zwembroek,manchetknoop,luier,bretel,kogelvrij vest,sluier,jarretel',
+  'Feest en vrije tijd': 'verjaardag,vuurwerk,kerstboom,carnaval,barbecue,festival,huwelijk,karaoke,picknick,discobal,sinterklaas,halloween,ballon,vakantie,kampvuur,confetti,circus,toneelstuk,puzzel,dansen,kermis,wijnproeverij,vissen,quiz,champagne,afterparty,babyborrel,kroegentocht,bruiloft,personeelsfeest,escaperoom,straatfeest,cocktailbar,vuurspuwer,polonaise,speeddate,schoolreünie,vrijgezellendag,receptie,koffietafel',
+  'Bekende figuren': 'Harry Potter,Batman,Shrek,Kuifje,Super Mario,Darth Vader,Sherlock Holmes,Pinokkio,James Bond,Dracula,Robin Hood,Barbie,King Kong,Hannibal Lecter,Homer Simpson,Rambo,Frankenstein,Cleopatra,Napoleon,Elvis Presley,Marilyn Monroe,Einstein,Casanova,Al Capone,Freddie Mercury,Donald Trump,Fidel Castro,Kim Kardashian,Madonna,Michael Jackson,Dexter,Tony Soprano,de paus,Rasputin,Jack the Ripper,Mona Lisa,Lady Gaga,Pablo Escobar,Julius Caesar,Zorro',
+  'Na middernacht': 'kater,onenightstand,stripclub,tequila,handboeien,condoom,vrijgezellenfeest,nachtclub,lingerie,datingapp,buitenwipper,tattoo,alcoholtest,striptease,massage,shotje,ex,vreemdgaan,nachtbus,zatlap,naaktstrand,kebab,politiecel,voorspel,wandeling van schaamte,morning-afterpil,jaloezie,trio,kotszak,katerontbijt,naaktfoto,geheime relatie,zuigzoen,dronken sms,verkeerde bed,paaldanseres,glijmiddel,sixpack,wodka,minibar'
 };
 for (const c in WORDS) WORDS[c] = WORDS[c].split(',');
 
@@ -22,21 +22,27 @@ kasteel,paleis|Batman,Superman|Sinterklaas,Kerstman|verjaardag,huwelijk|krokodil
 frietjes,chips|chocolade,karamel|soep,saus|boter,kaas|melk,yoghurt|tennis,badminton|skiën,snowboarden|judo,boksen|camping,hotel|gevangenis,klooster
 bos,park|berg,heuvel|rivier,kanaal|storm,onweer|horloge,wekker|ring,armband|stripclub,nachtclub|laars,sandaal|boxershort,string|spiegel,raam
 radio,televisie|foto,schilderij|piano,orgel|maffia,politiek|heks,tovenaar|piraat,ridder|vampier,zombie|circus,kermis|ontslag,scheiding|puzzel,kruiswoordraadsel
-citroen,limoen|sinaasappel,mandarijn|massage,voorspel|taart,cake|ijsje,milkshake|barbecue,picknick|bakker,slager|kapper,schoonheidsspecialist|bus,taxi|motor,bromfiets`
+citroen,limoen|sinaasappel,mandarijn|massage,voorspel|taart,cake|ijsje,milkshake|barbecue,picknick|bakker,slager|kapper,schoonheidsspecialist|bus,taxi|motor,bromfiets
+priester,dominee|sauna,jacuzzi|whisky,cognac|gin,wodka|begraven,cremeren|minnaar,ex|sigaret,sigaar|naaktstrand,sauna
+bh,bikini|parfum,deodorant|pistool,geweer|dief,oplichter|therapeut,priester|horoscoop,voorspelling|vrijgezellenfeest,personeelsfeest|Tinder,sollicitatiegesprek
+echtgenoot,huisgenoot|kater,jetlag|luier,maandverband|escorte,politicus|botox,make-up|spion,detective|advocaat,rechter|rusthuis,gevangenis
+erfenis,loterij|coma,slaap|tango,worstelen|dagboek,testament|flirten,liegen|matras,luchtbed|ezel,paard|kikker,pad
+sneeuwman,standbeeld|wijnkelder,schuilkelder|hypotheek,huwelijk|toast,speech|parkeerboete,belasting|kwal,octopus|vuurwerk,schietpartij|masker,make-up
+lift,roltrap|biecht,ondervraging|chirurg,slager`
   .split(/[|\n]/).map(p => p.split(','));
 
 // De spion: alle mogelijke locaties. De lijst staat tijdens het spel op het scherm.
-const PLACES = `Begraafplaats,Bibliotheek,Bioscoop,Camping,Casino,Cruiseschip,Dierentuin,Duikboot,Frituur,Gevangenis,Kapsalon,Kerk,Luchthaven,Museum,Naaktstrand,Nachtclub,Politiekantoor,Rechtbank,Pretpark,Restaurant,Ruimtestation,Sauna,Skipiste,Station,Strand,Stripclub,Supermarkt,Theater,Vliegtuig,Voetbalstadion,Ziekenhuis,Zwembad`.split(',');
+const PLACES = `Begraafplaats,Bibliotheek,Bioscoop,Bordeel,Camping,Casino,Crematorium,Cruiseschip,Dierentuin,Duikboot,Escaperoom,Festivalweide,Frituur,Gevangenis,Kapsalon,Kerk,Klooster,Luchthaven,Museum,Naaktstrand,Nachtclub,Politiekantoor,Pretpark,Rechtbank,Restaurant,Ruimtestation,Rusthuis,Sauna,Skipiste,Station,Strand,Stripclub,Supermarkt,Tatoeagezaak,Theater,Trouwzaal,Vliegtuig,Voetbalstadion,Ziekenhuis,Zwembad`.split(',');
 
 // De valse kunstenaar: dingen die je met een paar lijnen kunt tekenen.
 const DRAW = {
-  'Dieren': 'olifant,giraf,slak,vis,pinguïn,spin,kat,schildpad,uil,slang,vlinder,krokodil,konijn,egel,octopus,kameel',
-  'Eten en drinken': 'pizza,ijsje,banaan,hamburger,taart,frietjes,wortel,kaas,ei,druiven,ananas,koffie,lolly,croissant,aardbei',
-  'In huis': 'lamp,stoel,schaar,paraplu,sleutel,bed,kaars,bril,trap,klok,theepot,tandenborstel,televisie,badkuip,hamer',
-  'Vervoer': 'fiets,zeilboot,vliegtuig,tractor,raket,luchtballon,helikopter,trein,duikboot,bus,skateboard,vrachtwagen',
-  'Buiten': 'boom,vulkaan,regenboog,cactus,paddenstoel,zonnebloem,sneeuwman,tent,vuurtoren,kasteel,molen,eiland,brug,iglo',
-  'Lichaam en kleding': 'hand,oog,hoed,neus,voet,trui,handschoen,kroon,tand,stropdas,snor,bh,hakschoen,string',
-  'Nacht en misdaad': 'cocktail,wijnfles,sigaret,handboeien,pistool,doodskist,skelet,mes,galg,bom,doodshoofd,bierglas,dobbelsteen,spook'
+  'Dieren': 'olifant,giraf,slak,vis,pinguïn,spin,kat,schildpad,uil,slang,vlinder,krokodil,konijn,egel,octopus,kameel,haai,flamingo,varken,schorpioen,vleermuis,kreeft,kwal,papegaai,muis,zwaan',
+  'Eten en drinken': 'pizza,ijsje,banaan,hamburger,taart,frietjes,wortel,kaas,ei,druiven,ananas,koffie,lolly,croissant,aardbei,spiegelei,champignon,wijnglas,kip aan het spit,sushi,garnaal,chilipeper,worst,donut,watermeloen',
+  'In huis': 'lamp,stoel,schaar,paraplu,sleutel,bed,kaars,bril,trap,klok,theepot,tandenborstel,televisie,badkuip,hamer,toilet,spiegel,kluis,mixer,strijkijzer,wasmachine,deurbel,ladder,stopcontact,vaas',
+  'Vervoer': 'fiets,zeilboot,vliegtuig,tractor,raket,luchtballon,helikopter,trein,duikboot,bus,skateboard,vrachtwagen,lijkwagen,motor,kano,step,rolstoel,ufo,takelwagen,parachute,kruiwagen',
+  'Buiten': 'boom,vulkaan,regenboog,cactus,paddenstoel,zonnebloem,sneeuwman,tent,vuurtoren,kasteel,molen,eiland,brug,iglo,waterput,spinnenweb,grafsteen,fontein,bliksem,palmboom,vogelverschrikker,kampvuur',
+  'Lichaam en kleding': 'hand,oog,hoed,neus,voet,trui,handschoen,kroon,tand,stropdas,snor,bh,hakschoen,string,bil,mond,bikini,baard,onderbroek,litteken,wenkbrauw,riem,navel',
+  'Nacht en misdaad': 'cocktail,wijnfles,sigaret,handboeien,pistool,doodskist,skelet,mes,galg,bom,doodshoofd,bierglas,dobbelsteen,spook,gifflesje,bankkluis,bivakmuts,bijl,vampier,sigaar,hanger met schedel,lippenstift,zaklamp,gemaskerde dief'
 };
 for (const c in DRAW) DRAW[c] = DRAW[c].split(',');
 
@@ -55,7 +61,14 @@ gevangenis:cel,dief,misdaad,opsluiten|robot:machine,computer,mens,metaal|vuurwer
 wafel:Brussel,Luik,suiker,deeg|kampvuur:hout,vlam,warm,zingen|datingapp:swipen,foto,afspreken,match|ontslag:werk,baas,job,verliezen|handboeien:politie,vast,polsen,arresteren
 cactus:woestijn,stekels,plant,groen|chantage:geld,geheim,dreigen,foto|alibi:politie,moord,bewijs,misdaad|zwembad:water,duiken,chloor,zwemmen|circus:clown,tent,acrobaat,dieren
 dokter:ziek,ziekenhuis,medicijn,patiënt|sleutel:deur,slot,openen,huis|frietjes:aardappel,frituur,zout,saus|quiz:vraag,antwoord,winnen,weten|schoonmoeder:partner,familie,trouwen,moeder
-brug:rivier,over,water,rijden|belastingen:geld,betalen,staat,aangifte|kermis:molen,botsauto,suikerspin,attractie|heks:bezem,toveren,neus,ketel|supermarkt:kopen,winkel,kar,kassa`
+brug:rivier,over,water,rijden|belastingen:geld,betalen,staat,aangifte|kermis:molen,botsauto,suikerspin,attractie|heks:bezem,toveren,neus,ketel|supermarkt:kopen,winkel,kar,kassa
+tattoo:inkt,naald,huid,tekening|condoom:seks,rubber,zwanger,veilig|testament:erfenis,dood,notaris,geld|jaloezie:partner,vreemd,gevoel,verdacht|sauna:heet,naakt,zweten,hout|hittegolf:warm,zomer,zon,graden|moord:dood,mes,dader,politie|gijzelaar:losgeld,ontvoering,vast,bank
+kannibaal:mens,vlees,eten,Hannibal|crematorium:as,dood,vuur,urne|doping:sport,winnen,drugs,wielrennen|roddel:praten,geheim,achter,verhaal|vluchtauto:bank,overval,snel,politie|dieet:eten,vermageren,kilo,gezond|therapie:praten,probleem,zetel,psycholoog|onenightstand:nacht,seks,onbekende,ochtend
+sekte:leider,geloof,groep,volgen|bodybuilder:spieren,gewichten,fitness,sterk|botox:rimpels,spuiten,gezicht,jong|casino:gokken,geld,roulette,Las Vegas|cholesterol:bloed,vet,hart,dokter|deurwaarder:schuld,geld,brief,meubels|dictator:macht,land,leider,Hitler|dronkaard:alcohol,fles,café,verslaafd
+gijzeling:losgeld,bank,politie,wapen|guillotine:hoofd,Frankrijk,revolutie,vallen|horoscoop:sterren,teken,toekomst,maagd|huurmoordenaar:geld,schieten,opdracht,dood|invalidenparking:blauw,auto,plaats,kaart|kerkhof:graf,dood,bloemen,begraven|lijkwagen:zwart,dood,kist,auto|loterij:winnen,nummers,miljoen,geluk
+narcist:zelf,ego,spiegel,mooi|nonkel:familie,broer,tante,feest|pokerface:gezicht,kaarten,emotie,bluf|puberteit:hormonen,puistjes,tiener,stem|rode loper:sterren,film,Hollywood,foto|ruzie:schreeuwen,kwaad,discussie,koppel|scheet:stinken,lucht,geluid,wc|slaapwandelen:nacht,bed,droom,onbewust
+snurken:slapen,geluid,neus,partner|spijt:sorry,fout,achteraf,gevoel|sprinkhaan:groen,insect,plaag,poten|tepel:borst,melk,bh,lichaam|vasectomie:man,kinderen,knippen,dokter|voodoo:pop,naald,vloek,Haïti|waarzegster:toekomst,bol,kaarten,hand|wc-papier:rol,billen,vegen,wit
+zelfbruiner:oranje,zon,huid,crème|zombie:levend,dood,hersenen,traag`
   .split(/[|\n]/).map(l => { const [word, no] = l.split(':'); return { word, no: no.split(',') }; });
 
 // Wie van ons? Elke zin volgt op "Wie van ons ...".
@@ -124,7 +137,47 @@ is stiekem de baas van deze groep?
 bel je beter niet in een noodgeval?
 geeft het beste advies en volgt het zelf nooit?
 heeft vanavond al gelogen?
-zou morgen spijt hebben van vandaag?`
+zou morgen spijt hebben van vandaag?
+zou het best overleven in de gevangenis?
+neemt de meeste geheimen mee in het graf?
+heeft de vuilste keuken?
+is het snelst beledigd?
+zou een lifter meenemen en er spijt van krijgen?
+zou op een begrafenis iemand proberen te versieren?
+heeft de duurste smaak en de leegste rekening?
+zou de beste vriend verraden voor strafvermindering?
+wordt later de meest gevreesde bewoner van het rusthuis?
+geeft het slechtste cadeau?
+zou een wildvreemde kussen voor een weddenschap?
+wenst de baas het vaakst dood?
+is het slechtst in doen alsof hij of zij luistert?
+heeft de meeste ongelezen berichten, en doet alsof niet?
+zou een lijk vinden en eerst een foto maken?
+is het gevaarlijkst achter het stuur?
+zou een realityprogramma winnen door iedereen te bedriegen?
+is het irritantst op reis?
+zou als eerste huilen in de cel?
+heeft ooit iemand geghost die dat niet verdiende?
+zou voor een nacht met een beroemdheid alles riskeren?
+komt terug van het toilet met een nieuw liefdesverhaal?
+zou de slechtste verpleger zijn?
+krijgt ooit een true-crimedocumentaire?
+zou zonder blikken of blozen in een lijkwagen slapen?
+eet stiekem iets van een ander uit de koelkast?
+is de grootste snob?
+maakt van elke mug een olifant?
+zou het langst zonder seks kunnen?
+houdt het nog geen week vol zonder seks?
+zou een ex uitnodigen op het eigen huwelijk?
+heeft de beste alibi’s?
+zou zichzelf aangeven uit schuldgevoel?
+zou met een kunstmatige intelligentie trouwen?
+weet het meest over de anderen, en zwijgt erover?
+zou de laatste reddingsboot nemen zonder om te kijken?
+verandert het hardst in gezelschap van een knap iemand?
+zou vanavond de rekening ontlopen?
+heeft het grootste talent om ruzie te stoken?
+heeft een nummer in de gsm onder een valse naam?`
   .split('\n');
 
 // Tikkende bom: opdrachten. Iedereen noemt om beurt iets dat past.
@@ -135,7 +188,12 @@ Iets dat je niet zegt tegen je schoonmoeder|Een zanger, zangeres of groep|Iets d
 Iets waar je bang van kunt zijn|Een slechte openingszin|Iets in een pretpark|Een tv-programma|Iets dat koud is|Een vogel|Iets van hout|Iets dat je kunt kopen voor minder dan 5 euro|Een gerecht met kaas|Iets dat je beter niet dronken doet
 Een verslaving|Een moordwapen|Iets in een handtas|Een bekende Belg|Iets met wielen|Een gezelschapsspel|Iets dat kan breken|Een fout in bed|Iets dat je verbergt als je ouders op bezoek komen|Een scheldwoord dat op televisie mag
 Een ziekte of kwaal|Een woord met OE|Een woord met UI|Een woord met ST|Een reden om ontslagen te worden|Een woord dat eindigt op -TJE|Een woord dat begint met K|Een woord dat begint met B|Iets dat duurder is dan het waard is|Een plek om een lijk te verbergen
-Iets dat je zegt om van iemand af te raken|Iets waar je spijt van krijgt|Een bekende crimineel of dictator|Een beroep dat je nooit zou willen|Een woord dat rijmt op “huis”|Een woord dat rijmt op “kat”|Een woord dat rijmt op “zee”|Een woord dat rijmt op “maan”|Een woord van drie letters|Iets dat je vindt na een wild feest`
+Iets dat je zegt om van iemand af te raken|Iets waar je spijt van krijgt|Een bekende crimineel of dictator|Een beroep dat je nooit zou willen|Een woord dat rijmt op “huis”|Een woord dat rijmt op “kat”|Een woord dat rijmt op “zee”|Een woord dat rijmt op “maan”|Een woord van drie letters|Iets dat je vindt na een wild feest
+Iets dat je roept tijdens een ruzie|Een reden om iemand te ghosten|Iets in de kelder van een seriemoordenaar|Iets dat je niet googelt op het werk|Een manier om dood te gaan|Een zin die elk feest verpest|Een plek voor stiekeme seks|Iets dat je zegt met een kater
+Een smoes voor de politie|Een beroemde schurk|Iets dat je steelt uit een hotel|Een reden om te huilen|Iets dat niet in een lichaamsopening hoort|Een koosnaam|Iets op een begrafenis|Een slecht cadeau
+Een woord voor geld|Een synoniem voor dronken|Iets dat je alleen doet als niemand kijkt|Een beroemdheid die je aantrekkelijk vindt|Iets dat je mist op een onbewoond eiland|Een politicus|Iets in een politiekantoor|Iets waar mensen over liegen op een datingapp
+Een reden om te verhuizen|Een horrorfilm of thriller|Iets dat je niet leent aan anderen|Een drug of verslavend middel|Iets dat je in de goot vindt|Een beroemd koppel|Een zonde|Iets dat je doet voor geld
+Iets dat jeukt|Iets dat je hoort door een dunne muur|Een ergernis in het verkeer|Een vloek in het dialect|Iets dat je na je dertigste niet meer doet|Iets dat elke schoonfamilie zegt|Een woord met OU|Een woord dat eindigt op -LIJK`
   .split(/[|\n]/);
 
 // Golflengte: de twee uiteinden van de schaal.
@@ -143,5 +201,9 @@ const SCALES = `koud,warm|goedkoop,duur|saai,spannend|ongezond,gezond|zacht,hard
 onschuldige leugen,onvergeeflijke leugen|slechte film,meesterwerk|overschat,onderschat|makkelijk,moeilijk|slechte reden om te scheiden,goede reden om te scheiden|slecht cadeau,perfect cadeau|vies,lekker|ouderwets,hip|normaal,vreemd|nuchter idee,dronken idee
 onbekend,wereldberoemd|romantisch,helemaal niet romantisch|slechte gewoonte,goede gewoonte|afknapper,opwindend|marginaal,beschaafd|ontspannend,stresserend|onenightstand,trouwmateriaal|slecht moordwapen,perfect moordwapen|vergeef je meteen,vergeef je nooit|grappig,ernstig
 slechte superkracht,geweldige superkracht|slechte smoes,geloofwaardige smoes|zeg je tegen iedereen,neem je mee in je graf|gênant,cool|zou ik nooit doen,zou ik elke dag doen|ruikt slecht,ruikt lekker|weinig werk,veel werk|slechte uitvinding,geniale uitvinding|niet eng,doodeng|zoet,zout
-beleefd,onbeleefd|gewoon,chique|zeldzaam,overal te vinden|slechte eerste date,perfecte eerste date|geluk,talent|pijnloos,pijnlijk|niet seksueel,heel seksueel|alleen thuis,gerust in het openbaar|snack,maaltijd|flauwe mop,sterke mop`
+beleefd,onbeleefd|gewoon,chique|zeldzaam,overal te vinden|slechte eerste date,perfecte eerste date|geluk,talent|pijnloos,pijnlijk|niet seksueel,heel seksueel|alleen thuis,gerust in het openbaar|snack,maaltijd|flauwe mop,sterke mop
+nuchter te verdragen,alleen dronken te verdragen|eerlijk,manipulatief|onschuldige hobby,verdachte hobby|slechte plek voor seks,goede plek voor seks|zachte dood,gruwelijke dood|vriend,vijand|voor één nacht,voor het leven|goede leider,gevaarlijke leider
+kleine zonde,recht naar de hel|zou ik vergeten,trauma voor het leven|privé,openbaar|preuts,losbandig|slechte grafrede,perfecte grafrede|klein risico,groot risico|slecht alibi,waterdicht alibi|arm,schatrijk
+waardeloos beroep,droomberoep|slechte vader of moeder,ouder van het jaar|geen ego,gigantisch ego|zegt niets over je,zegt alles over je|mag op het werk,ontslag op staande voet|slechte laatste maaltijd,perfecte laatste maaltijd|beschamende muziek,goede muziek|niet verslavend,zwaar verslavend
+wijs,dom|fatsoenlijke scheldnaam,kwetsende scheldnaam|overleef je,overleef je niet|modern,middeleeuws|liefde,lust|iets voor maandag,iets voor zaterdagnacht`
   .split(/[|\n]/).map(s => s.split(','));

@@ -143,14 +143,22 @@ const KRAAK = {
 };
 
 const KRAAK_PLEK = [
-  ['Het Diamantmuseum', 'Het is drie uur ’s nachts. De bewaker kijkt naar een kookprogramma. In de kelder ligt de grootste diamant van het land.', 'De diamant is van jullie. Het blijkt een presse-papier van glas te zijn, maar wel een heel mooie.'],
-  ['De Bank op de Markt', 'Onder de bank zit een oude tunnel. De bouwvakkers van overdag lieten hun ladder staan. Slordig, en heel handig.', 'De kluis zit vol goud. Chocoladegoud, maar het smaakt uitstekend.'],
-  ['Het Landhuis van de Baron', 'De baron geeft een feest en iedereen draagt een masker. Achter de boekenkast zit een kluis met zijn grootste geheim.', 'In de kluis ligt het geheime wafelrecept van de baron. Daar betalen mensen fortuinen voor.'],
+  ['Het Diamantmuseum', 'Het is drie uur ’s nachts. De bewaker kijkt naar een kookprogramma. In de kelder ligt de grootste diamant van het land.', 'De diamant is van jullie. De verzekering betaalt het museum dubbel terug, dus eigenlijk waren jullie een cadeau.'],
+  ['De Bank op de Markt', 'Onder de bank zit een oude tunnel. De bouwvakkers van overdag lieten hun ladder staan. Slordig, en heel handig.', 'De kluis zit vol goud. Het hoort toe aan mensen die geen aangifte zullen doen, maar wel iets anders.'],
+  ['Het Landhuis van de Baron', 'De baron geeft een feest en iedereen draagt een masker. Achter de boekenkast zit een kluis met zijn grootste geheim.', 'In de kluis liggen de liefdesbrieven van de baron. Aan drie verschillende bisschoppen.'],
   ['De Nachttrein', 'De trein stopt pas aan de grens. In de laatste wagon staat een koffer die niemand mag openen.', 'In de koffer zit het pensioen van een goochelaar: tachtig duiven en een berg goud.'],
   ['Het Casino', 'Het casino heeft net zijn beste avond van het jaar achter de rug. De directeur viert het, en vergat de achterdeur.', 'Jullie rollen naar buiten met een kar vol fiches. Nu nog iemand vinden die ze omwisselt.'],
   ['De Kaaskelder', 'Diep onder de abdij rijpt een kaas van honderd jaar oud. De monniken slapen. Eén van hen snurkt gelukkig luid.', 'De kaas is van jullie. Iedereen in de trein naar huis weet het ook.'],
   ['De Postzegelbeurs', 'Eén verkeerd gedrukte postzegel is meer waard dan het hele gebouw. Hij ligt achter een deur van staal.', 'De postzegel is van jullie. Iemand heeft er al aan gelikt, maar dat zoeken we later uit.'],
-  ['Het Filmpaleis', 'De gouden beelden voor de filmprijzen staan klaar voor morgen. Vannacht staan ze nog achter een kluisdeur.', 'Jullie hebben alle prijzen. Bedank zeker jullie ouders en jullie regisseur.']
+  ['Het Filmpaleis', 'De gouden beelden voor de filmprijzen staan klaar voor morgen. Vannacht staan ze nog achter een kluisdeur.', 'Jullie hebben alle prijzen. Bedank zeker jullie ouders en jullie regisseur.'],
+  ['Het Crematorium', 'In een urne op de derde plank zit geen as, maar een fortuin. De oven staat uit. Meestal toch.', 'De urne is van jullie. De as die ernaast lag helaas ook, en die zit nu in iemands haar.'],
+  ['De Datingapp', 'Op de servers staan de berichten van elke getrouwde minister. Eén kluisdeur scheidt jullie van een zeer rijk leven.', 'Jullie hebben alles. Ook jullie eigen berichten van drie jaar geleden. Daar praten we niet over.'],
+  ['Het Notariskantoor', 'Morgen wordt het testament van een miljardair voorgelezen. Vannacht kan er nog een naam bij.', 'Het nieuwe testament ligt klaar. Jullie erven alles, inclusief zijn schulden en zijn papegaai.'],
+  ['De Privékliniek', 'Achter de operatiezaal bewaart de chirurg foto’s van elk beroemd gezicht, van voor en na.', 'De foto’s zijn van jullie. Niemand in dit land is met die neus geboren.'],
+  ['De Villa van de Maffiabaas', 'Hij is jarig en ligt om middernacht laveloos in het zwembad. Zijn honden zijn dat niet.', 'Vier koffers cash. Hij weet nog niet wie het was. Zorg dat dat zo blijft.'],
+  ['Het Bordeel aan de Haven', 'In de kluis van de madam ligt een zwart boekje met driehonderd namen en even veel gewoontes.', 'Het boekje is van jullie. Pagina twaalf kennen jullie persoonlijk.'],
+  ['Het Vaticaan', 'Vier verdiepingen onder de kapel ligt een wijn die officieel niet bestaat. De wachters bidden tot kwart over.', 'De wijn is van jullie. Hij smaakt naar azijn en eeuwige verdoemenis.'],
+  ['Het Rusthuis Avondrood', 'Oma Irma heeft veertig jaar banken overvallen. Haar buit zit achter de kast in kamer 9, en ze slaapt licht.', 'Irma werd wakker, keek toe en gaf jullie een zeven op tien.']
 ];
 
 const kraakSlot = () => S.round.sloten[S.round.step];

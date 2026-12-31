@@ -10,18 +10,25 @@ const MONSTER_DEEL = [
   { een: 'de benen', het: 'de benen', kort: 'Benen', tip: 'Begin bovenaan, bij de twee streepjes van de heupen.' }
 ];
 const MONSTER_IDEE = [
-  ['drie ogen', 'één gigantisch bloeddoorlopen oog', 'tanden als een zaag', 'een pornosnor', 'kapotte horens', 'een mislukte facelift', 'een slurf', 'een kroon die te klein is', 'een sigaar', 'een veel te lange tong', 'een blauw oog', 'opgespoten lippen', 'een neus als een kraan', 'een verband', 'een pruik die niet blijft zitten', 'wenkbrauwen die ruzie maken', 'een snavel', 'een zonnebril van de avond ervoor', 'wallen tot op de kin', 'twee monden'],
-  ['zes armen', 'een bierbuik', 'vleugels die te klein zijn', 'een smoking', 'tentakels', 'een tatoeage van een ex', 'krabscharen', 'een openstaand hawaïhemd', 'heel veel borsthaar', 'een extra gezicht op de buik', 'een sixpack, van bier', 'één arm als hamer', 'een bh', 'stekels', 'een mes in de rug', 'een glas in elke hand', 'een navelpiercing', 'een derde tepel', 'een gouden ketting', 'ribben die eruit steken'],
-  ['acht pootjes', 'netkousen', 'hoge hakken', 'kippenpoten', 'een staart', 'een string', 'één been en een wiel', 'zwemvliezen', 'sokken in sandalen', 'veel te lange tenen', 'een slakkenspoor', 'olifantenpoten', 'een broek op de enkels', 'behaarde knieën', 'een enkelband', 'jarretels', 'een houten been', 'een gipsbeen', 'een vissenstaart', 'knieën die achteruit buigen']
+  ['drie ogen', 'één gigantisch bloeddoorlopen oog', 'tanden als een zaag', 'een pornosnor', 'kapotte horens', 'een mislukte facelift', 'een slurf', 'een kroon die te klein is', 'een sigaar', 'een veel te lange tong', 'een blauw oog', 'opgespoten lippen', 'een neus als een kraan', 'een verband', 'een pruik die niet blijft zitten', 'wenkbrauwen die ruzie maken', 'een snavel', 'een zonnebril van de avond ervoor', 'wallen tot op de kin', 'twee monden', 'een pijl door het hoofd', 'een gouden tand', 'een kauwgombel', 'drie onderkinnen', 'een oog aan een draadje', 'een kapsel uit een andere eeuw', 'een monocle', 'een gestikte mond', 'hoorntjes en een aureool', 'een traan van bloed'],
+  ['zes armen', 'een bierbuik', 'vleugels die te klein zijn', 'een smoking', 'tentakels', 'een tatoeage van een ex', 'krabscharen', 'een openstaand hawaïhemd', 'heel veel borsthaar', 'een extra gezicht op de buik', 'een sixpack, van bier', 'één arm als hamer', 'een bh', 'stekels', 'een mes in de rug', 'een glas in elke hand', 'een navelpiercing', 'een derde tepel', 'een gouden ketting', 'ribben die eruit steken', 'een infuus', 'een rits van boven tot onder', 'een pistool in een holster', 'een open wond met een pleister erop', 'een sjerp van een schoonheidswedstrijd', 'een aapje op de rug', 'een kogelvrij vest', 'een hart buiten de borst', 'oksels als een oerwoud', 'handen vol ringen'],
+  ['acht pootjes', 'netkousen', 'hoge hakken', 'kippenpoten', 'een staart', 'een string', 'één been en een wiel', 'zwemvliezen', 'sokken in sandalen', 'veel te lange tenen', 'een slakkenspoor', 'olifantenpoten', 'een broek op de enkels', 'behaarde knieën', 'een enkelband', 'jarretels', 'een houten been', 'een gipsbeen', 'een vissenstaart', 'knieën die achteruit buigen', 'een blok beton aan de voet', 'een luier', 'rolschaatsen', 'een zeemeerminnenstaart vol gaten', 'twee linkervoeten', 'een kous met een bankbiljet', 'een wortelstelsel', 'klauwen met nagellak', 'een poot van een biljarttafel', 'een kanonskogel aan een ketting']
 ];
 // Een naam bestaat uit drie delen, voor elk stuk van het monster één.
 const MONSTER_NAAM = [
-  ['Baron', 'Tante', 'Nonkel', 'Kapitein', 'Madame', 'Dokter', 'Escort', 'Graaf', 'Meester', 'Gravin', 'Opa', 'Oma', 'Koning', 'Ridder', 'Zuster', 'Professor', 'Generaal', 'Dictator', 'Keizerin', 'Neef', 'Buurvrouw', 'Pastoor', 'Inspecteur', 'Barones'],
-  ['Slijm', 'Wiebel', 'Kwijl', 'Flap', 'Snot', 'Bibber', 'Pluis', 'Stink', 'Knor', 'Glibber', 'Drab', 'Snurk', 'Kwebbel', 'Schurft', 'Plak', 'Garnaal', 'Frituur', 'Zweet', 'Rammel', 'Puree', 'Hobbel', 'Smurrie', 'Jeuk', 'Boer', 'Zaag', 'Klots', 'Brokkel', 'Griezel', 'Schimmel', 'Knars'],
-  ['teen', 'poot', 'knie', 'bil', 'hiel', 'been', 'staart', 'kuit', 'voet', 'dij', 'buik', 'nagel', 'stapper', 'hoef', 'sok', 'enkel', 'schoen', 'slof', 'vin', 'klauw']
+  ['Baron', 'Tante', 'Nonkel', 'Kapitein', 'Madame', 'Dokter', 'Escort', 'Graaf', 'Meester', 'Gravin', 'Opa', 'Oma', 'Koning', 'Ridder', 'Zuster', 'Professor', 'Generaal', 'Dictator', 'Keizerin', 'Neef', 'Buurvrouw', 'Pastoor', 'Inspecteur', 'Barones', 'Bisschop', 'Weduwe', 'Commissaris', 'Diva', 'Beul', 'Peter', 'Stiefmoeder', 'Notaris'],
+  ['Slijm', 'Wiebel', 'Kwijl', 'Flap', 'Snot', 'Bibber', 'Pluis', 'Stink', 'Knor', 'Glibber', 'Drab', 'Snurk', 'Kwebbel', 'Schurft', 'Plak', 'Garnaal', 'Frituur', 'Zweet', 'Rammel', 'Puree', 'Hobbel', 'Smurrie', 'Jeuk', 'Boer', 'Zaag', 'Klots', 'Brokkel', 'Griezel', 'Schimmel', 'Knars', 'Etter', 'Rochel', 'Braak', 'Gal', 'Pus', 'Darm', 'Kwab', 'Strot'],
+  ['teen', 'poot', 'knie', 'bil', 'hiel', 'been', 'staart', 'kuit', 'voet', 'dij', 'buik', 'nagel', 'stapper', 'hoef', 'sok', 'enkel', 'schoen', 'slof', 'vin', 'klauw', 'tepel', 'pens', 'vlerk', 'rib', 'snoet']
 ];
-const MONSTER_KLEUR = [['#15110e', 'Zwart'], ['#ffffff', 'Wit'], ['#e3122c', 'Rood'], ['#ffc400', 'Geel'], ['#1f6fd6', 'Blauw'], ['#2f9e44', 'Groen'], ['#9b4dd6', 'Paars']];
-const MONSTER_DIK = [14, 34, 10]; // dun, dik, en de rand van een vlak
+const MONSTER_BOEF = ['de chirurg met de trillende handen', 'de kannibaal van de vijfde verdieping', 'de bejaarde bankrover', 'de valse priester', 'de weduwe met vier dode echtgenoten', 'de maffiabaas met heimwee', 'de sekteleider zonder volgelingen', 'de gifmengster van het rusthuis', 'de huurmoordenaar op pensioen', 'de verslaafde tandarts', 'de dictator in ballingschap', 'de grafrover met rugpijn', 'de oplichter met drie paspoorten', 'de corrupte burgemeester', 'de stalker van de bakkerin', 'de gevallen balletdanser', 'de piraat met zeeziekte', 'de slager die niets weggooit', 'de hacker in badjas', 'de escort met een dubbelleven', 'de beul op zijn vrije dag', 'de smokkelaar met de ruime broek', 'de vampier met slechte tanden', 'de paparazzo met een blauw oog'];
+// Het strafblad: van elke lijst één regel. {X} wordt een medespeler.
+const MONSTER_STRAF = {
+  'Gezocht voor': ['Het opeten van bewijsmateriaal', 'Huwelijksfraude, zeven keer, met dezelfde ring', 'Een gijzeling die eindigde in een etentje', 'De verkoop van een brug die niet van hem of haar was', 'Grafschennis met voorbedachten rade', 'Het verwisselen van twee lijken, uit luiheid', 'Smokkel van levende paling in de onderbroek', 'Moord, maar het was warm die dag', 'Afpersing van een kleuterschool', 'Belediging van een rechter, met gebaren', 'Diefstal van een lijkwagen, nog in gebruik', 'Het runnen van een illegaal casino in een kerk', 'Kannibalisme, in eerste aanleg vrijgesproken', 'Brandstichting uit liefde', 'Openbare zedenschennis op een rotonde', 'Vervalsing van tweehonderd doktersbriefjes', 'Ontvoering van een schoonmoeder, die niet terug wilde', 'Inbraak bij de politie, twee keer', 'Het vergiftigen van een taartenwedstrijd', 'Spionage voor een land dat niet bestaat'],
+  'Laatst gezien': ['In het bed van {X}', 'Achter het behang bij {X}', 'Op een parking, huilend, met een kip', 'In een kofferbak, uit vrije wil', 'Op de begrafenis van een onbekende, lachend', 'In een sauna, met jas aan', 'Bij {X} thuis, aan het ontbijt', 'In een biechtstoel, aan de verkeerde kant', 'Op een datingapp, met de foto van {X}', 'In de rij voor een nachtwinkel, zonder broek', 'Onder het bureau van een minister', 'In een vuilniswagen, richting zee', 'In een swingersclub, in de rij voor het buffet', 'Op het balkon van {X}, kijkend'],
+  'Valt op': ['Mensen met een alibi', 'Alles wat {X} al gehad heeft', 'Notarissen, vooral bange', 'Een goed gevulde portefeuille', 'Wie niet te luid gilt', 'Lege blikken en volle koelkasten', 'Weduwen, weduwnaars en wie dat binnenkort wordt', '{X}, en dat is geen compliment', 'Uniformen, ook bij de brandweer', 'Stilte tijdens het eten', 'Iedereen, zolang het donker is', 'Mensen die geen vragen stellen'],
+  'Zwakke plek': ['Barst in tranen bij panfluitmuziek', 'Kan niet liegen tegen katten', 'Allergisch voor daglicht en facturen', 'Bekent alles voor een bord frieten', 'Een moeder die elke dag belt', 'Valt flauw van bloed, vooral het eigen', 'Verliefd op de inspecteur', 'Laat overal een visitekaartje achter', 'Snurkt tijdens inbraken', 'Een zwak voor {X}', 'Kan geen trappen af, alleen op', 'Verliest altijd een schoen'],
+  'Beloning': ['Twee euro en een open rekening bij {X}', 'Honderdduizend euro, dood of levend. Liefst stil', 'Een weekend weg met {X}, of twee als je weigert', 'Een droge handdruk van de commissaris', 'Je mag houden wat je in de zakken vindt', 'Niets. We zijn blij dat het weg is', 'Een halve varkenskop en eeuwige roem', 'Tien jaar strafvermindering voor de vinder', 'Een levenslange voorraad condooms, licht beschadigd', 'De erfenis, als er iets van overblijft']
+};
 const MONSTER_H = 720; // een deel is 1000 breed en 720 hoog
 const MONSTER_NAAD = [[425, 575], [330, 670]]; // de hals en de heupen, altijd op dezelfde plaats
 
@@ -43,6 +50,16 @@ function monsterVerdeling(n, m) {
 // Weinig, gemiddeld of veel: met veel spelers volstaat het dat iedereen één of twee keer tekent.
 const monsterKeuzes = n => n === 2 ? [1, 2, 3] : [Math.ceil(n / 3), Math.ceil(2 * n / 3), n];
 const monsterAantal = n => monsterKeuzes(n)[opt().size ?? (n === 2 ? 1 : n < 5 ? 2 : n < 8 ? 1 : 0)];
+// Wie er getekend wordt: niets bijzonders, iemand van de groep of een gezochte crimineel. Elk monster een ander.
+const monsterModellen = m => {
+  const wij = opt().wie === 'wij' ? shuffle(S.players) : [];
+  return Array.from({ length: m }, (_, i) => ({ name: wij[i] ? nameOf(wij[i]) : '', wij: !!wij[i], boef: opt().wie === 'boef' ? fresh(MONSTER_BOEF) : '', parts: [null, null, null] }));
+};
+const monsterWie = r => { const m = r.monsters[r.plan[r.turn][0]]; return m.wij ? m.name : m.boef; };
+const monsterBlad = m => {
+  const ander = shuffle(S.players.map(nameOf).filter(n => n !== m.name))[0];
+  return [...(m.boef ? [['Beroep', cap(m.boef)]] : []), ...Object.entries(MONSTER_STRAF).map(([k, l]) => [k, fresh(l).replace('{X}', ander)])];
+};
 const monsterSpeler = r => S.players[(r.start + r.turn) % S.players.length];
 const monsterNaam = r => {
   const used = r.monsters.map(m => m.name);
@@ -51,10 +68,9 @@ const monsterNaam = r => {
 };
 
 // ---------- Tekeningen als svg ----------
-const monsterLijn = l => { const c = MONSTER_KLEUR[l.c][0]; return `<path d="${l.d}" stroke="${c}" stroke-width="${MONSTER_DIK[l.w]}" fill="${l.w === 2 ? c : 'none'}"/>`; };
 // Korte aanzetlijntjes aan de randen; ze lopen door over de vouw, dus de delen sluiten altijd aan.
 const monsterNaden = deel => `<path class="naad" d="${[deel < 2 && [MONSTER_NAAD[deel], MONSTER_H - 46, MONSTER_H + 20], deel > 0 && [MONSTER_NAAD[deel - 1], -20, 46]].filter(Boolean).flatMap(([xs, a, b]) => xs.map(x => `M${x} ${a}V${b}`)).join('')}" stroke="${K}" stroke-width="14" fill="none"/>`;
-const monsterStuk = (deel, lines) => `<g class="lijnen">${lines.map(monsterLijn).join('')}</g>${monsterNaden(deel)}`;
+const monsterStuk = (deel, lines) => `<g class="lijnen">${lines.map(tekenLijn).join('')}</g>${monsterNaden(deel)}`;
 // open: hoeveel delen al te zien zijn; het laatste daarvan verliest net zijn kaft. Bij 4 beweegt er niets meer.
 const monsterHeel = (m, open = 3) => `<svg class="monster-heel" viewBox="0 0 1000 ${3 * MONSTER_H}" role="img" aria-label="${open < 3 ? 'Een monster dat nog deels bedekt is' : esc(m.name)}"><path d="M0 0H1000V${3 * MONSTER_H}H0z" fill="#fff"/>
 ${m.parts.map((p, i) => i < open ? `<svg y="${i * MONSTER_H}" width="1000" height="${MONSTER_H}" viewBox="0 0 1000 ${MONSTER_H}">${monsterStuk(i, p.lines)}</svg>` : '').join('')}
@@ -63,45 +79,51 @@ ${[0, 1, 2].filter(i => i >= open - 1).map(i => `<g class="${i < open ? 'los' : 
 
 GAMES.push({
   id: 'monster', group: 'maken', name: 'Het gedrocht', min: 2, time: '10 tot 20 minuten',
-  pitch: 'Teken elk een stuk van hetzelfde lijf, zonder te weten wat er al staat.',
+  pitch: 'Teken elk een stuk van hetzelfde lijf, zonder te weten wat er al staat. Het kan ook iemand van jullie zijn.',
   steps: [
     ['Teken jouw deel', 'Een monster bestaat uit een hoofd, een lijf en benen. De app zegt welk deel jij tekent. Je mag zoveel lijnen trekken als je wilt, met je vinger, in elke kleur.'],
     ['Sluit aan op de streepjes', 'De app zet zelf twee streepjes waar de hals en de heupen komen. Teken daar naartoe, dan past alles straks aan elkaar.'],
     ['Geef de gsm door', 'Tik op “Klaar, vouw dicht” en jouw deel verdwijnt. Niemand weet wat de anderen tekenden. Meestal zijn er meerdere monsters tegelijk onderweg.'],
-    ['Vouw het monster open', 'Leg de gsm in het midden. Hoofd, lijf en benen komen een voor een tevoorschijn, en je ziet wie wat tekende.']
+    ['Vouw het monster open', 'Leg de gsm in het midden. Hoofd, lijf en benen komen een voor een tevoorschijn. Daarna leest iemand het strafblad voor.']
   ],
   points: 'Je hoeft niet te kunnen tekenen. Hoe slechter, hoe beter het monster.',
-  defaults: { size: null },
+  defaults: { size: null, wie: 'monster' },
   options() {
     const n = S.players.length, ks = monsterKeuzes(n), m = monsterAantal(n), lo = Math.floor(3 * m / n), hi = Math.ceil(3 * m / n), keep = S.keep.monster || [];
-    return choice('Hoeveel monsters?', 'size', ks.map((k, i) => [i, String(k)]), `Met ${n} spelers tekent iedereen ${lo === hi ? lo : `${lo} of ${hi}`} keer.`, ks.indexOf(m))
+    return choice('Wie tekenen jullie?', 'wie', [['monster', 'Een gedrocht'], ['wij', 'Iemand van ons'], ['boef', 'Een gezochte crimineel']], { monster: 'Alles mag. Hoe erger, hoe beter.', wij: 'De app kiest wie eraan moet geloven. Wees eerlijk, of net niet.', boef: 'Iedereen weet welke misdadiger het is, maar niet wat de anderen tekenen.' }[opt().wie])
+      + choice('Hoeveel monsters?', 'size', ks.map((k, i) => [i, String(k)]), `Met ${n} spelers tekent iedereen ${lo === hi ? lo : `${lo} of ${hi}`} keer.`, ks.indexOf(m))
       + (keep.length ? `<section><h2>Jullie galerij</h2><p>${keep.length === 1 ? 'Er hangt één monster' : `Er hangen ${keep.length} monsters`} van eerdere rondes.</p><div class="opts monster-knop"><button class="opt" data-a="museum">Bekijk de galerij</button></div>${link('burn', 'Galerij leegmaken')}</section>` : '');
   },
   hide: { sketch: 'turn' },
   start() {
     const n = S.players.length, m = monsterAantal(n);
-    S.round = { turn: 0, step: 0, start: rnd(n), plan: monsterVerdeling(n, m), monsters: Array.from({ length: m }, () => ({ name: '', parts: [null, null, null] })), lines: [], c: 0, w: 0, idea: '', open: 0, best: null };
+    S.round = { turn: 0, step: 0, start: rnd(n), plan: monsterVerdeling(n, m), monsters: monsterModellen(m), lines: [], c: 0, w: 0, idea: '', open: 0, best: null };
     S.screen = 'turn';
   },
   views: {
     turn() {
       const r = S.round, [, deel] = r.plan[r.turn], busy = r.lines.length;
-      return passTo(monsterSpeler(r), 'Geef de gsm aan', 'sketch', busy ? 'Teken verder' : 'Begin te tekenen', `<p>${busy ? 'Je tekening is bewaard.' : `Jij tekent ${MONSTER_DEEL[deel].een}.`} De anderen kijken niet mee.</p><p class="monster-teller">Tekening ${r.turn + 1} van ${r.plan.length}</p>`);
+      return passTo(monsterSpeler(r), 'Geef de gsm aan', 'sketch', busy ? 'Teken verder' : 'Begin te tekenen', `<p>${busy ? 'Je tekening is bewaard.' : monsterWie(r) ? `Jij tekent ${MONSTER_DEEL[deel].het} van <b>${esc(monsterWie(r))}</b>.` : `Jij tekent ${MONSTER_DEEL[deel].een}.`} De anderen kijken niet mee.</p><p class="monster-teller">Tekening ${r.turn + 1} van ${r.plan.length}</p>`);
     },
     sketch() {
       const r = S.round, [, deel] = r.plan[r.turn], d = MONSTER_DEEL[deel], n = r.lines.length;
-      return `<div class="stage monster-teken"><div class="in"><h1 tabindex="-1">Teken ${d.het}</h1><p class="monster-tip">${r.idea ? `Idee: ${r.idea}.` : d.tip}</p>
-<svg class="monster-blad" viewBox="0 0 1000 ${MONSTER_H}" role="img" aria-label="Tekenblad voor ${d.het}">${monsterStuk(deel, r.lines)}</svg>
-<div class="monster-kleuren" role="group" aria-label="Kleur">${MONSTER_KLEUR.map(([c, name], i) => `<button data-a="ink" data-v="${i}" aria-pressed="${r.c === i}" aria-label="${name}"><i style="background:${c}"></i></button>`).join('')}</div>
-<div class="monster-diktes" role="group" aria-label="Soort lijn">${['Dun', 'Dik', 'Gevuld'].map((l, i) => `<button data-a="nib" data-v="${i}" aria-pressed="${r.w === i}"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="${i < 2 ? 'M6 15Q15 3 23 12T38 9' : 'M6 14 14 4 30 3 39 12 30 21 12 20z'}" fill="${i < 2 ? 'none' : 'currentColor'}" stroke="currentColor" stroke-width="${[3, 8, 2][i]}" stroke-linecap="round" stroke-linejoin="round"/></svg>${l}</button>`).join('')}</div></div></div>
+      return `<div class="stage teken-vel"><div class="in"><h1 tabindex="-1">Teken ${d.het}</h1><p class="teken-tip">${r.idea ? `Idee: ${r.idea}.` : (monsterWie(r) ? `Van ${esc(monsterWie(r))}. ` : '') + d.tip}</p>
+${tekenBlad(r.lines, MONSTER_H, `Tekenblad voor ${d.het}`, monsterNaden(deel))}
+${tekenGerei(r)}</div></div>
 ${dock(go('fold', n ? 'Klaar, vouw dicht' : 'Teken eerst iets', !n), n ? link('undo', 'Laatste lijn weg') + link('clean', 'Alles weg') : link('idea', r.idea ? 'Ander idee' : 'Geef me een idee'))}`;
     },
     show() {
       const r = S.round, m = r.monsters[r.step], many = r.monsters.length > 1, last = r.step + 1 === r.monsters.length, full = r.open > 2;
       return `<div class="stage monster-toon">${r.open === 3 ? snips('val') : ''}<div class="in"><h1 class="${r.open === 3 ? 'naam' : ''}" style="--n:${full ? longest(m.name) : 12}" tabindex="-1">${full ? esc(m.name) : many ? `Monster ${r.step + 1} van ${r.monsters.length}` : 'Jullie monster'}</h1>
 <div class="monster-vouw">${monsterHeel(m, r.open)}<ul>${m.parts.map((p, i) => `<li class="${i === r.open - 1 ? 'nieuw' : ''}">${i < r.open ? `${fig({ id: p.id })}<b>${esc(p.by)}</b><small>${MONSTER_DEEL[i].kort}</small>` : '<span class="big" aria-hidden="true">?</span>'}</li>`).join('')}</ul></div></div></div>
-${full ? dock(go(many ? 'onward' : 'start', !many ? 'Nog een keer' : last ? 'Naar de galerij' : 'Volgend monster'), link('rename', 'Andere naam') + (many ? '' : link('home', 'Spelers en instellingen')))
+${full ? dock(go('dossier', 'Lees het strafblad'), m.wij ? '' : link('rename', 'Andere naam'))
         : dock(go('unfold', r.open ? `Toon ${MONSTER_DEEL[r.open].het}` : 'Toon het hoofd'), LEAVE)}`;
+    },
+    blad() {
+      const r = S.round, m = r.monsters[r.step], many = r.monsters.length > 1, last = r.step + 1 === r.monsters.length;
+      return `<div class="stage" style="flex:1"><div class="in"><p>${esc(m.parts[0].by)} tekende het hoofd en leest voor</p><h1 style="--n:${longest(m.name)}" tabindex="-1">${esc(m.name)}</h1>
+<dl class="strafblad">${m.blad.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div>
+${dock(go(many ? 'onward' : 'start', !many ? 'Nog een keer' : last ? 'Naar de galerij' : 'De volgende'), link('terug', 'Toon de tekening') + (many ? '' : link('home', 'Spelers en instellingen')))}`;
     },
     gallery() {
       const r = S.round;
@@ -111,26 +133,25 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
     }
   },
   actions: {
+    ...TEKEN_ACTIES,
     sketch() { S.screen = 'sketch'; },
-    ink(v) { monsterStop(); S.round.c = +v; },
-    nib(v) { monsterStop(); S.round.w = +v; },
     idea() { const r = S.round; r.idea = fresh(MONSTER_IDEE[r.plan[r.turn][1]]); },
-    undo() { monsterStop(); S.round.lines.pop(); lock(200); },
-    clean() { monsterStop(); ask('Alles weg?', 'Je begint opnieuw met een leeg blad.', 'Wissen', () => { S.round.lines = []; render(); }); },
     fold() {
-      monsterStop();
+      tekenStop();
       const r = S.round, p = monsterSpeler(r), [i, deel] = r.plan[r.turn];
       if (!r.lines.length) return;
       r.monsters[i].parts[deel] = { id: p.id, by: nameOf(p), lines: r.lines };
       r.lines = []; r.idea = ''; r.c = 0; r.w = 0;
       if (++r.turn < r.plan.length) { S.screen = 'turn'; return; }
-      r.monsters.forEach(m => { m.name = monsterNaam(r); });
+      r.monsters.forEach(m => { m.name ||= monsterNaam(r); m.blad = monsterBlad(m); });
       r.turn = 0; S.screen = 'show';
       monsterBewaar(r.monsters);
     },
     unfold() { const r = S.round; r.open++; lock(500); [330, 440, 660].slice(0, r.open).forEach((f, i) => setTimeout(beep, i * 110, f, 150)); },
     rename() { const r = S.round, m = r.monsters[r.step], old = m.name; r.open = 4; m.name = monsterNaam(r); const k = S.keep.monster?.find(o => o.name === old); if (k) k.name = m.name; },
-    onward() { const r = S.round; if (r.step + 1 < r.monsters.length) { r.step++; r.open = 0; } else S.screen = 'gallery'; },
+    dossier() { const r = S.round, m = r.monsters[r.step]; m.blad ||= monsterBlad(m); S.screen = 'blad'; },
+    terug() { S.round.open = 4; S.screen = 'show'; },
+    onward() { const r = S.round; S.screen = 'show'; if (r.step + 1 < r.monsters.length) { r.step++; r.open = 0; } else S.screen = 'gallery'; },
     mark(v) { S.round.best = S.round.best === +v ? null : +v; },
     museum() { S.round = { turn: 0, step: 0, monsters: S.keep.monster, best: null }; S.screen = 'gallery'; },
     burn() { ask('Galerij leegmaken?', 'Alle bewaarde monsters verdwijnen van deze gsm.', 'Leegmaken', () => { delete S.keep.monster; render(); }); }
@@ -142,75 +163,3 @@ function monsterBewaar(nieuw) {
   while (all.length > 1 && JSON.stringify(all).length > 6e5) all.pop();
   S.keep.monster = JSON.parse(JSON.stringify(all));
 }
-
-// ---------- Tekenen met de vinger ----------
-let monsterHaal = null; // de lijn waar nu aan getrokken wordt
-const monsterPunt = e => {
-  const b = monsterHaal.svg.getBoundingClientRect(), v = (e.clientX - b.left) / b.width * 1000, w = (e.clientY - b.top) / b.height * MONSTER_H;
-  // Een lijn mag van het blad lopen en terugkomen; wat erbuiten valt, zie je niet.
-  return [Math.round(Math.min(1080, Math.max(-80, v))), Math.round(Math.min(MONSTER_H + 80, Math.max(-80, w)))];
-};
-// Laat punten weg die niets toevoegen (Douglas-Peucker). Een vol blad wordt iets ruwer bewaard.
-function monsterDun(pts, tol) {
-  const keep = new Set([0, pts.length - 1]), todo = [[0, pts.length - 1]];
-  while (todo.length) {
-    const [a, b] = todo.pop(), [ax, ay] = pts[a], dx = pts[b][0] - ax, dy = pts[b][1] - ay, len = Math.hypot(dx, dy);
-    let far = 0, at = 0;
-    for (let i = a + 1; i < b; i++) {
-      const px = pts[i][0] - ax, py = pts[i][1] - ay, t = len ? Math.min(1, Math.max(0, (px * dx + py * dy) / (len * len))) : 0;
-      const d = Math.hypot(px - t * dx, py - t * dy);
-      if (d > far) { far = d; at = i; }
-    }
-    if (far > tol) { keep.add(at); todo.push([a, at], [at, b]); }
-  }
-  return pts.filter((_, i) => keep.has(i));
-}
-const monsterPad = pts => 'M' + pts[0].join(' ') + 'l' + (pts.length < 2 ? '1 0' : pts.slice(1).map((p, i) => (p[0] - pts[i][0]) + ' ' + (p[1] - pts[i][1])).join(' '));
-// Rondt de lopende lijn af en bewaart ze, ook als de vinger nog op het scherm staat.
-function monsterStop() {
-  const h = monsterHaal;
-  monsterHaal = null;
-  if (!h || S.game !== 'monster' || S.screen !== 'sketch') return;
-  const r = S.round, size = r.lines.reduce((n, l) => n + l.d.length, 0);
-  r.lines.push({ c: h.c, w: h.w, d: monsterPad(monsterDun(h.pts, 2 + size / 12000)) });
-  h.path.setAttribute('d', r.lines.at(-1).d);
-  save();
-  return r.lines.length;
-}
-// Kijkt naar de plaats, niet naar e.target: vlak bij de rand kiest de browser soms liever een knop ernaast.
-// Net naast het blad beginnen mag ook, dan komt de lijn vanaf de rand binnen.
-const monsterBlad = e => {
-  const svg = app.querySelector('.monster-blad'), b = svg?.getBoundingClientRect();
-  return b && e.clientX > b.left - 14 && e.clientX < b.right + 14 && e.clientY > b.top - 6 && e.clientY <= b.bottom ? svg : null;
-};
-app.addEventListener('pointerdown', e => {
-  const svg = monsterBlad(e);
-  if (!svg || (e.pointerType === 'mouse' && e.button)) return;
-  if (monsterHaal) { if (!e.isPrimary) return; monsterStop(); } // een tweede vinger telt niet mee
-  e.preventDefault();
-  const r = S.round, path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  monsterHaal = { svg, path, id: e.pointerId, c: r.c, w: r.w, pts: [] };
-  try { svg.setPointerCapture(e.pointerId); } catch {}
-  monsterHaal.pts.push(monsterPunt(e));
-  monsterHaal.d = 'M' + monsterHaal.pts[0].join(' ');
-  const kleur = MONSTER_KLEUR[r.c][0];
-  for (const [k, v] of Object.entries({ d: monsterPad(monsterHaal.pts), stroke: kleur, 'stroke-width': MONSTER_DIK[r.w], fill: r.w === 2 ? kleur : 'none' })) path.setAttribute(k, v);
-  svg.querySelector('.lijnen').append(path);
-});
-// Anders ziet de browser een snelle lijn als scrollen.
-app.addEventListener('touchstart', e => { if (e.cancelable && monsterBlad(e.changedTouches[0])) e.preventDefault(); }, { passive: false });
-app.addEventListener('pointermove', e => {
-  const h = monsterHaal;
-  if (h?.id !== e.pointerId) return;
-  const all = e.getCoalescedEvents?.() || [], n = h.pts.length;
-  for (const o of all.length ? all : [e]) {
-    const p = monsterPunt(o), q = h.pts.at(-1);
-    if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 4) continue;
-    h.pts.push(p); h.d += 'L' + p.join(' ');
-  }
-  if (h.pts.length > n) h.path.setAttribute('d', h.d);
-});
-for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, e => { if (monsterHaal?.id === e.pointerId && monsterStop() === 1) render(); });
-// Herladen, vergrendelen of draaien midden in een lijn: wat er al staat, blijft.
-for (const type of ['pagehide', 'orientationchange']) window.addEventListener(type, () => { if (monsterStop() === 1) render(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) monsterStop(); });

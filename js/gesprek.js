@@ -80,7 +80,25 @@ Welk bijgeloof heb je, ook al weet je beter?
 Hoeveel wekkers heb jij nodig, en wat gebeurt er tussen de eerste en de laatste?
 Van welke avond hoop je dat er geen beelden bestaan?
 Aan welk tv-programma zou jij morgen meedoen, en in welke ronde lig je eruit?
-Wat is de slechtste raad die je ooit braaf hebt opgevolgd?`,
+Wat is de slechtste raad die je ooit braaf hebt opgevolgd?
+Welke misdaad zou jij het elegantst plegen?
+Wat is het domste waarvoor je ooit veel geld betaalde?
+Welke beroemdheid zou je na één etentje al niet meer verdragen?
+Wat is het slechtste idee dat je ooit met volle overtuiging verdedigde?
+Voor welk eten zou je een vriendschap opgeven?
+Wat staat er in jouw politiedossier, als er een was?
+Welke regel breek je elke week zonder enige spijt?
+Waarover heb je ooit gelogen op je cv?
+Welk drankje wil je nooit meer ruiken, en wat ging daaraan vooraf?
+Wat is de slechtste raad die je ooit kreeg, en volgde je hem?
+Welke vakantie zou je zelfs gratis niet overdoen?
+Met welk excuus kom je altijd weg?
+Welk dier zou jou het snelst doden, en waarom zou het gelijk hebben?
+Wat zou je als eerste kopen met gestolen geld?
+Welk woord spreek je al je hele leven verkeerd uit?
+Wat is de raarste plek waar je ooit wakker werd?
+Welk onnozel conflict heb jij veel te lang volgehouden?
+Wat doe je als je denkt dat niemand je ziet in de auto?`,
   persoonlijk: `Van wie leerde je iets dat je vandaag nog elke week gebruikt?
 Wanneer was je voor het laatst echt trots op jezelf?
 Welke vriendschap van jou begon op een manier die niemand gelooft?
@@ -156,7 +174,25 @@ Welke maaltijd zul je nooit vergeten, en wie zat er mee aan tafel?
 Wanneer moest je voor het laatst je ongelijk toegeven, en hoe ging dat?
 Wat heb jij nodig om je ergens welkom te voelen?
 Wie in deze groep vertrouw je het grootste geheim toe, en waarom die?
-Op welke leeftijd was het leven volgens jou het eenvoudigst?`,
+Op welke leeftijd was het leven volgens jou het eenvoudigst?
+Bij wie voelde je je ooit het meest bedrogen?
+Welke fout van je ouders zie je jezelf herhalen?
+Wanneer heb je voor het laatst iemand teleurgesteld, en wist die persoon dat?
+Welke versie van jezelf mis je, en welke ben je blij kwijt te zijn?
+Wat heb je opgegeven voor de liefde, en was het dat waard?
+Van welke vriend heb je nooit echt afscheid genomen?
+Wat is het moedigste dat je ooit deed zonder dat iemand het zag?
+Waarover maakten ze thuis altijd ruzie?
+Welke jaloezie heb je pas laat aan jezelf toegegeven?
+Welk compliment geloof je nooit?
+Wanneer was je het dichtst bij een heel ander leven?
+Wat denken mensen vaak over jou dat gewoon niet klopt?
+Welke ruzie zou je vandaag verliezen, maar won je toen?
+Wie heeft jou ooit gered, letterlijk of niet?
+Wat verzwijg je op een eerste date?
+Welke gewoonte heb je overgehouden aan een slechte tijd?
+Aan welke begrafenis denk je nog vaak, en waarom net die?
+Wat maakt jou oneerlijk?`,
   diep: `Wat is een goed leven volgens jou, en hoe dicht zit je erbij?
 Welke vriendschap is verwaterd, en wat zou je die persoon nu willen zeggen?
 Waar zou je vaker nee tegen willen zeggen?
@@ -232,7 +268,25 @@ Wat hoop je dat er over twintig jaar tussen ons hetzelfde is gebleven?
 Wat heeft je de laatste tijd aan het twijfelen gebracht, op een goede manier?
 Wat zou je anders doen als je wist dat je nog vijf jaar had?
 Waaraan merk je dat je op de juiste plek zit?
-Hoe weet je wanneer je moet volhouden en wanneer je mag loslaten?`,
+Hoe weet je wanneer je moet volhouden en wanneer je mag loslaten?
+Als je morgen sterft, welke ruzie laat je dan onafgewerkt achter?
+Wat is het slechtste in jou dat je toch nuttig vindt?
+Zou je willen weten hoe anderen over je praten als je dood bent?
+Wat heb je iemand aangedaan dat je niet meer goed kunt maken?
+Hoeveel van je karakter is eigenlijk angst?
+Wanneer heb je voor het laatst gebeden, gesmeekt of gehoopt op een wonder?
+Wat zou er van je overblijven zonder je werk, je geld en je uiterlijk?
+Bestaat er iets waarvoor je zou doden?
+Welk verlies heeft jou het meest veranderd?
+Zou je de jongere versie van jezelf mogen?
+Welke leugen houdt jouw familie bij elkaar?
+Ben je banger om alleen te sterven of om verkeerd geleefd te hebben?
+Wat zou je doen als niemand het ooit te weten kwam?
+Bestaat onvoorwaardelijke liefde, of zeggen we dat alleen graag?
+Welke vraag durf je jezelf niet te stellen?
+Wat wil je dat er op je begrafenis níét gezegd wordt?
+Van wie heb je pas na een breuk of een overlijden begrepen wat die voor je was?
+Wat zou je offeren om één dag opnieuw te mogen doen?`,
   filter: `Wat is het grootste verschil tussen hoe je je voordoet en hoe je bent?
 Wat denk je tijdens seks dat je nooit hardop zou zeggen?
 Wie in deze groep zou je bellen als je een lijk moest verbergen, en waarom net die?
@@ -280,7 +334,31 @@ Als iedereen hier je eerlijk een cijfer gaf als vriend, wat zou het zijn?
 Welke verslaving heb je, klein of groot?
 Waarvoor zou je je job, je relatie of je reputatie op het spel zetten?
 Wat is de vuilste streek die je ooit uithaalde?
-Welke vraag hoop je dat niemand je vanavond stelt?`
+Welke vraag hoop je dat niemand je vanavond stelt?
+Wie hier zou je het eerst opofferen in een zombiefilm, en waarom verdient die persoon het?
+Wat is het gemeenste dat je ooit in een ruzie zei, en meende je het?
+Met hoeveel mensen ben je in bed beland van wie je de achternaam niet kent?
+Welke misdaad heb je al eens gepleegd, hoe klein ook?
+Heb je ooit iemand gekust uit medelijden, en weet die dat?
+Wat zou je partner of je laatste lief over jou klagen tegen vrienden?
+Welke vriend zou je bedriegen voor genoeg geld, en wat is genoeg?
+Wat is de laatste keer dat je naakt was op een plek waar dat niet hoorde?
+Van wiens dood zou je stiekem opgelucht zijn? Een naam hoeft niet.
+Wat vind je opwindend waar je je een beetje voor schaamt?
+Welk bericht heb je ooit naar de verkeerde gestuurd, en wat stond erin?
+Hoe vaak lieg je per dag, en wanneer was de laatste keer?
+Wie van deze groep zou het goed doen als sekteleider, en zou jij volgen?
+Welke ex heb jij slecht behandeld, en hoe zou die dat vertellen?
+Wat heb je ooit met een dronken kop gedaan dat je nog altijd achtervolgt?
+Wat is je zwakste excuus om geen seks te hebben, en werkte het?
+Welk deel van je leven is op sociale media mooier dan in het echt?
+Heb je ooit iemand gestalkt, online of te voet, en hoever ging je?
+Wat zou je doen als je zeker wist dat je partner ooit vreemdging?
+Wie hier heeft jou ooit gekwetst zonder het te weten?
+Wat is het duurste dat je ooit gestolen of “geleend” hebt?
+Welke gemene gedachte kwam vanavond al in je op?
+Hoeveel seks is genoeg, en krijg je dat?
+Wat heb je nog nooit aan iemand verteld, en wat is de eerste letter?`
 };
 for (const k in GESP_VRAGEN) GESP_VRAGEN[k] = GESP_VRAGEN[k].split('\n');
 // Wat de groep doet na het antwoord. Past bij elke vraag en wisselt per kaart.

@@ -116,7 +116,7 @@ const pickList = (ps, on) => `<ul class="pick">${ps.map(p => `<li><button data-a
 const PARTS = [
   { id: 'spel', name: 'Spelletjes', line: 'Bluffen, raden en winnen', intro: 'Bluffen, raden en winnen. Bij elk spel lees je eerst de uitleg.', groups: [['rol', 'Zoek de verrader'], ['klok', 'Tegen de klok'], ['samen', 'Aanwijzen en aanvoelen']] },
   { id: 'praten', name: 'Praten', line: 'Vragen, keuzes en bekentenissen', intro: 'Wat jullie elkaar normaal niet vragen. Wat hier gezegd wordt, blijft hier.', groups: [['praten']] },
-  { id: 'maken', name: 'Woord en beeld', line: 'Een ontspoord verhaal en een gedrocht', intro: 'Iedereen maakt een stuk zonder de rest te zien. Het resultaat is zelden fraai.', groups: [['maken']] },
+  { id: 'maken', name: 'Woord en beeld', line: 'Tekenen, fluisteren, liegen en schandalen', intro: 'Niemand ziet het geheel tot het te laat is. Talent is niet nodig, schaamte ook niet.', groups: [['maken']] },
   { id: 'beleven', name: 'Duistere zaken', line: 'Moord, raadsels, een kraak en geheime missies', intro: 'Er is een lijk, een kluis of een geheim. Meestal zijn jullie zelf verdacht.', groups: [['beleven']] }
 ];
 const partOf = g => PARTS.find(p => p.groups.some(([id]) => id === g.group));

@@ -11,10 +11,81 @@ const COMP_ZIN = {
     'Je bent het levende bewijs dat', 'Na drie glazen ben jij', 'Ik zou je alles toevertrouwen, behalve', 'Jouw grootste talent is helaas', 'Als jij het zegt, klinkt het altijd alsof', 'Op je begrafenis vertel ik over', 'In een horrorfilm zou jij', 'Je smaak in partners is',
     'Je zou een goede crimineel zijn, als je maar niet', 'De politie zou jou meteen pakken, want', 'Je horoscoop voor morgen:', 'Als jij een drankje was, dan', 'Je zegt dat je luistert, maar', 'Mijn getuigenis tegen jou begint met', 'Jouw datingprofiel vergeet te vermelden dat', 'Je zou de wereld kunnen redden, als je maar', 'Je bent niet lelijk, je bent', 'Het rusthuis gaat spijt krijgen, want jij']
 };
-const compLof = r => r.toon !== 'steek', compZin = r => COMP_ZIN[compLof(r) ? 'lof' : 'steek'];
+// Af: een aantikbare zin is al een heel briefje. Wie wil, maakt hem persoonlijker.
+const COMP_KLAAR = {
+  lof: [
+    'Als jij binnenkomt, wordt het hier meteen interessanter.',
+    'Ik zou voor jou liegen onder ede, en ik zou het goed doen.',
+    'Jij bent de enige hier aan wie ik mijn wachtwoord zou geven.',
+    'Je bent aantrekkelijker dan je zelf doorhebt, en dat maakt het erger.',
+    'Jij hebt me ooit door een heel slechte periode getrokken, en je weet het niet eens.',
+    'Als mijn huis in brand staat, bel ik eerst jou en dan pas de brandweer.',
+    'Je zegt wat anderen alleen maar denken, en daar ben ik jaloers op.',
+    'Zonder jou was deze groep al jaren uit elkaar gevallen.',
+    'Ik heb meer van jou geleerd dan van al mijn bazen samen.',
+    'Jij luistert echt, ook als ik voor de vierde keer hetzelfde vertel.',
+    'Je hebt meer lef in je pink dan ik in mijn hele lijf.',
+    'Als ik ooit een lijk vind, weet ik dat jij niet te veel vragen stelt.',
+    'Ik zou je mijn kinderen, mijn huis en mijn zoekgeschiedenis toevertrouwen.',
+    'Wat jij hebt meegemaakt, had mij gebroken. Jij maakt er grappen over.',
+    'De beste avonden van mijn leven begonnen allemaal met een berichtje van jou.',
+    'Jij kunt als enige zeggen dat ik fout zit zonder dat ik boos word.',
+    'Je smaak is beter dan die van ons allemaal samen.',
+    'Ik doe alsof ik niet onder de indruk ben van jou, maar dat is gelogen.',
+    'Je bent de eerste die ik bel met goed nieuws, en met heel slecht nieuws.',
+    'Iedereen hier heeft al eens een beetje verliefd naar jou gekeken.',
+    'Je maakt van een begrafenis nog een goede avond.',
+    'Jij onthoudt dingen die ik zelf al vergeten was. Dat doet me meer dan ik toon.',
+    'Ik vertrouw maar een paar mensen echt, en jij staat bovenaan.',
+    'Als ik opnieuw mocht beginnen, had ik je tien jaar vroeger willen kennen.',
+    'Je bent eerlijk zonder wreed te zijn. Bijna niemand kan dat.',
+    'Met jou in de auto mag de file nog uren duren.',
+    'Jij bent slimmer dan je laat merken, en ik heb het gemerkt.',
+    'Ik zou je een nier geven. De goede, niet de andere.',
+    'Je hebt mij ooit verdedigd toen ik er niet bij was. Dat vergeet ik nooit.',
+    'Als iemand jou kwetst, ken ik mensen.'
+  ],
+  steek: [
+    'Jij hebt de uitstraling van iemand die al drie keer is vrijgesproken.',
+    'Na twee glazen ben jij een podcast waar niemand op geabonneerd is.',
+    'Je bent altijd vijf minuten weg, al sinds ik je ken.',
+    'Als domheid pijn deed, hadden wij jou al jaren horen roepen.',
+    'Je ex-partners hebben samen een groepschat, en ze lachen veel.',
+    'Jij zou bij een overval nog vragen of er korting is.',
+    'Je smaak in partners is een noodkreet.',
+    'Jij vertelt een verhaal zoals anderen verhuizen: het duurt een dag en er gaat van alles kapot.',
+    'In een horrorfilm ga jij als eerste dood, en het publiek is opgelucht.',
+    'Je hebt het zelfvertrouwen van iemand die nooit een spiegel nodig had.',
+    'Jij bent het bewijs dat je met heel weinig heel ver kunt komen.',
+    'Je zou een goede crimineel zijn, als je het niet aan iedereen vertelde.',
+    'Bij jou thuis ruikt het naar beslissingen die je nog moet nemen.',
+    'Je bent niet lui, je bent gewoon al jaren aan het opladen.',
+    'Als jij kookt, telt de rookmelder als kookwekker.',
+    'Je danst alsof iemand je probeert te arresteren.',
+    'Jij trakteert even vaak als er een paus sterft.',
+    'Je profielfoto is van tien jaar en vier kapsels geleden.',
+    'Jij wint elke ruzie, omdat niemand nog zin heeft.',
+    'Je lacht zo hard om je eigen grappen omdat iemand het moet doen.',
+    'Als jij zegt “lang verhaal kort”, weten wij dat het een lang verhaal wordt.',
+    'Jouw geheimen zijn veilig bij ons. We luisteren namelijk nooit.',
+    'Jij hebt karakter. Niet één goed, maar wel veel verschillende.',
+    'De enige die nog in jouw goede voornemens gelooft, is de fitness die je blijft betalen.',
+    'Je komt over als iemand die in de supermarkt met de zelfscan ruziemaakt.',
+    'Jij bent als een schoonfamilie: we houden van je, op afstand.',
+    'Op je begrafenis hou ik het kort. Iemand moet het een keer doen.',
+    'Jij krijgt zelfs ruzie met een navigatiesysteem.',
+    'Er zijn drie dingen die jij niet kunt: zwijgen, parkeren en tellen.',
+    'Jij bent een warm bad waar al iemand in gezeten heeft.'
+  ]
+};
+const compLof = r => r.toon !== 'steek', compZin = r => COMP_ZIN[compLof(r) ? 'lof' : 'steek'], compAf = r => COMP_KLAAR[compLof(r) ? 'lof' : 'steek'];
 const compMax = () => Math.min(3, S.players.length - 1), compPer = () => Math.min(opt().per, compMax());
 const compPlat = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const compZinnen = r => { r.zin = shuffle(compZin(r).map((_, i) => i).filter(i => !r.zin?.includes(i))).slice(0, 3); };
+// Drie hele zinnen die nog niemand gebruikte, en één om zelf af te maken.
+const compZinnen = r => {
+  const vrij = compAf(r).filter(z => !r.notes.some(n => n.tekst === z) && !r.zin?.includes(z)), begin = compZin(r).filter(z => !r.zin?.includes(z));
+  r.zin = [...shuffle(vrij.length < 3 ? compAf(r) : vrij).slice(0, 3), begin[rnd(begin.length)]];
+};
 const compNu = r => r.rij[0]; // { van, naar: [ids], draft }: wie nu schrijft, en voor wie nog
 const compBrief = r => { r.draft = [compNu(r)?.draft || '']; compZinnen(r); };
 // Iedereen krijgt er evenveel: in een geloot rondje schrijft elk voor wie zoveel plaatsen verder zit.
@@ -41,11 +112,11 @@ GAMES.push({
   pitch: 'Zeg elkaar anoniem de waarheid. Als lof of als steek.',
   steps: [
     ['Kies wie het krijgt', 'Neem één iemand, bijvoorbeeld wie jarig is, trouwt of vertrekt. Of laat iedereen aan bod komen. Kies ook of jullie lof schrijven of een steek.'],
-    ['Schrijf in het geheim', 'De gsm gaat rond. Je typt één of twee zinnen en geeft de gsm door. Je naam komt er nooit bij. Weet je niet hoe je moet beginnen? Tik op een beginzin.'],
+    ['Schrijf in het geheim', 'De gsm gaat rond. Tik een zin aan die past, of typ er zelf een. Geef dan de gsm door. Je naam komt er nooit bij.'],
     ['Lees voor', 'Is iedereen klaar, dan opent de ontvanger de briefjes en leest ze een voor een hardop voor. De volgorde is geschud.'],
     ['Onderga het', 'Raden wie het schreef mag. Toegeven hoeft niet. Liever niet voorlezen? Dan slaan we die beurt gewoon over.']
   ],
-  points: 'Schrijf iets dat alleen bij die persoon past, met een echt voorbeeld. Een steek is raak als de ontvanger zelf het hardst lacht. Laat liggen waar iemand echt pijn van heeft.',
+  points: 'Hoe persoonlijker, hoe beter: een echt voorbeeld wint het van een algemene zin. Een steek is raak als de ontvanger zelf het hardst lacht. Laat liggen waar iemand echt pijn van heeft.',
   defaults: { voor: 'een', toon: 'lof', per: 2 },
   options() {
     const o = opt(), m = compMax();
@@ -70,7 +141,7 @@ ${dock(go('open', 'Begin te schrijven'), link(rest ? 'later' : 'zonder', rest ? 
       const r = S.round, b = compNu(r), naar = byId(b.naar[0]), meer = b.naar.length > 1;
       return `<div class="stage compschrijf" style="flex:1"><div class="in"><p>${compLof(r) ? 'Eerlijke lof' : 'Een steek'} voor</p><h1 class="compnaam" style="--n:${longest(nameOf(naar))}" tabindex="-1">${esc(nameOf(naar))}</h1>
 <div class="write"><textarea id="w-0" data-w="0" aria-label="Jouw briefje voor ${esc(nameOf(naar))}" placeholder="${compLof(r) ? 'Wat zeg je anders nooit?' : 'Raak, maar niet onder de gordel.'}" maxlength="240">${esc(r.draft[0] || '')}</textarea></div>
-<ul class="compzin">${r.zin.filter(i => compZin(r)[i]).map(i => `<li><button data-a="zin" data-v="${i}">${compZin(r)[i]}&nbsp;…</button></li>`).join('')}<li><button class="link" data-a="zinnen">Andere beginzinnen</button></li></ul></div></div>
+<ul class="compzin">${r.zin.map((z, i) => `<li><button data-a="zin" data-v="${i}" aria-pressed="${r.draft[0] === z}">${z}${i < 3 ? '' : '&nbsp;…'}</button></li>`).join('')}<li>${link('zinnen', 'Andere zinnen')}</li></ul></div></div>
 ${dock(go('klaar', meer ? 'Klaar, nog een briefje' : 'Klaar, verberg het'))}`;
     },
     klaar() {
@@ -110,13 +181,14 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
     },
     zinnen() { compZinnen(S.round); },
     zin(v) {
-      const r = S.round, nu = (r.draft[0] || '').trim(), leeg = !nu || compZin(r).includes(nu);
-      r.draft[0] = ((leeg ? '' : nu + ' ') + compZin(r)[v]).slice(0, 239) + ' ';
+      const r = S.round, z = r.zin[v];
+      if (v < 3) { r.draft[0] = z; return; }
+      r.draft[0] = z + ' ';
       queueMicrotask(() => { const w = document.getElementById('w-0'); w?.focus(); w?.setSelectionRange(w.value.length, w.value.length); });
     },
     klaar() {
       const r = S.round, b = compNu(r), tekst = cap((r.draft[0] || '').trim().replace(/\s+/g, ' ')), plat = compPlat(tekst), wie = nm(b.naar[0]);
-      if (!plat) return tell('Nog een leeg briefje', `Schrijf één zin voor ${wie}. Een beginzin aantikken mag.`);
+      if (!plat) return tell('Nog een leeg briefje', `Schrijf één zin voor ${wie}. Een zin aantikken mag ook.`);
       if (compZin(r).some(z => plat.endsWith(compPlat(z)))) return tell('Maak je zin nog af', `Het belangrijkste stuk over ${wie} ontbreekt nog.`);
       if (plat.length < 12 || plat.split(' ').length < 3) return tell('Nog een beetje meer', `Schrijf een hele zin over ${wie}.`);
       if (r.notes.some(n => n.naar === b.naar[0] && compPlat(n.tekst) === plat)) return tell('Dat staat er al', `Er ligt al precies zo’n briefje voor ${wie}. Schrijf het een beetje anders.`);

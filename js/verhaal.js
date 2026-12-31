@@ -74,6 +74,105 @@ const VERHAAL_SLOT = [
     'Laat de rechter het laatste woord hebben.', 'Zorg dat de verkeerde betaalt.', 'Eindig met een rekening.', 'Laat iedereen sterven, behalve de saaiste.', 'Eindig met wat er op de grafsteen staat.',
     'Laat de moeder van iemand binnenkomen.', 'Eindig met een stem achter de deur.', 'Eindig met de woorden “en de hond wist het”.'
 ];
+// Kant-en-klare zinnen, voor wie niet wil typen. Ze passen achter eender welke zin.
+const VERHAAL_ZIN = [
+  'En precies op dat moment ging de telefoon.',
+  'Gelukkig had iemand een kettingzaag bij.',
+  'Pas toen viel op dat er al een uur niemand meer ademde in de hoek.',
+  'De buurvrouw zag alles, en ze had haar verrekijker niet voor niets gekocht.',
+  'Er lag plots een vinger in het bestek.',
+  'Wie goed keek, zag dat er een geit op de achterbank zat.',
+  'Drie jaar later kwam daar een rechtszaak van.',
+  'Het rook naar verbrand haar en goedkope parfum.',
+  '“Dat is niet mijn onderbroek”, zei iemand iets te snel.',
+  'Volgens de politie was dat het moment waarop het fout liep.',
+  'Niemand durfde te zeggen dat het de verkeerde kist was.',
+  'Toen viel er een brief uit de jas, in het handschrift van een dode.',
+  'Er werd geklopt, drie keer kort en één keer lang.',
+  'De ambulance reed eerst nog langs de frituur.',
+  'Achteraf bleek dat de hond al die tijd de leiding had.',
+  'Iemand lachte, en dat was het begin van de vechtpartij.',
+  'Het bloed kwam gelukkig van iemand anders.',
+  'Ondertussen stond de minnares nog altijd in de kast.',
+  'Dat kostte precies 4.312 euro, zonder btw.',
+  'De priester trok zijn schoenen uit en zei dat hij dit al eens had meegemaakt.',
+  'Er zat maar één ding op: alles begraven en naar Spanje vertrekken.',
+  'Wat niemand wist, was dat er een camera hing.',
+  'Toen gleed de pruik eraf en was alles duidelijk.',
+  'Iemand moest het lijk toch vasthouden, dus deden ze het om beurt.',
+  'De alimentatie was op dat moment nog niet eens betaald.',
+  'Een man in een duikerspak vroeg of dit de rij voor het toilet was.',
+  'Het pistool was nep, maar de paniek was heel echt.',
+  'Moeder had gewaarschuwd voor precies dit soort situaties.',
+  'Er kwam rook onder de deur vandaan, en gekreun.',
+  'Plots stond er een halfnaakte notaris in de kamer.',
+  '“Wij kennen elkaar”, zei de vreemdeling, en trok een litteken bloot.',
+  'Dat was al de derde keer die week.',
+  'De rest van het geld zat in de diepvries, onder de erwten.',
+  'Helaas had iemand het gif en de suiker verwisseld.',
+  'De burgemeester belde persoonlijk om te vragen of het wat stiller kon.',
+  'Er bleek een tweede gezin te bestaan, met exact dezelfde hond.',
+  'In de verte huilde een wolf, of een heel tevreden ambtenaar.',
+  'Het testament werd ter plekke aangepast met een balpen van de bank.',
+  'Een getuige beschreef het later als “eerder vochtig”.',
+  'Toen begon het te hagelen, en de cabrio stond nog open.',
+  'Iemand had het slot vervangen, en de sloten van de buren ook.',
+  'De tand zat nog in de appel.',
+  'Er volgde een stilte waarin je een string kon horen vallen.',
+  'De oplossing was simpel, verboden en verrassend lekker.',
+  'Bovendien was de vloer pas geboend.',
+  'Niemand vroeg waarom er een badkuip in de gang stond.',
+  'De tweeling keek elkaar aan en ontkende alles in koor.',
+  'Even later dreef er een schoen voorbij, met de voet er nog in.',
+  'De dierenarts zei dat hij dit alleen tegen dubbel tarief deed.',
+  'Er werd gestemd, en de verkeerde verloor.'
+];
+const VERHAAL_SLOTZIN = [
+  'En de hond? Die wist het al van in het begin.',
+  'Ze trouwden, en drie van de vijf leven nog.',
+  'De rechter schudde het hoofd, en vroeg toen om de foto’s.',
+  'Op de grafsteen staat nog altijd de verkeerde naam.',
+  'Het geld is nooit teruggevonden, de vinger wel.',
+  'Sindsdien heeft niemand in het dorp nog gehakt gegeten.',
+  'En daarom doen we dat nooit meer op een dinsdag.',
+  'De rekening kwam een week later, en die was voor jou.',
+  'Alles was weer rustig, tot er onder de vloer werd geklopt.',
+  'Hij kreeg levenslang, zij kreeg het huis en de kat kreeg gelijk.',
+  'Er was maar één overlevende, en die vertelt dit verhaal elke avond aan de toog.',
+  'De moraal: controleer altijd de koffer.',
+  'Wie er toen bij was, groet elkaar niet meer.',
+  'Vandaag is het een zwembad, en het water ruikt nog altijd vreemd.',
+  'Moeder deed het licht uit en zei dat ze het altijd al geweten had.',
+  'Ze begroeven de rest in stilte en gingen daarna iets eten.',
+  'De dader bleek de verteller te zijn.',
+  'Het verzekeringsgeld was genoeg voor een boot, en die boot is ook gezonken.',
+  'Niemand werd vervolgd, want de enige getuige was een papegaai.',
+  'Ze werden nog lang en ongelukkig, elk met een ander.',
+  'Toen ging de bel, en stond alles weer bij het begin.',
+  'De film komt uit in het najaar, zonder toestemming van de familie.',
+  'Achter de deur fluisterde iemand: “Nu jij.”',
+  'Zo eindigde de avond waarop wij allemaal onze handtekening zetten.'
+];
+const VERHAAL_HELDZIN = [
+  '{X} zweeg, en dat was nog nooit gebeurd.',
+  'Alleen {X} vond dit een goed moment om de broek uit te trekken.',
+  'Toen bleek dat {X} de hele tijd de sleutel had.',
+  '{X} ontkende alles, met het bloed nog aan de handen.',
+  'Niemand keek verbaasd toen {X} een tweede paspoort bovenhaalde.',
+  '{X} bood aan om het lijk te dragen, tegen vergoeding.',
+  'Volgens drie getuigen begon {X} toen te kussen.',
+  '{X} had dit gedroomd, maar dan met minder kleren.',
+  'In de jaszak van {X} zat een oor.',
+  'Een ex van {X} stond al die tijd achter het gordijn.',
+  '{X} riep iets heldhaftigs en viel van de trap.',
+  'Dat was de avond waarop {X} werd opgenomen in de sekte.'
+];
+const VERHAAL_HELDSLOT = [
+  '{X} zit nog altijd vast, en schrijft ons nooit.',
+  'Op de begrafenis van {X} werd er opvallend goed gegeten.',
+  'En {X}? Die heeft er een standbeeld en een straatverbod aan overgehouden.',
+  '{X} deed alsof er niets gebeurd was, tot vanavond.'
+];
 // Soorten verhalen, met eigen openingen en opdrachten. Bij “alles” doen ze gewoon allemaal mee.
 const VERHAAL_SOORT = {
   misdaad: { open: [
@@ -102,6 +201,21 @@ const VERHAAL_SOORT = {
     'Iemand verraadt een vriend.',
     'Er wordt gemarteld, maar heel onhandig.',
     'Iemand slaat op de vlucht.'
+  ], zin: [
+    'De inspecteur noteerde alles, behalve dat.',
+    'Op het moordwapen stond een prijskaartje van een winkel twee straten verder.',
+    'Het alibi was waterdicht, het lijk jammer genoeg niet.',
+    'De vluchtauto stond fout geparkeerd en was al weggesleept.',
+    'Eén van de verdachten begon spontaan te bekennen, maar het ging over een andere zaak.',
+    'De koffer was leeg, op een handgeschreven “sorry” na.',
+    'De undercoveragent vergat zijn valse naam en gaf een visitekaartje.',
+    'Er ontbrak een kogel, en later ook een agent.',
+    'De getuige werd omgekocht met een mixer.',
+    'Toen bleek dat ze allemaal voor dezelfde baas werkten.',
+    'De vingerafdrukken waren van iemand die al in 1998 was begraven.',
+    'De advocaat klapte zijn map dicht en nam ontslag.',
+    'Het losgeld werd betaald in maaltijdcheques.',
+    'Iemand had het lijk verplaatst, en het had nu een zonnebril op.'
   ] },
   erotiek: { open: [
     'De loodgieter belde drie keer en had zijn gereedschap al in de hand.',
@@ -129,6 +243,21 @@ const VERHAAL_SOORT = {
     'Er komt iemand bij, en die blijft.',
     'Een meubelstuk begeeft het.',
     'Laat het bijna gebeuren, maar net niet.'
+  ], zin: [
+    'De knoop sprong los en landde in de champagne.',
+    '“Niet hier”, fluisterde ze, maar ze deed zelf het licht uit.',
+    'Zijn handen waren ruw, warm en juridisch niet in orde.',
+    'Het bed begaf het, en de buren klapten.',
+    'Er viel een zweetdruppel, traag, precies op het contract.',
+    'Iemand kreunde de verkeerde naam, en dan nog een tweede verkeerde.',
+    'Zij beet op haar lip, hij beet op de afstandsbediening.',
+    'De slagroom was over datum, maar de begeerte niet.',
+    'Toen ging de deur open, en er kwam iemand bij die niemand kende.',
+    'De handboeien waren van hem, de sleutel lag bij zijn moeder.',
+    'Haar rits klemde, en er kwam een brandweerman kijken.',
+    'Ze keken elkaar aan zoals twee mensen naar het laatste stuk vlees kijken.',
+    'Tussen de lakens lag al iemand te wachten, met leesbril.',
+    'Het duurde vier minuten, en daar wordt nu nog over gesproken.'
   ] },
   griezel: { open: [
     'Het kind op de foto stond elke avond een stap dichter bij de camera.',
@@ -156,6 +285,21 @@ const VERHAAL_SOORT = {
     'Er ontbreekt iemand, en niemand weet wie.',
     'Laat het eerst onschuldig lijken.',
     'Er staat iemand voor het raam. Op de derde verdieping.'
+  ], zin: [
+    'De trap kraakte, maar iedereen zat al beneden.',
+    'In de spiegel stonden ze met één meer.',
+    'Uit de afvoer kwam een stem die om een handdoek vroeg.',
+    'De deur ging vanzelf open, heel beleefd.',
+    'Er druppelde iets van het plafond, en het was nog warm.',
+    'Het kind wees naar de lege stoel en zei: “Die meneer wil ook taart.”',
+    'Alle klokken stonden stil op het uur van morgen.',
+    'Onder het bed werd er gegniffeld.',
+    'De voetsporen gingen de kelder in, en er kwamen er geen terug.',
+    'Iemand hield haar hand vast in het donker, en het was niemand van de groep.',
+    'Op de babyfoon werd er zachtjes meegezongen.',
+    'De kist was leeg, en van binnenuit gepoetst.',
+    'Toen telden ze de lijken opnieuw, en kwamen ze er één te kort.',
+    'Voor het raam op de derde verdieping stond iemand te zwaaien.'
   ] }
 };
 // Met iemand van de groep in de hoofdrol. {X} wordt de naam.
@@ -224,6 +368,8 @@ const verhaalAantal = r => S.players.length * r.laps;
 const verhaalSchrijver = r => S.players[(r.start + r.turn) % S.players.length];
 const verhaalLaatste = r => r.turn + 1 === verhaalAantal(r);
 const verhaalTaak = r => { r.task = !r.tasks ? '' : verhaalLaatste(r) ? fresh(VERHAAL_SLOT) : verhaalKeus(r, VERHAAL_TAAK, 'taak', VERHAAL_HELDTAAK); };
+const verhaalTips = r => { r.tips = [0, 1, 2].map(() => verhaalLaatste(r) ? verhaalX(r, fresh(r.held && !rnd(4) ? VERHAAL_HELDSLOT : VERHAAL_SLOTZIN)) : verhaalKeus(r, VERHAAL_ZIN, 'zin', VERHAAL_HELDZIN)); };
+const verhaalBeurt = r => { verhaalTaak(r); verhaalTips(r); };
 const verhaalRondes = () => opt().laps ?? Math.max(1, Math.round(8 / S.players.length));
 const verhaalZinnen = r => [r.open, ...r.lines.map(l => l.text)];
 function verhaalTitels(r) {
@@ -240,10 +386,10 @@ const verhaalNamen = r => esc(list([...new Set(r.lines.map(l => l.name))]));
 
 GAMES.push({
   id: 'verhaal', group: 'maken', name: 'Ontspoord verhaal', min: 3, time: '10 tot 20 minuten',
-  pitch: 'Schrijf om beurt een zin, tegen de klok. Je ziet alleen de vorige.',
+  pitch: 'Elk één zin, tegen de klok. Je ziet alleen de vorige.',
   steps: [
     ['Begin met een openingszin', 'De app geeft een eerste zin, of jullie schrijven er zelf een. Lees die samen hardop.'],
-    ['Schrijf één zin', 'Geef de gsm door. Je ziet alleen de zin van de vorige speler en schrijft er in het geheim één bij. Er zit een opdracht bij, zoals “Er wordt vreemdgegaan”. Is de tijd om, dan telt wat er staat.'],
+    ['Voeg één zin toe', 'Geef de gsm door. Je ziet alleen de zin van de vorige speler en maakt er in het geheim één bij. Typ zelf iets bij de opdracht, zoals “Er wordt vreemdgegaan”, of tik een kant-en-klare zin aan. Is de tijd om, dan telt wat er staat.'],
     ['De laatste maakt het af', 'De laatste schrijver krijgt te zien dat het de slotzin wordt, en moet er dus een einde aan breien.'],
     ['Lees het voor', 'Eén speler leest het hele verhaal voor, zin voor zin. Daarna kiezen jullie een titel en zie je wie wat schreef.']
   ],
@@ -280,10 +426,11 @@ ${dock(go('begin', 'Begin het verhaal'), LEAVE)}`;
     },
     write() {
       const r = S.round, last = verhaalLaatste(r);
-      return `<div class="stage" style="flex:1"><div class="in">${r.timer ? `<div class="verhaal-klok">${clock()}</div>` : ''}<h1 class="verhaal-kop" tabindex="-1">${last ? 'Schrijf de slotzin' : 'Schrijf de volgende zin'}</h1>
+      return `<div class="stage" style="flex:1"><div class="in"><div class="verhaal-top"><h1 class="verhaal-kop" tabindex="-1">${last ? 'De slotzin' : 'De volgende zin'}</h1>${r.timer ? clock() : ''}</div>
 <div class="verhaal-vorig"><small>${r.turn ? 'Alleen jij ziet de vorige zin' : 'Zo begint het verhaal'}</small><p>${esc(verhaalZinnen(r).at(-1))}</p></div>
 <div class="write verhaal-schrijf">${r.task ? `<p class="verhaal-taak"><b>${last ? 'Slotopdracht' : 'Opdracht'}</b> ${esc(r.task)}</p>` : last ? '<p class="verhaal-taak"><b>Let op</b> Hierna is het verhaal afgelopen. Maak er een einde aan.</p>' : ''}
-<textarea id="w-0" data-w="0" maxlength="${VERHAAL_MAX}" aria-label="${last ? 'De slotzin' : 'Jouw zin'}" placeholder="${last ? 'En zo…' : 'En toen…'}" enterkeyhint="done">${esc(r.draft[0] || '')}</textarea><p class="verhaal-rest" aria-live="polite"></p></div></div></div>
+<textarea id="w-0" data-w="0" maxlength="${VERHAAL_MAX}" aria-label="${last ? 'De slotzin' : 'Jouw zin'}" placeholder="${last ? 'En zo…' : 'En toen…'}" enterkeyhint="done">${esc(r.draft[0] || '')}</textarea><p class="verhaal-rest" aria-live="polite"></p></div>
+<div class="verhaal-tips"><p>Of tik een zin aan ${link('tips', 'Andere')}</p><ul class="compzin">${r.tips.map((s, i) => `<li><button data-a="tip" data-v="${i}" aria-pressed="${r.draft[0] === s}">${esc(s)}</button></li>`).join('')}</ul></div></div></div>
 ${dock(go('submit', 'Klaar, verberg mijn zin'), r.task && !r.swapped ? link('swap', 'Andere opdracht') : '')}`;
     },
     ready() {
@@ -326,17 +473,19 @@ ${dock(go('start', 'Nog een keer'), link('print', 'Lees opnieuw') + link('home',
         if (verhaalLeeg(r.draft[0])) return tell('Nog geen zin', 'Schrijf eerst hoe het verhaal begint.');
         r.open = verhaalNet(r.draft[0]);
       }
-      r.draft = []; r.step = 0; verhaalTaak(r); S.screen = 'turn';
+      r.draft = []; r.step = 0; verhaalBeurt(r); S.screen = 'turn';
     },
     write() { const r = S.round; S.screen = 'write'; if (r.tijd) { r.timer = { left: r.tijd, end: null }; runClock(); } },
     swap() { verhaalTaak(S.round); S.round.swapped = true; lock(400); }, // de hoofdknop schuift naar deze plek
+    tip(v) { S.round.draft = [S.round.tips[v]]; },
+    tips() { verhaalTips(S.round); },
     submit(op) {
       const r = S.round, p = verhaalSchrijver(r);
       if (op === true && verhaalLeeg(r.draft[0])) r.draft = [fresh(VERHAAL_STILTE)];
       if (verhaalLeeg(r.draft[0])) return tell('Nog geen zin', 'Schrijf één zin die past bij de vorige. Het mag zo gek als je wilt.');
-      r.lines.push({ id: p.id, name: nameOf(p), text: verhaalNet(r.draft[0]), task: r.task });
+      r.lines.push({ id: p.id, name: nameOf(p), text: verhaalNet(r.draft[0]), task: r.tips.includes(r.draft[0]) ? '' : r.task });
       stopClock(); r.timer = null; r.draft = []; r.swapped = false;
-      if (++r.turn < verhaalAantal(r)) { verhaalTaak(r); S.screen = 'turn'; return; }
+      if (++r.turn < verhaalAantal(r)) { verhaalBeurt(r); S.screen = 'turn'; return; }
       r.turn = 0; r.task = ''; r.reader = S.players[rnd(S.players.length)].id; S.screen = 'ready';
     },
     reader() { const r = S.round, o = S.players.filter(p => p.id !== r.reader); r.reader = o[rnd(o.length)].id; r.turn++; },

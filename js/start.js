@@ -47,9 +47,9 @@ const upgrade = d => ({
   used: { imposter: d.used || [] }
 });
 try { history.scrollRestoration = 'manual'; } catch {} // elk scherm begint bovenaan, ook na herladen
-function boot(data) {
-  let d = data?.players ? data : null;
-  if (!d) try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
+function boot() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
   const blank = S;
   if (d?.players?.length >= MIN) S = d.v === 2 ? { ...S, ...d } : upgrade(d);
   for (const k of ['scores', 'opt', 'used', 'known', 'keep']) S[k] ||= blank[k];
@@ -69,6 +69,6 @@ function boot(data) {
     S.round = null; DO.top(); render();
   }
 }
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => S);
-hot?.ready ? hot.ready(boot) : boot(hot?.data);
+boot();
+// Werkt ook zonder internet, en vanaf het beginscherm. Lukt dat niet, dan speelt alles gewoon verder.
+addEventListener('load', () => navigator.serviceWorker?.register('sw.js').catch(() => {}));

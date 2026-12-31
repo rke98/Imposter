@@ -18,7 +18,7 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 | Durf te bieden | vanaf 4 | Twee teams bieden tegen elkaar op, tot iemand het moet bewijzen. |
 | Wie van ons? | vanaf 3 | Vragen waarbij iedereen tegelijk naar iemand wijst. |
 | Golflengte | vanaf 3 | Raad samen met één hint de juiste plek op een schijf. |
-| Eén hint | vanaf 4 | Iedereen typt een geheime hint voor de rader; dubbele hints vallen weg. |
+| Eén hint | vanaf 4 | Hoogstens zes spelers typen een geheime hint voor de rader; dubbele hints vallen weg. |
 
 ## Praten
 
@@ -26,7 +26,7 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 |---|---|---|
 | Gesprekskaarten | vanaf 2 | Om beurt een vraag, van luchtig tot diep of zonder filter. |
 | Dilemma's | vanaf 3 | Kies tegelijk een kant. De minderheid legt het uit. |
-| Anonieme briefjes | vanaf 3 | Schrijf elkaar anoniem lof of een steek en lees het voor. |
+| Anonieme briefjes | vanaf 3 | Geef elkaar anoniem lof of een steek, zelf geschreven of aangetikt, en lees het voor. |
 
 ## Woord en beeld
 
@@ -36,7 +36,7 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 | Het schandaal | vanaf 3 | Geef blind een paar woorden. De app maakt er een uitgelekt document van. |
 | De robotfoto | vanaf 3 | Een getuige beschrijft de dader, iemand tekent, de rest wijst aan. |
 | Het gedrocht | vanaf 2 | Hoofd, lijf en benen, elk door iemand anders. Ook van iemand van jullie, of van een crimineel. |
-| Ontspoord verhaal | vanaf 3 | Schrijf om beurt een zin tegen de klok en zie alleen de vorige. |
+| Ontspoord verhaal | vanaf 3 | Elk één zin, zelf getypt of aangetikt, en je ziet alleen de vorige. |
 
 ## Duistere zaken
 
@@ -51,12 +51,15 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 
 De volledige uitleg staat in de app: op de startpagina van elk spel en tijdens het spelen achter "Uitleg".
 
-Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor bewaarde verhalen en monsters, en voor geheime missies die nog lopen.
+Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor bewaarde verhalen en monsters, en voor geheime missies die nog lopen. Er gaat niets naar een server, er zijn geen cookies en er wordt niets gemeten.
+
+Zet de pagina op het beginscherm van je gsm en ze opent als een app. Na één keer laden werkt alles ook zonder internet. De inhoud is bedoeld voor wie 18 of ouder is.
 
 ## Opbouw van de code
 
 - `index.html` en `style.css`: de pagina en het uiterlijk. Elk spel heeft zijn kleuren in een `[data-look=...]`-regel.
-- `fonts/`: de lettertypes (Figtree en Londrina Solid), zodat de app geen andere site nodig heeft.
+- `fonts/`: de lettertypes (Figtree en Londrina Solid), zodat de app geen andere site nodig heeft. Hun licentie staat in `fonts/OFL.txt`.
+- `manifest.webmanifest`, `beeld/` en `sw.js`: naam en icoon op het beginscherm, het plaatje bij een gedeelde link, en spelen zonder internet. Met verbinding laadt `sw.js` altijd de nieuwste versie; er is geen versienummer om bij te houden.
 - `pas()` in `js/kern.js`: laat tekst krimpen tot elk woord en elk kaartje past, ook met lange namen of grotere tekst op de gsm.
 - `js/woorden.js`: alle woorden, woordparen, locaties, kaartjes en vragen. Hier pas je de inhoud aan.
 - `js/kern.js`: gedeelde schermen (hoofdscherm, afdelingen, uitleg en spelers, aftellen), scores en klok.

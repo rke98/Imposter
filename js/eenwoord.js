@@ -1,5 +1,7 @@
 const guesser = r => S.players[(r.start + r.step) % S.players.length];
-const writers = r => S.players.map((_, i) => S.players[(r.start + r.step + 1 + i) % S.players.length]).slice(0, -1);
+// Hoogstens zes schrijvers per woord, om beurt: met een grote groep wordt het wachten anders te lang.
+const HINTERS = 6;
+const writers = r => { const n = S.players.length, m = n - 1, k = Math.min(HINTERS, m); return Array.from({ length: k }, (_, i) => S.players[(r.start + r.step + 1 + (r.step * k + i) % m) % n]); };
 // "Katten", "kat" en "KAT" gelden als dezelfde hint.
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const stem = s => { const w = plain(s); return w.length > 4 && w.endsWith('en') ? w.slice(0, -2).replace(/([^aeiou])\1$/, '$1') : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w; };
@@ -10,8 +12,8 @@ GAMES.push({
   id: 'eenwoord', group: 'samen', name: 'Eén hint', min: 4, time: '15 minuten',
   pitch: 'Geef de rader elk een geheime hint. Dubbele hints vallen weg.',
   steps: [
-    ['Eén speler raadt', 'De rader kijkt even weg. De gsm gaat langs alle anderen, die het geheime woord te zien krijgen.'],
-    ['Typ één hint', 'Iedereen typt in het geheim één woord dat helpt om het te raden. Overleg niet.'],
+    ['Eén speler raadt', 'De rader kijkt even weg. De gsm gaat langs de anderen, die het geheime woord te zien krijgen. Met meer dan zeven spelers geven er telkens zes een hint.'],
+    ['Typ één hint', 'Elk typt in het geheim één woord dat helpt om het te raden. Overleg niet.'],
     ['Dubbele hints vallen weg', 'Hebben twee spelers dezelfde hint, dan verdwijnen die allebei. Kies dus niet het meest voor de hand liggende. Bekijk samen de lijst en schrap ook hints die bijna hetzelfde zijn.'],
     ['Raad het woord', 'De rader ziet de hints die overblijven en mag één keer raden, of passen. Daarna is iemand anders de rader.']
   ],
@@ -21,7 +23,7 @@ GAMES.push({
   hide: { write: 'turn' },
   start() { S.round = { step: 0, total: opt().n, start: rnd(S.players.length), pts: 0, log: [] }; newWord(S.round); S.screen = 'away'; },
   views: {
-    away: () => { const r = S.round, g = guesser(r); return `<div class="stage solo"><div class="in"><p>Woord ${r.step + 1} van ${r.total}</p><h1 class="fit" style="--n:${longest(nameOf(g))}" tabindex="-1">${esc(nameOf(g))} <small>raadt</small></h1><p>${esc(nameOf(g))}, kijk even weg. De anderen typen elk één hint.</p>${fig(g)}</div></div>${dock(go('begin', 'We zijn klaar'), LEAVE)}`; },
+    away: () => { const r = S.round, g = guesser(r); return `<div class="stage solo"><div class="in"><p>Woord ${r.step + 1} van ${r.total}</p><h1 class="fit" style="--n:${longest(nameOf(g))}" tabindex="-1">${esc(nameOf(g))} <small>raadt</small></h1><p>${esc(nameOf(g))}, kijk even weg. ${S.players.length - 1 > HINTERS ? `${esc(list(writers(r).map(nameOf)))} geven elk één hint.` : 'De anderen geven elk één hint.'}</p>${fig(g)}</div></div>${dock(go('begin', 'We zijn klaar'), LEAVE)}`; },
     turn: () => passTo(writers(S.round)[S.round.turn], 'Geef de gsm aan', 'write', 'Toon het woord'),
     write: () => `<div class="stage" style="flex:1"><div class="in" style="text-align:center"><p style="margin-inline:auto">Geef een hint voor</p><h1 class="fit" style="--n:${longest(S.round.word)}" tabindex="-1">${esc(cap(S.round.word))}</h1>
 <div class="write"><input id="w-0" data-w="0" value="${esc(S.round.draft[0] || '')}" aria-label="Jouw hint" placeholder="Jouw hint" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="done"></div><p class="note" style="margin-inline:auto">Eén woord. Niet het woord zelf, geen vertaling en geen verzonnen woord.</p></div></div>
@@ -59,7 +61,7 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
       if ((b.length > 4 ? a.includes(b) : a.startsWith(b) || a.endsWith(b)) || stem(text) === stem(r.word)) return tell('Dat verklapt het woord', 'Kies een hint waar het woord zelf niet in zit.');
       r.hints.push({ id: writers(r)[r.turn].id, text, out: false });
       r.draft = [];
-      if (++r.turn < S.players.length - 1) { S.screen = 'turn'; return; }
+      if (++r.turn < writers(r).length) { S.screen = 'turn'; return; }
       r.hints.forEach(h => { h.out = r.hints.some(o => o !== h && stem(o.text) === stem(h.text)); });
       S.screen = 'compare';
     },

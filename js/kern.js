@@ -125,7 +125,7 @@ const tile = (g, wide) => `<li${wide ? ' class="wide"' : ''}><button class="tile
 
 let left = 3, timer;
 const VIEW = {
-  home: () => `<div class="home front"><header class="mast"><div class="in"><h1 tabindex="-1">Wat doen we vanavond?</h1></div></header>
+  home: () => `<div class="home front"><header class="mast"><div class="in"><p class="achttien" role="img" aria-label="Voor volwassenen, vanaf 18 jaar">18+</p><h1 tabindex="-1">Wat doen we vanavond?</h1></div></header>
 <ul class="parts">${PARTS.map(p => `<li><button class="tile" data-look="${p.id}" data-a="part" data-v="${p.id}">${poster(p.id)}<span><span class="big" style="--n:10">${p.name}</span><span class="pitch">${p.line}</span></span></button></li>`).join('')}</ul>${GAMES.map(g => [g, g.banner?.()]).filter(([, b]) => b).map(([g, [t, s]]) => `<button class="loopt" data-look="${g.id}" data-a="open" data-v="${g.id}"><span class="big">${t}</span><span>${s}</span></button>`).join('')}
 <button class="lucky" data-a="lucky"><svg viewBox="96 74 100 116" aria-hidden="true">${ART.steen}</svg><span><span class="big">Kies voor ons</span><span>De app pikt er iets uit${S.players.some(p => p.name.trim()) ? ` voor ${S.players.length} spelers` : ''}</span></span></button></div>`,
 

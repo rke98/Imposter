@@ -4,7 +4,7 @@ GAMES.push(secretGame({
   pitch: 'Iedereen kent het woord, behalve de verrader. Wie bluft er?',
   role: { one: 'verrader', many: 'verraders' },
   steps: [
-    ['Bekijk je kaart', 'Geef de gsm door. Iedereen bekijkt in het geheim zijn kaart. De groep ziet hetzelfde woord, de verrader ziet dat hij of zij de verrader is.'],
+    ['Bekijk je kaart', 'Geef de gsm door. Iedereen bekijkt in het geheim zijn kaart. De groep ziet hetzelfde woord, de verrader leest alleen “Jij bent de verrader”.'],
     ['Geef hints', 'Zeg om beurt één woord dat bij het geheime woord past. Te vaag maakt je verdacht, te duidelijk helpt de verrader. Doe twee rondjes en overleg dan.'],
     POINT_STEP,
     ['Laatste kans', 'Is de verrader ontmaskerd? Dan mag die nog één keer het woord raden.']

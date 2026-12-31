@@ -72,3 +72,5 @@ function boot() {
 boot();
 // Werkt ook zonder internet, en vanaf het beginscherm. Lukt dat niet, dan speelt alles gewoon verder.
 addEventListener('load', () => navigator.serviceWorker?.register('sw.js').catch(() => {}));
+// Er staat een nieuwe versie klaar. Midden in een spel wacht die tot de volgende keer dat de app opent.
+navigator.serviceWorker?.addEventListener('message', e => { if (e.data === 'nieuw' && S.screen === 'home' && !document.querySelector('dialog[open]')) location.reload(); });

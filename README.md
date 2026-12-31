@@ -59,7 +59,8 @@ Zet de pagina op het beginscherm van je gsm en ze opent als een app. Na één ke
 
 - `index.html` en `style.css`: de pagina en het uiterlijk. Elk spel heeft zijn kleuren in een `[data-look=...]`-regel.
 - `fonts/`: de lettertypes (Figtree en Londrina Solid), zodat de app geen andere site nodig heeft. Hun licentie staat in `fonts/OFL.txt`.
-- `manifest.webmanifest`, `beeld/` en `sw.js`: naam en icoon op het beginscherm, het plaatje bij een gedeelde link, en spelen zonder internet. Met verbinding laadt `sw.js` altijd de nieuwste versie; er is geen versienummer om bij te houden.
+- `manifest.webmanifest`, `beeld/` en `sw.js`: naam en icoon op het beginscherm, het plaatje bij een gedeelde link, en spelen zonder internet. `sw.js` opent de bewaarde versie en schakelt over zodra een nieuwe volledig binnen is.
+- `versie.sh`: draai dit na elke wijziging in `js/` of `style.css`, vóór het publiceren. Het zet in `index.html` bij elk bestand een nieuwe code, zodat een gsm nooit oude en nieuwe bestanden mengt.
 - `pas()` in `js/kern.js`: laat tekst krimpen tot elk woord en elk kaartje past, ook met lange namen of grotere tekst op de gsm.
 - `js/woorden.js`: alle woorden, woordparen, locaties, kaartjes en vragen. Hier pas je de inhoud aan.
 - `js/kern.js`: gedeelde schermen (hoofdscherm, afdelingen, uitleg en spelers, aftellen), scores en klok.

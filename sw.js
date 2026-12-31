@@ -1,36 +1,38 @@
-// Laat de app ook zonder internet werken. Is er verbinding, dan haalt hij altijd de nieuwste versie op.
-// Lukt de pagina zelf niet binnen vier seconden, dan komt alles van die keer uit de bewaarde kopie,
-// zodat oude en nieuwe bestanden nooit door elkaar lopen.
-const KAST = 'vanavond';
-const haal = async (url, ms) => {
-  const stop = new AbortController(), wekker = setTimeout(() => stop.abort(), ms);
-  try { return await fetch(url, { cache: 'no-cache', signal: stop.signal }); } finally { clearTimeout(wekker); }
+// Opent de app meteen uit een bewaarde kopie, ook zonder internet, en haalt intussen op of er iets nieuws is.
+// Een nieuwe versie telt pas als elk bestand klopt met zijn code (?v=...) in index.html; zie versie.sh.
+// GitHub geeft na het publiceren soms nog minutenlang oude bestanden, en zo raken oud en nieuw nooit gemengd.
+const KAST = 'vanavond-2';
+const code = async data => [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].map(b => b.toString(16).padStart(2, 0)).join('').slice(0, 8);
+const haal = async u => {
+  const antwoord = await fetch(u, { cache: 'no-cache' });
+  if (!antwoord.ok) throw new Error(u + ' ' + antwoord.status);
+  const v = u.split('?v=')[1];
+  if (v && await code(await antwoord.clone().arrayBuffer()) !== v) throw new Error(u + ' is nog niet vernieuwd');
+  return antwoord;
 };
-let offline = false;
+// Geeft true als er een nieuwe versie klaarstaat. Gaat er iets mis, dan blijft de oude versie heel.
+async function vernieuw() {
+  const kast = await caches.open(KAST), html = await (await haal('./')).text();
+  if (html === await (await kast.match('./'))?.text()) return false;
+  const nodig = [...new Set(['fonts/figtree-ext.woff2', ...[...html.matchAll(/(?:src|href)="((?!data:|https?:)[^"]+)"/g)].map(m => m[1])])];
+  const nieuw = await Promise.all(nodig.map(async u => [u, u.includes('?v=') && await kast.match(u) || await haal(u)]));
+  await Promise.all(nieuw.map(([u, a]) => kast.put(u, a)));
+  await kast.put('./', new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } }));
+  const blijft = new Set(['./', ...nodig].map(u => new URL(u, location).href));
+  for (const q of await kast.keys()) if (!blijft.has(q.url)) await kast.delete(q);
+  return true;
+}
 
-addEventListener('install', e => e.waitUntil((async () => {
-  const kast = await caches.open(KAST), html = await (await fetch('./', { cache: 'no-cache' })).text();
-  const rest = [...html.matchAll(/(?:src|href)="((?!data:|https?:)[^"]+)"/g)].map(m => m[1]);
-  await kast.addAll([...new Set(['./', 'fonts/figtree-ext.woff2', ...rest])].map(u => new Request(u, { cache: 'no-cache' })));
-  skipWaiting();
+addEventListener('install', e => e.waitUntil(vernieuw().then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k !== KAST) await caches.delete(k);
+  await clients.claim();
 })()));
-addEventListener('activate', e => e.waitUntil(clients.claim()));
 addEventListener('fetch', e => {
-  const q = e.request, eigen = new URL(q.url).origin === location.origin;
-  if (q.method !== 'GET' || !eigen) return;
-  e.respondWith((async () => {
-    const kast = await caches.open(KAST), pagina = q.mode === 'navigate', bewaard = () => kast.match(pagina ? './' : q, { ignoreSearch: true });
-    if (pagina) offline = false;
-    if (offline) { const kopie = await bewaard(); if (kopie) return kopie; }
-    try {
-      const antwoord = await haal(q.url, 4000);
-      if (!antwoord.ok) throw antwoord.status;
-      e.waitUntil(kast.put(pagina ? './' : q, antwoord.clone()));
-      return antwoord;
-    } catch {
-      const kopie = await bewaard();
-      if (kopie) { if (pagina) offline = true; return kopie; }
-      return fetch(q);
-    }
-  })());
+  const q = e.request;
+  if (q.method !== 'GET' || new URL(q.url).origin !== location.origin) return;
+  const pagina = q.mode === 'navigate';
+  e.respondWith(caches.open(KAST).then(kast => kast.match(pagina ? './' : q)).then(kopie => kopie || fetch(q)));
+  // Staat er iets nieuws klaar, dan weet de open pagina het en laadt ze zichzelf opnieuw (zie start.js).
+  if (pagina) e.waitUntil(vernieuw().then(async nieuw => { if (nieuw) for (const c of await clients.matchAll()) c.postMessage('nieuw'); }, () => {}));
 });

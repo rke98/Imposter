@@ -42,6 +42,7 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
 | Moordmysterie | vanaf 4 | Vijf zaken, waarvan twee inktzwart, met telkens een andere dader. De app leidt de avond. |
+| De rechtbank | vanaf 4 | Iemand staat terecht voor iets belachelijks. Pleit, getuig, lieg en vel een vonnis. |
 | Geheime missies | vanaf 4 | Voer de hele avond stiekem je missie uit, ook tijdens andere spellen. |
 | De kraak | vanaf 3 | Iedereen kent een stukje van de oplossing. Open samen de sloten voor de tijd om is. |
 | Duistere raadsels | vanaf 2 | Reconstrueer een misdaad met ja-neevragen, of kraak een breinbreker. |
@@ -62,6 +63,7 @@ Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en s
 - `js/teams.js`: gedeeld door de spellen met twee teams (Verboden woord, Hoedjesspel en Durf te bieden).
 - `js/<spel>.js`: één bestand per onderdeel. De nieuwere bevatten ook hun eigen teksten en prent.
 - `js/moordzaken.js`: de verhalen van het Moordmysterie.
+- `js/rechtzaken.js`: de zaken, karaktertrekken en straffen van De rechtbank.
 - `js/start.js`: koppelt de knoppen en laadt wat bewaard is.
 
 ## Een spel toevoegen

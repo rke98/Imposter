@@ -46,7 +46,7 @@ ${dock(go('next', last ? 'Naar de einduitslag' : 'Volgende beurt'), LEAVE)}`;
     mix: mixTeams,
     ready() { S.round.total = opt().rounds * 2; S.screen = 'turn'; },
     play() { const r = S.round; r.done = []; r.timer = { left: opt().seconds, end: null }; vNext(); runClock(); S.screen = 'play'; },
-    res(v) { const r = S.round; r.done.push({ word: r.card.word, res: v }); beep({ good: 880, bad: 220, skip: 440 }[v], 100); vNext(); lock(350); },
+    res(v) { const r = S.round; r.done.push({ word: r.card.word, res: v }); geluid({ good: 'goed', bad: 'fout', skip: 'verder' }[v]); vNext(); lock(350); },
     fix(v) { const c = S.round.done[v], k = Object.keys(RES); c.res = k[(k.indexOf(c.res) + 1) % 3]; },
     next() { const r = S.round; r.pts[vTeam(r)] += vSum(r); r.timer = null; r.done = []; if (++r.step < r.total) S.screen = 'turn'; else S.screen = 'final'; }
   }

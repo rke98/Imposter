@@ -82,6 +82,8 @@ svg{display:block}
 .parts li{display:grid}.parts .tile{min-height:200px}.parts .art{flex-basis:96px;height:96px}
 .front .mast{padding-block:20px}.front h1{font-size:clamp(46px,14vw,96px)}
 .achttien{float:right;margin:0 0 0 14px!important;background:#ffd21f;color:var(--ink);font:900 26px/1 var(--big);padding:9px 10px 8px;rotate:5deg;border-radius:3px 7px 4px 8px}
+.geluidknop{float:right;margin:0 0 0 14px;background:none;color:#fff;width:46px;height:46px;padding:7px}.geluidknop svg{display:block;width:100%}
+dialog .link{padding-left:0}#geluid-in p{margin:14px 0 6px}
 .lucky{background:var(--ink);color:#fff;padding:10px 18px 12px;text-align:left;width:100%;display:flex;align-items:center;justify-content:center;gap:16px}
 .lucky .big{display:block;font-size:34px;margin-bottom:3px}
 .lucky svg{width:54px;flex:none;transition:transform .18s ease-out}.lucky:hover svg,.lucky:active svg{transform:rotate(-14deg) scale(1.08)}
@@ -258,7 +260,7 @@ details .steps{margin-top:14px}
 @media(max-height:620px){.dial{min-width:220px;width:min(100%,calc((var(--vh)*100 - 450px)*1.85))}.ends{font-size:24px}.clock{font-size:76px;margin:0}.taboo{padding-block:14px}.solo .in{padding-top:20px}h1{font-size:44px}.solo.mid .point{width:calc(var(--vh)*34)}.count.now{font-size:calc(var(--vh)*26)}}
 @media(max-height:740px) and (max-width:559px){.parts .tile{min-height:180px}.parts .art{flex-basis:76px;height:76px}.front .mast{padding-block:14px}.lucky{padding-block:6px 9px}}
 @media(max-height:620px) and (max-width:559px){.parts .tile{min-height:150px;padding-top:14px}.parts .art{flex-basis:64px;height:64px;margin-top:4px}.parts .pitch{margin-top:3px}.front .mast{padding-block:14px}.lucky{padding-block:6px 8px}.lucky .big{font-size:29px;margin:0}.lucky svg{width:44px}.lucky{gap:12px;padding-inline:12px}.lucky .big+span{font-size:14px}.hero .art{width:46vw}.solo .duo:not(.small) .fig{width:min(29vw,150px)}.solo .duo:has(.fig:nth-child(4)) .fig{width:20vw!important}}
-@media(max-width:350px){.achttien{font-size:20px;padding:7px 8px 6px}.pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pick button{font-size:15px;line-height:1.25;padding-inline:3px}.dock .in>p{gap:12px}.dock .link{font-size:16px}.tile small{font-size:13px}.pair .go.skip{font-size:21px;padding-inline:8px}}
+@media(max-width:350px){.achttien{font-size:18px;padding:6px 6px 5px;margin-left:4px!important}.geluidknop{width:36px;height:40px;padding:6px 3px;margin:0}.pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pick button{font-size:15px;line-height:1.25;padding-inline:3px}.dock .in>p{gap:12px}.dock .link{font-size:16px}.tile small{font-size:13px}.pair .go.skip{font-size:21px;padding-inline:8px}}
 /* Liggende gsm: alles lager, zodat de hoofdknop altijd in beeld blijft */
 @media(max-height:480px){
  .stage .in{padding-block:14px 12px}

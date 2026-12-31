@@ -229,7 +229,7 @@ ${dock(go('start', 'Nieuwe missies'), link('home', 'Spelers en instellingen'))}`
     mark(v) { const r = S.round, [i, wat] = v.split(':'); r.uit[missieWie(r).id][i] = { wat }; },
     door(v) { const r = S.round, [i, id] = v.split(':'); r.uit[missieWie(r).id][i].door = +id; },
     vorige() { S.round.turn--; },
-    volgende() { const r = S.round; if (r.turn + 1 < r.spelers.length) { r.turn++; return; } delete S.keep.missies; beep(990, 500); S.screen = 'final'; },
+    volgende() { const r = S.round; if (r.turn + 1 < r.spelers.length) { r.turn++; return; } delete S.keep.missies; geluid('winst'); S.screen = 'final'; },
     // Tijdens het onthullen gaat er niets verloren: wat al aangeduid is, blijft bewaard.
     stop() {
       const r = S.round;

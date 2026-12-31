@@ -115,7 +115,7 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
       const r = S.round, ok = r.pick === r.dader;
       if (r.pick === null) return;
       r.archief.push({ zaak: r.zaak, alias: r.alias, ok, by: nameOf(robotTekenaar(r)), lines: r.lines, dader: r.rij[r.dader], tekst: fresh(ok ? ROBOT_GOED : ROBOT_FOUT) });
-      beep(ok ? 880 : 220, 400); S.screen = 'uitslag';
+      geluid(ok ? 'goed' : 'fout'); S.screen = 'uitslag';
     },
     verder() { const r = S.round; if (r.step + 1 < r.total) { r.step++; robotNieuw(r); } else S.screen = 'final'; }
   }

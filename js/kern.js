@@ -7,7 +7,7 @@ const MIN = 2, MAX = 16, KEY = 'imposter-v1';
 let S = {
   v: 2, screen: 'home', game: null,
   players: [1, 2, 3, 4].map(id => ({ id, name: '' })),
-  scores: {}, opt: {}, used: {}, known: {}, keep: {}, part: null, round: null
+  scores: {}, opt: {}, used: {}, known: {}, keep: {}, part: null, round: null, geluid: 'aan'
 };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const game = () => GAMES.find(g => g.id === S.game);
@@ -50,19 +50,7 @@ function fresh(items, key = x => x) {
 const scoreOf = id => S.scores[S.game]?.[id] || 0;
 const addScore = (id, n) => { (S.scores[S.game] ??= {})[id] = scoreOf(id) + n; };
 
-// ---------- Geluid en klok ----------
-let audio;
-// iPhones laten geluid alleen toe als het in een tik begint; daarna mag de klok ook geluid maken.
-const unlock = () => { try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== 'running') audio.resume(); } catch {} };
-document.addEventListener('click', unlock, true);
-function beep(freq = 660, ms = 120) {
-  try {
-    unlock();
-    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-    o.frequency.value = freq; g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + ms / 1000);
-    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000);
-  } catch {}
-}
+// ---------- Klok ----------
 // round.timer = { left: seconden, end: tijdstip of null als de klok stilstaat }
 const clockText = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, 0);
 const clock = () => `<div class="clock" id="clock" role="timer">${clockText(S.round.timer.left)}</div>`;
@@ -72,15 +60,22 @@ const letSleep = () => { wake?.release().catch(() => {}); wake = null; };
 const stayAwake = () => { try { navigator.wakeLock?.request('screen').then(w => { letSleep(); wake = w; if (!S.round?.timer?.end) letSleep(); }, () => {}); } catch {} };
 const runClock = () => { const t = S.round.timer; t.end = Date.now() + t.left * 1000; t.begun = true; stayAwake(); };
 const stopClock = () => { if (S.round?.timer) S.round.timer.end = null; letSleep(); };
+// Het getik van een bom wordt sneller met de tijd die voorbij is. Hoelang er nog rest, verklapt het dus niet.
+function lont(t) {
+  const nu = Date.now();
+  if (!(t.tik > nu - 400)) t.tik = nu;
+  // Telkens tot aan de volgende ronde van de klok, zodat het ritme niet hapert.
+  while (t.tik < nu + 210) { geluid('lont', Math.max(0, t.tik - nu) / 1000); t.brandt = (t.brandt || 0) + 1; t.tik += Math.max(200, 950 - t.brandt * 11); }
+}
 setInterval(() => {
   const t = S.round?.timer;
   if (!t?.end) return;
+  if (t.tick) lont(t);
   const left = Math.max(0, Math.ceil((t.end - Date.now()) / 1000));
   if (left === t.left) return;
   t.left = left;
-  if (t.tick) beep(left % 2 ? 190 : 150, 45); // een bom verklapt niet hoelang nog
-  else if (left > 0 && left <= 5) beep(520, 90);
-  if (!left) { stopClock(); beep(300, 700); document.querySelectorAll('dialog[open]').forEach(d => d.close()); game().timeUp(); return render(); }
+  if (!t.tick && left > 0 && left <= 5) geluid('haast');
+  if (!left) { stopClock(); geluid(t.tick ? 'boem' : 'einde'); document.querySelectorAll('dialog[open]').forEach(d => d.close()); game().timeUp(); return render(); }
   const c = document.getElementById('clock'); if (c) c.textContent = clockText(left);
   save();
 }, 200);
@@ -125,7 +120,7 @@ const tile = (g, wide) => `<li${wide ? ' class="wide"' : ''}><button class="tile
 
 let left = 3, timer;
 const VIEW = {
-  home: () => `<div class="home front"><header class="mast"><div class="in"><p class="achttien" role="img" aria-label="Voor volwassenen, vanaf 18 jaar">18+</p><h1 tabindex="-1">Wat doen we vanavond?</h1></div></header>
+  home: () => `<div class="home front"><header class="mast"><div class="in"><p class="achttien" role="img" aria-label="Voor volwassenen, vanaf 18 jaar">18+</p><button class="geluidknop" data-a="geluid" aria-label="Geluid: ${S.geluid === 'uit' ? 'uit' : 'aan'}">${luidspreker()}</button><h1 tabindex="-1">Wat doen we vanavond?</h1></div></header>
 <ul class="parts">${PARTS.map(p => `<li><button class="tile" data-look="${p.id}" data-a="part" data-v="${p.id}">${poster(p.id)}<span><span class="big" style="--n:10">${p.name}</span><span class="pitch">${p.line}</span></span></button></li>`).join('')}</ul>${GAMES.map(g => [g, g.banner?.()]).filter(([, b]) => b).map(([g, [t, s]]) => `<button class="loopt" data-look="${g.id}" data-a="open" data-v="${g.id}"><span class="big">${t}</span><span>${s}</span></button>`).join('')}
 <button class="lucky" data-a="lucky"><svg viewBox="96 74 100 116" aria-hidden="true">${ART.steen}</svg><span><span class="big">Kies voor ons</span><span>De app pikt er iets uit${S.players.some(p => p.name.trim()) ? ` voor ${S.players.length} spelers` : ''}</span></span></button></div>`,
 
@@ -154,7 +149,7 @@ ${dock(go('counted', 'Vingers geteld'), link('recount', 'Opnieuw aftellen'))}`
 };
 function tick() {
   if (S.screen !== 'count') return;
-  if (--left) { timer = setTimeout(tick, 1000); beep(); } else { S.screen = 'now'; beep(990, 500); }
+  if (--left) { timer = setTimeout(tick, 1000); geluid('tel'); } else { S.screen = 'now'; geluid('start'); }
   render();
 }
 
@@ -204,12 +199,13 @@ const DO = {
     document.getElementById('rules-in').innerHTML = `<h2>${game().name}: ${how(game()).toLowerCase()}</h2>${steps(game())}`;
     const d = document.getElementById('rules'); d.showModal(); pas(); d.scrollTop = 0;
   },
+  geluid() { toonGeluid(); },
   stop() {
     if (app.querySelector('[data-a="home"]')) return leave(); // een eindscherm: er is niets meer te verliezen
     ask('Wil je stoppen?', 'Wat nu bezig is, vervalt.', 'Stoppen', () => { leave(); render(); });
   },
   home: leave,
-  count() { clearTimeout(timer); left = 3; S.screen = 'count'; beep(); timer = setTimeout(tick, 1000); },
+  count() { clearTimeout(timer); left = 3; S.screen = 'count'; geluid('tel'); timer = setTimeout(tick, 1000); },
   recount() { S.screen = game().pointScreen; },
   counted() { S.round.accused = []; S.screen = game().accuseScreen; },
   run() { runClock(); lock(400); }, // op dezelfde plek verschijnt een andere knop

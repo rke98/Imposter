@@ -45,7 +45,7 @@ GAMES.push({
   options: () => choice('Tot hoeveel punten?', 'tot', [[3], [5], [7], [10]])
     + choice('Welke opdrachten?', 'soort', [['alles', 'Alles'], ['noem', 'Alleen opnoemen'], ['actie', 'Alleen doen']], 'Zitten jullie op café, kies dan alleen opnoemen. Bij “doen” gebruik je spullen uit huis.'),
   start() { S.round = { step: 0, teams: vTeams(), pts: [0, 0], q: durfKies() }; S.screen = 'teams'; },
-  timeUp() { S.round.ok = durfSec(); S.screen = 'check'; if (durfSec()) beep(990, 600); },
+  timeUp() { S.round.ok = durfSec(); S.screen = 'check'; if (durfSec()) geluid('goed', .8); },
   views: {
     teams: teamsView,
     bod() {
@@ -75,9 +75,9 @@ ${sec ? dock(go('mis', 'Mislukt!'), link('pause', 'Pauze')) : dock(go('tel', 'Te
     wie(v) { S.round.q.team = +v; },
     bod(v) { const q = S.round.q, stap = durfSec() && q.bod + +v >= 5 ? 5 : 1; q.bod = Math.min(180, Math.max(1, q.bod + v * stap)); },
     klok() { const r = S.round; r.n = 0; r.timer = { left: durfSec() ? r.q.bod : DURF[r.q.soort][0], end: null }; runClock(); S.screen = 'play'; },
-    tel() { const r = S.round; r.n++; beep(880, 70); if (r.n >= r.q.bod) { stopClock(); r.ok = true; beep(1320, 500); S.screen = 'check'; } },
+    tel() { const r = S.round; r.n++; if (r.n >= r.q.bod) { stopClock(); r.ok = true; geluid('winst'); S.screen = 'check'; } else geluid('klik'); },
     terug() { S.round.n--; },
-    mis() { stopClock(); S.round.ok = false; beep(200, 500); S.screen = 'check'; },
+    mis() { stopClock(); S.round.ok = false; geluid('fout'); S.screen = 'check'; },
     draai() { S.round.ok = !S.round.ok; },
     next() {
       const r = S.round;

@@ -364,7 +364,7 @@ ${dock(go('geheimen', r.page + 1 < n ? 'Wie nog?' : 'Toon de moordenaar'))}`;
       const r = S.round;
       if ((r.page + 1) * 2 < r.slot.length) { r.page++; r.step++; return; }
       const k = S.keep.moord ??= { groep: 0, dader: 0 }; k[r.accused[0] === r.dader ? 'groep' : 'dader']++;
-      beep(300, 500); moordGa('ontmasker');
+      geluid('onheil'); moordGa('ontmasker');
     },
     verhaal() { S.round.page = 0; moordGa('verhaal'); },
     verhaal2() { S.round.page = 1; S.round.step++; },

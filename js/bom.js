@@ -2,7 +2,7 @@ GAMES.push({
   id: 'bom', group: 'klok', name: 'Tikkende bom', min: 3, time: '10 minuten',
   pitch: 'Noem iets dat past en geef de gsm door voor hij ontploft.',
   steps: [
-    ['Lees de opdracht', 'Bijvoorbeeld “Iets in een koelkast”. Zet het geluid van de gsm aan. Wie hem vasthoudt, steekt de lont aan en begint.'],
+    ['Lees de opdracht', 'Bijvoorbeeld “Iets in een koelkast”. Zet het geluid van de gsm luid genoeg. Wie hem vasthoudt, steekt de lont aan en begint.'],
     ['Noem en geef door', 'Zeg hardop iets dat past en geef de gsm dan pas aan je linkerbuur. Wat al gezegd is, telt niet meer. Twijfelt de groep aan een antwoord? Dan moet je iets anders zeggen.'],
     ['Boem!', 'Niemand weet wanneer de bom ontploft. Wie de gsm dan vasthoudt, krijgt de bom.'],
     ['Volgende ronde', 'Tik aan wie de bom kreeg. Die speler begint de volgende ronde.']
@@ -10,9 +10,10 @@ GAMES.push({
   points: 'Elke ontploffing is een strafpunt. Wie op het einde de minste bommen heeft, wint.',
   defaults: { n: 8, fuse: 'normaal' },
   options: () => choice('Hoeveel rondes?', 'n', [[5], [8], [12]])
-    + choice('Hoelang brandt de lont?', 'fuse', [['kort', 'Kort: 10 tot 30 seconden'], ['normaal', 'Normaal: 20 tot 60 seconden']]),
+    + choice('Hoelang brandt de lont?', 'fuse', [['kort', 'Kort: 10 tot 30 seconden'], ['normaal', 'Normaal: 20 tot 60 seconden']])
+    + `<section><h2>Hoor je de bom?</h2><p>Zonder geluid is er geen spanning.</p>${link('geluid', 'Test het geluid')}</section>`,
   start() { S.round = { step: 0, total: opt().n, q: fresh(BOMB), accused: [], hits: [], first: S.players[rnd(S.players.length)].id }; S.screen = 'question'; },
-  timeUp() { S.screen = 'boom'; beep(90, 1200); beep(55, 1500); try { navigator.vibrate?.([400, 80, 600]); } catch {} },
+  timeUp() { S.screen = 'boom'; try { navigator.vibrate?.([400, 80, 600]); } catch {} },
   prop: () => poster('boem'),
   views: {
     question() {

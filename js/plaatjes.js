@@ -24,6 +24,14 @@ const ART = {
     + shape('M34 66Q46 44 66 38M22 48Q38 24 62 18', 'none', 'stroke="#15110e" stroke-width="8" stroke-linecap="round"'),
   eenwoord: shape('M20 10 128 4 140 66 96 74 104 100 70 76 26 80z', '#ff5fa8') + shape('M34 26 116 21 117 31 35 36zM38 48 98 44 99 54 39 58z', K) + shape('M58 78 192 68 196 160 120 164 88 200 90 166 62 164z', K) + shape('M66 86 184 78 187 151 116 155 98 176 99 156 70 156z', '#fff') + '<text x="127" y="140" text-anchor="middle" transform="rotate(-4 127 120)" font-family="Londrina Solid,Impact,sans-serif" font-weight="900" font-size="66" fill="#15110e">één!</text>'
 };
+// Een hoofd met een gsm op het voorhoofd
+ART.kop = shape('M58 196 62 172 88 176 92 150 128 148 130 174 158 170 172 196z', '#e3122c') + shape('M88 148 130 146 128 178 108 190 90 178z', '#e08a3c')
+  + shape('M54 74 146 66 158 116 138 154 104 172 74 160 56 120z', '#ffb457') + shape('M118 68 146 66 158 116 138 154 104 172Q136 124 118 68z', '#e08a3c')
+  + '<circle cx="84" cy="112" r="13" fill="#fff"/><circle cx="126" cy="109" r="13" fill="#fff"/><circle cx="86" cy="104" r="6" fill="#15110e"/><circle cx="125" cy="101" r="6" fill="#15110e"/>'
+  + shape('M84 136 130 132Q128 156 106 158 90 156 84 136z', K) + shape('M90 137 124 134 123 141 92 144z', '#fff')
+  + shape('M14 34 182 16 189 76 20 95z', K) + shape('M31 41 171 26 176 69 36 85z', '#ffd21f')
+  + shape('M93 66 104 65 105 76 94 77zM90 47C92 34 114 32 115 45 115 53 105 54 104 62L94 63C94 53 104 51 104 46 103 42 99 44 99 49z', K)
+  + shape('M2 58 24 50 30 62 26 84 8 88z', '#ffb457') + shape('M176 40 198 34 202 62 184 72 176 60z', '#e08a3c');
 // De vier afdelingen van het hoofdscherm
 ART.steen = shape('M100 96 150 78 192 104 188 162 140 186 98 158z', K) + shape('M107 101 149 86 184 107 142 124z', '#ffd21f') + shape('M104 108 138 130 138 177 104 154z', '#e0ae00') + shape('M145 130 186 113 182 158 145 177z', '#fff') + '<ellipse cx="146" cy="105" rx="9" ry="5" fill="#15110e"/><g fill="#15110e"><circle cx="112" cy="124" r="5"/><circle cx="130" cy="158" r="5"/><circle cx="121" cy="141" r="5"/><circle cx="155" cy="138" r="5"/><circle cx="174" cy="131" r="5"/><circle cx="154" cy="162" r="5"/><circle cx="173" cy="153" r="5"/></g>';
 ART.spel = shape('M22 64 92 40 124 132 54 156z', K, 'transform="translate(5 6)"') + shape('M22 64 92 40 124 132 54 156z', '#fff') + shape('M71 80C74 66 92 68 91 82 90 96 80 104 79 116 70 108 54 106 52 92 51 78 66 72 71 80z', '#e3122c') + shape('M32 66 42 62 45 72 35 75zM103 124 113 120 116 130 106 133z', '#e3122c') + ART.steen;

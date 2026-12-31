@@ -11,6 +11,7 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 | De spion | vanaf 3 | Iedereen kent de locatie, behalve de spion. Vragen stellen tegen de klok. |
 | De valse kunstenaar | vanaf 3 | Samen tekenen op de gsm, elk één lijn. Eén speler kent het woord niet. |
 | Weerwolven | vanaf 5 | De app is de spelleider. 's Nachts gaat de gsm rond, overdag zoekt het dorp de wolven. |
+| Kop op! | vanaf 2 | Gsm op je voorhoofd: raad wat de anderen omschrijven of uitbeelden. Kantelen is juist of overslaan. |
 | Verboden woord | vanaf 4 | Twee teams leggen woorden uit zonder de verboden woorden te zeggen. |
 | Hoedjesspel | vanaf 4 | Twee teams raden drie rondes lang dezelfde woorden: omschrijven, één woord, uitbeelden. |
 | Tikkende bom | vanaf 3 | Noem iets dat past en geef de gsm door voor hij ontploft. |
@@ -62,6 +63,7 @@ Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en s
 - `js/plaatjes.js`: de prent van elk spel en de gezichten van de spelers.
 - `js/geheim.js`: de motor voor spellen met een geheime rol. Imposter, Undercover, De spion en De valse kunstenaar gebruiken die.
 - `js/teken.js`: het tekenblad van Van kwaad tot erger, De robotfoto en Het gedrocht.
+- `js/koppen.js`: de stapels met kaartjes van Kop op!. `js/kop.js`: het spel, met de kantelsensor.
 - `js/teams.js`: gedeeld door de spellen met twee teams (Verboden woord, Hoedjesspel en Durf te bieden).
 - `js/<spel>.js`: één bestand per onderdeel. De nieuwere bevatten ook hun eigen teksten en prent.
 - `js/moordzaken.js`: de verhalen van het Moordmysterie.

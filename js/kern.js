@@ -260,8 +260,8 @@ function pas() {
     for (const [e, px] of krap) e.style.fontSize = px + 'px';
   }
   for (const { e } of vak) e.style.overflowWrap = '';
-  for (const e of app.querySelectorAll('.card')) {
-    const vel = e.firstElementChild, h = e.querySelector('h1'), vol = () => vel.scrollHeight > vel.clientHeight + 1;
+  for (const e of app.querySelectorAll('.card,.kop-vak')) {
+    const vel = e.querySelector('.kop-midden') || e.firstElementChild, h = e.querySelector('h1'), vol = () => vel.scrollHeight > vel.clientHeight + 1;
     e.classList.remove('ruim');
     let px = parseFloat(getComputedStyle(h).fontSize);
     while (vol() && px > 26) h.style.fontSize = (px = Math.max(26, px * .94)) + 'px';

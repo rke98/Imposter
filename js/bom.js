@@ -2,18 +2,17 @@ GAMES.push({
   id: 'bom', group: 'klok', name: 'Tikkende bom', min: 3, time: '10 minuten',
   pitch: 'Noem iets dat past en geef de gsm door voor hij ontploft.',
   steps: [
-    ['Lees de opdracht', 'Bijvoorbeeld “Iets in een koelkast”. Zet het geluid van de gsm luid genoeg. Wie hem vasthoudt, steekt de lont aan en begint.'],
-    ['Noem en geef door', 'Zeg hardop iets dat past en geef de gsm dan pas aan je linkerbuur. Wat al gezegd is, telt niet meer. Twijfelt de groep aan een antwoord? Dan moet je iets anders zeggen.'],
-    ['Boem!', 'Niemand weet wanneer de bom ontploft. Wie de gsm dan vasthoudt, krijgt de bom.'],
+    ['Lees de opdracht', 'Bijvoorbeeld “Iets in een koelkast”. Wie de gsm krijgt, steekt de lont aan en begint.'],
+    ['Noem en geef door', 'Zeg iets dat past en geef de gsm dan pas aan je linkerbuur, met het scherm naar boven zodat iedereen de bom ziet. Wat al gezegd is, telt niet meer. Twijfelt de groep aan een antwoord? Dan moet je iets anders zeggen.'],
+    ['Boem!', 'Hoe langer de lont brandt, hoe sneller de bom klopt en hoe roder het scherm. Wanneer hij ontploft, weet niemand. Wie de gsm dan vasthoudt, krijgt de bom.'],
     ['Volgende ronde', 'Tik aan wie de bom kreeg. Die speler begint de volgende ronde.']
   ],
   points: 'Elke ontploffing is een strafpunt. Wie op het einde de minste bommen heeft, wint.',
   defaults: { n: 8, fuse: 'normaal' },
   options: () => choice('Hoeveel rondes?', 'n', [[5], [8], [12]])
-    + choice('Hoelang brandt de lont?', 'fuse', [['kort', 'Kort: 10 tot 30 seconden'], ['normaal', 'Normaal: 20 tot 60 seconden']])
-    + `<section><h2>Hoor je de bom?</h2><p>Zonder geluid is er geen spanning.</p>${link('geluid', 'Test het geluid')}</section>`,
+    + choice('Hoelang brandt de lont?', 'fuse', [['kort', 'Kort: 10 tot 30 seconden'], ['normaal', 'Normaal: 20 tot 60 seconden']]),
   start() { S.round = { step: 0, total: opt().n, q: fresh(BOMB), accused: [], hits: [], first: S.players[rnd(S.players.length)].id }; S.screen = 'question'; },
-  timeUp() { S.screen = 'boom'; try { navigator.vibrate?.([400, 80, 600]); } catch {} },
+  timeUp() { S.screen = 'boom'; },
   prop: () => poster('boem'),
   views: {
     question() {
@@ -22,7 +21,7 @@ GAMES.push({
 ${dock(go('light', 'Steek de lont aan'), link('swap', 'Andere opdracht') + LEAVE)}`;
     },
     // Pauze staat bovenaan: onderaan zou je erop tikken bij het doorgeven.
-    play: () => S.round.timer.end ? `<div class="stage solo mid"><p class="corner">${link('pause', 'Pauze')}</p><div class="in"><h1 class="question" style="--n:${longest(S.round.q)}" tabindex="-1">${esc(S.round.q)}</h1>${poster('bom', 'fig bomb')}<p class="role">Zeg iets en geef door!</p></div></div>` : pauseView(),
+    play: () => S.round.timer.end ? `<div class="stage solo mid lont"><i class="hitte" style="opacity:${hitte(S.round.timer)}"></i><p class="corner">${link('pause', 'Pauze')}</p><div class="in"><h1 class="question" style="--n:${longest(S.round.q)}" tabindex="-1">${esc(S.round.q)}</h1>${poster('bom', 'fig bomb')}<p class="role">Zeg iets en geef door!</p></div></div>` : pauseView(),
     boom() {
       const r = S.round, n = r.accused.length;
       return `<div class="stage" style="flex:1"><div class="in"><h1 class="question" tabindex="-1">Boem!</h1><p>Wie had de gsm vast?</p>${pickList(S.players, r.accused)}</div></div>

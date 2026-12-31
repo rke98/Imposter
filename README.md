@@ -64,7 +64,7 @@ Zet de pagina op het beginscherm van je gsm en ze opent als een app. Na één ke
 - `pas()` in `js/kern.js`: laat tekst krimpen tot elk woord en elk kaartje past, ook met lange namen of grotere tekst op de gsm.
 - `js/woorden.js`: alle woorden, woordparen, locaties, kaartjes en vragen. Hier pas je de inhoud aan.
 - `js/kern.js`: gedeelde schermen (hoofdscherm, afdelingen, uitleg en spelers, aftellen), scores en klok.
-- `js/geluid.js`: alle geluiden, door de app zelf gemaakt en afgestemd op de kleine luidspreker van een gsm, plus het venster met de geluidsinstelling. Gebruik `geluid('goed')`; de namen staan in `KLANK`.
+- De app maakt geen geluid. `sein('goed')` in `js/kern.js` toont een kleur over het hele scherm en laat een Android-toestel trillen; de namen staan in `SEIN`.
 - `js/plaatjes.js`: de prent van elk spel en de gezichten van de spelers.
 - `js/geheim.js`: de motor voor spellen met een geheime rol. Imposter, Undercover, De spion en De valse kunstenaar gebruiken die.
 - `js/teken.js`: het tekenblad van Van kwaad tot erger, De robotfoto en Het gedrocht.

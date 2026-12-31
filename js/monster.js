@@ -147,7 +147,7 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
       r.turn = 0; S.screen = 'show';
       monsterBewaar(r.monsters);
     },
-    unfold() { const r = S.round; r.open++; lock(500); geluid(['tel', 'goed'][r.open - 1] || 'winst'); },
+    unfold() { const r = S.round; r.open++; lock(500); },
     rename() { const r = S.round, m = r.monsters[r.step], old = m.name; r.open = 4; m.name = monsterNaam(r); const k = S.keep.monster?.find(o => o.name === old); if (k) k.name = m.name; },
     dossier() { const r = S.round, m = r.monsters[r.step]; m.blad ||= monsterBlad(m); S.screen = 'blad'; },
     terug() { S.round.open = 4; S.screen = 'show'; },

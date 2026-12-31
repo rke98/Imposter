@@ -277,8 +277,8 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
   actions: {
     swap() { opdDeal(S.round); S.round.turn++; },
     play() { S.round.timer = { left: Math.abs(S.round.sec), end: null }; runClock(); S.screen = 'play'; },
-    ok() { stopClock(); geluid('goed'); this.log(true); },
-    fail() { stopClock(); geluid('fout'); this.other(); S.screen = 'failed'; },
+    ok() { stopClock(); sein('goed'); this.log(true); },
+    fail() { stopClock(); this.other(); S.screen = 'failed'; },
     other() {
       const r = S.round, all = OPD_STRAF[r.ids.length || 'g'].filter(s => s !== r.penalty);
       r.penalty = fresh(all); r.turn++;
@@ -295,7 +295,7 @@ ${dock(go('start', 'Nog een keer'), link('home', 'Spelers en instellingen'))}`;
       const share = r.log.filter(l => l.ok).length / r.total;
       r.level = share === 1 ? 4 : share >= .8 ? 3 : share > .5 ? 2 : share >= .3 ? 1 : 0;
       r.name = OPD_TITEL[r.level][rnd(3)];
-      geluid('winst', .35); S.screen = 'final';
+      S.screen = 'final';
     }
   }
 });

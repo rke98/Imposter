@@ -168,12 +168,12 @@ ${dock(go('volgende', last ? 'Naar de einduitslag' : 'Volgende zaak'), last ? ''
     klaar() { const r = S.round; if (r.turn + 1 < r.orde.length) { r.turn++; S.screen = 'geef'; } else { r.fase = 0; rechtGa('zitting'); } },
     praat() { const r = S.round; r.timer ??= { left: rechtKlok(r), end: null }; runClock(); lock(500); },
     pause() { stopClock(); lock(300); },
-    bezwaar() { const r = S.round; stopClock(); r.gebruikt = true; r.bezwaar = RECHT_BEZWAAR.indexOf(fresh(RECHT_BEZWAAR, b => b[1])); geluid('hamer'); S.screen = 'bezwaar'; },
+    bezwaar() { const r = S.round; stopClock(); r.gebruikt = true; r.bezwaar = RECHT_BEZWAAR.indexOf(fresh(RECHT_BEZWAAR, b => b[1])); S.screen = 'bezwaar'; },
     hervat() { S.screen = 'zitting'; if (S.round.timer) runClock(); },
     verder() {
       const r = S.round;
       stopClock(); r.timer = null; r.om = false; r.gebruikt = false;
-      if (r.fase + 1 < rechtFasen(r).length) { r.fase++; rechtGa('zitting'); if (rechtFase(r)[0] === 'bewijs') geluid('onheil'); } else rechtGa('stem');
+      if (r.fase + 1 < rechtFasen(r).length) { r.fase++; rechtGa('zitting'); } else rechtGa('stem');
     },
     terugzit() { S.round.om = false; rechtGa('zitting'); },
     pick(v) { const r = S.round, id = +v; r.tegen = r.tegen.includes(id) ? r.tegen.filter(x => x !== id) : [...r.tegen, id]; r.beslist = null; },
@@ -183,7 +183,7 @@ ${dock(go('volgende', last ? 'Naar de einduitslag' : 'Volgende zaak'), last ? ''
       if ((st.length === 1 || u.gelijk) && r.beslist === null) return;
       if (st.length === 1) r.tegen = r.beslist ? [...st] : [];
       r.vonnis = st.length === 1 ? r.beslist : u.schuldig;
-      rechtStraffen(r); geluid('hamer'); geluid(r.vonnis ? 'fout' : 'goed', .6); rechtGa('vonnis');
+      rechtStraffen(r); rechtGa('vonnis');
     },
     straf(v) { S.round.straf = +v; },
     andere() { rechtStraffen(S.round); },

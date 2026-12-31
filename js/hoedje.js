@@ -75,9 +75,9 @@ ${dock(go('next', 'Verder'), LEAVE)}`;
     res(v) {
       const r = S.round, w = r.hat.shift();
       lock(350);
-      if (v === 'skip') { r.hat.push(w); return geluid('verder'); }
+      if (v === 'skip') { r.hat.push(w); return; }
       r.done.push({ word: w, ok: true });
-      geluid('goed');
+      sein('goed');
       if (!r.hat.length) { stopClock(); S.screen = 'check'; }
     },
     fix(v) { const c = S.round.done[v]; c.ok = !c.ok; },

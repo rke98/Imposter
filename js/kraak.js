@@ -247,16 +247,16 @@ ${dock(go('start', r.gelukt ? 'Nog een kraak' : 'Opnieuw proberen'), link('home'
       const r = S.round;
       if (uit === true) return this.gelukt();
       r.melding = '';
-      if (!uit) return geluid('klik');
+      if (!uit) return;
       r.alarm++; r.melding = `Alarm! ${uit} Dat kost ${KRAAK_FOUT} seconden.`;
-      kraakKost(KRAAK_FOUT); lock(500); geluid('fout'); try { navigator.vibrate?.(300); } catch {}
+      kraakKost(KRAAK_FOUT); lock(500); sein('fout');
     },
     zet(v) { this.na(kraakSoort().zet(kraakSlot(), v)); },
     probeer() { this.na(kraakSoort().probeer(kraakSlot())); },
     gelukt() {
       const r = S.round;
       stopClock(); r.open++;
-      if (r.step + 1 < r.sloten.length) { geluid('goed'); S.screen = 'open'; } else { geluid('winst'); r.gelukt = true; S.screen = 'final'; }
+      if (r.step + 1 < r.sloten.length) { sein('goed'); S.screen = 'open'; } else { r.gelukt = true; S.screen = 'final'; }
     },
     verder() {
       const r = S.round, was = r.rondes.find(l => l.includes(r.step));

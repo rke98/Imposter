@@ -186,7 +186,7 @@ ${dock(go('start', 'Nog een ronde'), link('home', 'Spelers en instellingen'))}`;
       const r = S.round;
       r.log.push({ t: r.q.t, wie: r.wie });
       if (++r.step < r.total) return raadselNieuw(r);
-      geluid('winst'); S.screen = 'final';
+      S.screen = 'final';
     }
   }
 });

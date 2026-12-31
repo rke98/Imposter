@@ -43,7 +43,7 @@ function kopKlaar(ok) {
   const r = S.round;
   r.done.push({ woord: r.woord, ok }); r.flits = ok ? 'goed' : 'weg';
   KOP.tot = performance.now() + 450;
-  geluid(ok ? 'goed' : 'verder');
+  tril(ok ? 60 : [30, 60, 30]); // zo merkt ook de rader dat het kantelen telt
   if (!KOP.meet || opt().tik) setTimeout(() => { if (S.round === r && r.flits && r.timer?.end) kopVerder(); }, 500);
 }
 function kopVerder() { S.round.flits = null; kopKaart(S.round); render(); }
@@ -51,12 +51,12 @@ function kopTel() {
   const beurt = ++KOP.tel;
   KOP.meet = KOP.los = false;
   addEventListener('deviceorientation', kopKantel);
-  S.round.tel = 5; S.screen = 'aftel'; geluid('tel');
+  S.round.tel = 5; S.screen = 'aftel'; tril(30);
   const tik = () => {
     if (beurt !== KOP.tel || S.screen !== 'aftel') return;
     const r = S.round;
-    if (--r.tel) { geluid('tel'); setTimeout(tik, 1000); }
-    else { geluid('start'); kopKaart(r); r.done = []; r.flits = null; r.timer = { left: opt().seconds, end: null }; runClock(); S.screen = 'play'; }
+    if (--r.tel) { tril(30); setTimeout(tik, 1000); }
+    else { tril(200); kopKaart(r); r.done = []; r.flits = null; r.timer = { left: opt().seconds, end: null }; runClock(); S.screen = 'play'; }
     render();
   };
   setTimeout(tik, 1000);
@@ -70,7 +70,7 @@ GAMES.push({
     ['Kies een stapel', 'Wie raadt, kiest zelf waar het over gaat: beesten, moordwapens, foute films of erger.'],
     ['Gsm tegen je voorhoofd', 'Hou de gsm dwars, met het scherm naar de anderen. Na vijf tellen verschijnt het eerste woord.'],
     ['Raad erop los', 'De anderen omschrijven het woord of beelden het uit. Bij de instellingen kies je hoe.'],
-    ['Kantel', 'Juist? Kantel het scherm naar de grond. Geen idee? Kantel het naar het plafond. Hou de gsm daarna weer recht, dan komt het volgende woord. Een iPhone vraagt één keer of de app beweging mag meten: kies “Sta toe”.']
+    ['Kantel', 'Juist? Kantel het scherm naar de grond. Geen idee? Kantel het naar het plafond. Hou de gsm daarna weer recht, dan komt het volgende woord. Is de tijd om, dan staat er groot “Tijd!” en roept de groep “stop”. Een iPhone vraagt één keer of de app beweging mag meten: kies “Sta toe”.']
   ],
   points: 'Elk geraden woord is 1 punt. Overslaan kost niets, behalve tijd en aanzien.',
   defaults: { hoe: 'zeg', seconds: 60, rondes: 1, tik: false },

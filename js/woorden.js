@@ -68,7 +68,35 @@ sekte:leider,geloof,groep,volgen|bodybuilder:spieren,gewichten,fitness,sterk|bot
 gijzeling:losgeld,bank,politie,wapen|guillotine:hoofd,Frankrijk,revolutie,vallen|horoscoop:sterren,teken,toekomst,maagd|huurmoordenaar:geld,schieten,opdracht,dood|invalidenparking:blauw,auto,plaats,kaart|kerkhof:graf,dood,bloemen,begraven|lijkwagen:zwart,dood,kist,auto|loterij:winnen,nummers,miljoen,geluk
 narcist:zelf,ego,spiegel,mooi|nonkel:familie,broer,tante,feest|pokerface:gezicht,kaarten,emotie,bluf|puberteit:hormonen,puistjes,tiener,stem|rode loper:sterren,film,Hollywood,foto|ruzie:schreeuwen,kwaad,discussie,koppel|scheet:stinken,lucht,geluid,wc|slaapwandelen:nacht,bed,droom,onbewust
 snurken:slapen,geluid,neus,partner|spijt:sorry,fout,achteraf,gevoel|sprinkhaan:groen,insect,plaag,poten|tepel:borst,melk,bh,lichaam|vasectomie:man,kinderen,knippen,dokter|voodoo:pop,naald,vloek,Haïti|waarzegster:toekomst,bol,kaarten,hand|wc-papier:rol,billen,vegen,wit
-zelfbruiner:oranje,zon,huid,crème|zombie:levend,dood,hersenen,traag`
+zelfbruiner:oranje,zon,huid,crème|zombie:levend,dood,hersenen,traag
+adoptie:kind,ouders,papieren,gezin|affaire:geheim,minnaar,hotel,bedriegen|airbag:auto,botsing,ballon,stuur|alarm:sirene,inbreker,lawaai,code|ambulance:ziekenwagen,sirene,spoed,ongeval
+anesthesist:verdoven,slapen,operatie,dokter|antiek:oud,meubel,veiling,waarde|aphrodisiacum:oesters,lust,opwinden,seks|archeoloog:graven,oud,botten,museum|asbak:sigaret,roken,peuk,tafel
+autopsie:lijk,snijden,dokter,doodsoorzaak|babysit:kinderen,avond,ouders,oppassen|badjas:douche,hotel,aantrekken,zacht|balkon:buiten,appartement,verdieping,roken|bankoverval:geld,masker,kluis,wapen
+bekentenis:toegeven,schuldig,politie,waarheid|bh:borsten,sluiting,ondergoed,cup|biecht:priester,zonde,kerk,vergeven|bierbuik:drinken,dik,man,pint|blinddoek:ogen,zien,donker,binden
+bloedgroep:positief,donor,letter,transfusie|bommelding:ontruimen,telefoon,dreigen,ontploffen|bordeel:betalen,rode,hoer,seks|burn-out:werk,moe,stress,thuis|buurman:naast,wonen,heg,lawaai
+cameltoe:broek,strak,vrouw,zichtbaar|carnaval:verkleden,stoet,Aalst,masker|catwalk:model,mode,lopen,show|chirurg:snijden,operatie,ziekenhuis,mes|commune:samen,wonen,hippies,delen
+complottheorie:geheim,geloven,regering,plat|cryptomunt:bitcoin,digitaal,geld,koers|decolleté:borsten,diep,jurk,kijken|diploma:school,papier,studeren,geslaagd|doodskist:begraven,hout,lijk,deksel
+douche:water,wassen,nat,zeep|drugshond:snuffelen,politie,neus,luchthaven|duel:twee,pistool,vechten,eer|ego:groot,ik,zelf,trots|eiland:zee,water,palmboom,onbewoond
+erectie:stijf,penis,man,pil|escort:betalen,gezelschap,hotel,seks|euthanasie:sterven,dokter,keuze,lijden|exorcist:duivel,priester,uitdrijven,film|fetisj:voeten,leer,opwinden,raar
+flatulentie:scheet,wind,stinken,buik|flitspaal:snelheid,foto,boete,auto|fooi:ober,restaurant,geld,extra|gebit:tanden,mond,vals,glas|geheugenverlies:vergeten,hoofd,herinneren,ongeluk
+gemeentehuis:trouwen,burgemeester,paspoort,loket|gerechtsdokter:lijk,dood,onderzoeken,misdaad|geweten:slecht,goed,schuldgevoel,stem|gifbeker:Socrates,drinken,dood,vergif|glijmiddel:nat,seks,tube,glad
+gluurder:kijken,raam,verrekijker,stiekem|god:hemel,geloof,bidden,kerk|grafsteen:naam,dood,marmer,kerkhof|hallucinatie:zien,echt,paddenstoel,drugs|hamster:wiel,wangen,kooi,knaagdier
+hernia:rug,pijn,tillen,schijf|hersenspoeling:sekte,geloven,hoofd,manipuleren|hondendrol:trappen,schoen,stoep,zakje|huisarrest:enkelband,binnen,straf,buitenkomen|hypnose:slapen,slinger,ogen,trance
+inbreker:stelen,nacht,raam,bivakmuts|incontinentie:plassen,luier,oud,ophouden|jackpot:winnen,casino,geld,gokkast|karma:terugkrijgen,goed,slecht,boeddhisme|klokkenluider:geheim,bedrijf,onthullen,lekken
+kogelvrij:vest,schieten,wapen,beschermen|koorddanser:evenwicht,circus,hoog,touw|leugendetector:waarheid,test,politie,liegen|libido:zin,seks,hormonen,drang|lijfwacht:beschermen,ster,groot,zonnebril
+losgeld:ontvoeren,betalen,koffer,eisen|maagzuur:branden,eten,pil,slokdarm|maîtresse:geheim,vrouw,getrouwd,koning|masochist:pijn,graag,zweep,genieten|massage:rug,olie,handen,ontspannen
+menopauze:vrouw,opvliegers,leeftijd,hormonen|menstruatie:bloed,maand,tampon,vrouw|moestuin:groenten,planten,aarde,tomaten|motief:reden,moord,waarom,dader|mummie:Egypte,doeken,piramide,dood
+naaktstrand:kleren,bloot,zee,zonnen|naturist:bloot,kleren,camping,natuur|nachtmerrie:dromen,slapen,wakker,eng|notaris:huis,handtekening,akte,kopen|ontgroening:student,vernederen,club,drinken
+ontvoering:losgeld,kind,busje,verdwijnen|orgasme:hoogtepunt,klaarkomen,seks,kreunen|orgie:groep,seks,Romeinen,samen|paaldanseres:strippen,club,draaien,stang|paparazzi:foto,bekend,achtervolgen,roddelblad
+pedicure:voeten,nagels,eelt,verzorgen|piercing:gaatje,ring,naald,navel|pincode:cijfers,kaart,bank,vier|placebo:nep,pil,werken,medicijn|poetsvrouw:schoonmaken,dweil,huis,stofzuiger
+polygamie:meerdere,trouwen,vrouwen,man|preek:priester,kerk,lang,luisteren|quarantaine:ziek,binnen,besmet,dagen|rechter:hamer,vonnis,toga,schuldig|regisseur:film,acteurs,stoel,actie
+reïncarnatie:leven,terugkomen,dood,dier|rolstoel:zitten,wielen,duwen,verlamd|rouwkrans:bloemen,begrafenis,lint,rond|seriemoordenaar:doden,slachtoffers,meerdere,dader|skelet:botten,schedel,lichaam,binnenkant
+slaappil:nacht,wakker,innemen,medicijn|smeergeld:omkopen,politicus,betalen,corrupt|spermabank:donor,potje,zwanger,invriezen|spiekbriefje:examen,school,stiekem,antwoorden|spookrijder:snelweg,verkeerd,richting,auto
+stalker:achtervolgen,volgen,geobsedeerd,ex|stamboom:familie,voorouders,takken,opa|standbeeld:brons,plein,stil,duiven|swingers:koppels,ruilen,seks,club|taxidermist:opzetten,dieren,dood,vullen
+toyboy:jong,oudere,vrouw,minnaar|valscherm:springen,vliegtuig,lucht,zweven|verjaring:misdaad,tijd,straf,jaren|vibrator:trillen,batterij,vrouw,seksspeeltje|viagra:blauw,pil,man,stijf
+vingerafdruk:politie,spoor,hand,uniek|vluchtmisdrijf:auto,ongeval,doorrijden,dader|voyeur:kijken,gluren,stiekem,bloot|vreemdgaan:bedriegen,partner,minnaar,trouw|vrijgezellenfeest:trouwen,bruid,vrienden,stripper
+weduwe:man,dood,zwart,vrouw|weegschaal:kilo,gewicht,badkamer,dieet|wijnkelder:flessen,rood,koel,ondergronds|witwassen:geld,zwart,maffia,crimineel|zweetvoeten:stinken,sokken,schoenen,kaas
+zwemvest:drijven,boot,oranje,redden`
   .split(/[|\n]/).map(l => { const [word, no] = l.split(':'); return { word, no: no.split(',') }; });
 
 // Wie van ons? Elke zin volgt op "Wie van ons ...".

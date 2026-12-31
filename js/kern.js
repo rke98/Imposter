@@ -61,7 +61,7 @@ const stayAwake = () => { try { navigator.wakeLock?.request('screen').then(w => 
 const runClock = () => { const t = S.round.timer; t.end = Date.now() + t.left * 1000; t.begun = true; stayAwake(); };
 const stopClock = () => { if (S.round?.timer) S.round.timer.end = null; letSleep(); };
 // ---------- Stille seinen ----------
-// De app maakt geen geluid. Wat iedereen moet merken, komt als kleur over het hele scherm, en op Android ook als trilling.
+// Alleen de Tikkende bom maakt geluid, als dat aan staat (zie bom.js). Wat iedereen moet merken, komt als kleur over het hele scherm, en op Android ook als trilling.
 const tril = patroon => { try { navigator.vibrate?.(patroon); } catch {} };
 const SEIN = {
   goed: [40, 600], fout: [[70, 60, 70], 700], haast: [30, 700], // een gekleurde rand
@@ -82,7 +82,7 @@ function lont(t) {
   if (!(t.tik > nu - 400)) t.tik = nu;
   if (t.tik > nu) return;
   t.brandt = (t.brandt || 0) + 1; t.tik += Math.max(300, 950 - t.brandt * 11);
-  tril(20);
+  tril(20); game().tik?.();
   app.querySelector('.hitte')?.style.setProperty('opacity', hitte(t));
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) app.querySelector('.bomb')?.animate([{ transform: `scale(${1.04 + hitte(t) * .07}) rotate(${t.brandt % 2 ? 4 : -4}deg)` }, { transform: 'none' }], 260);
 }

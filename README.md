@@ -42,7 +42,7 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 
 | Onderdeel | Spelers | Waar gaat het om? |
 |---|---|---|
-| Moordmysterie | vanaf 4 | Vijf zaken, waarvan twee inktzwart, met telkens een andere dader. De app leidt de avond. |
+| Moordmysterie | vanaf 4 | Acht zaken, waarvan enkele inktzwart, met telkens een andere dader. De app leidt de avond. |
 | De rechtbank | vanaf 4 | Iemand staat terecht voor iets belachelijks. Pleit, getuig, lieg en vel een vonnis. |
 | Geheime missies | vanaf 4 | Voer de hele avond stiekem je missie uit, ook tijdens andere spellen. |
 | De kraak | vanaf 3 | Iedereen kent een stukje van de oplossing. Open samen de sloten voor de tijd om is. |
@@ -64,14 +64,14 @@ Zet de pagina op het beginscherm van je gsm en ze opent als een app. Na één ke
 - `pas()` in `js/kern.js`: laat tekst krimpen tot elk woord en elk kaartje past, ook met lange namen of grotere tekst op de gsm.
 - `js/woorden.js`: alle woorden, woordparen, locaties, kaartjes en vragen. Hier pas je de inhoud aan.
 - `js/kern.js`: gedeelde schermen (hoofdscherm, afdelingen, uitleg en spelers, aftellen), scores en klok.
-- De app maakt geen geluid. `sein('goed')` in `js/kern.js` toont een kleur over het hele scherm en laat een Android-toestel trillen; de namen staan in `SEIN`.
+- Alleen de Tikkende bom maakt geluid, en alleen als dat bij dat spel aan staat (`js/bom.js`). Alle andere spellen blijven van het geluid van de gsm af, zodat muziek uit een andere app blijft spelen. `sein('goed')` in `js/kern.js` toont een kleur over het hele scherm en laat een Android-toestel trillen; de namen staan in `SEIN`.
 - `js/plaatjes.js`: de prent van elk spel en de gezichten van de spelers.
 - `js/geheim.js`: de motor voor spellen met een geheime rol. Imposter, Undercover, De spion en De valse kunstenaar gebruiken die.
 - `js/teken.js`: het tekenblad van Van kwaad tot erger, De robotfoto en Het gedrocht.
 - `js/koppen.js`: de stapels met kaartjes van Kop op!. `js/kop.js`: het spel, met de kantelsensor.
 - `js/teams.js`: gedeeld door de spellen met twee teams (Verboden woord, Hoedjesspel en Durf te bieden).
 - `js/<spel>.js`: één bestand per onderdeel. De nieuwere bevatten ook hun eigen teksten en prent.
-- `js/moordzaken.js`: de verhalen van het Moordmysterie.
+- `js/moordzaken.js` en `js/moordzaken2.js`: de verhalen van het Moordmysterie.
 - `js/rechtzaken.js`: de zaken, karaktertrekken en straffen van De rechtbank.
 - `js/start.js`: koppelt de knoppen en laadt wat bewaard is.
 

@@ -1,4 +1,4 @@
-// De vijf zaken van Moordmysterie, twee daarvan inktzwart. Elke zaak heeft tien personages en elk daarvan kan de moordenaar zijn.
+// De zaken van Moordmysterie (nog drie in moordzaken2.js). Elke zaak heeft tien personages en elk daarvan kan de moordenaar zijn.
 // Alles wat voor een onschuldig personage waar is, klopt ook als dat personage de moordenaar is, behalve s, a, b en e.
 // {x}/{X} = personage met de naam van de speler erbij, {n}/{N} = alleen het personage.
 // ken = woorden voor de kenmerken in t, zodat ze los leesbaar zijn (“friet met mosterd”).

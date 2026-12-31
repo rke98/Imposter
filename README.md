@@ -55,6 +55,8 @@ Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en s
 ## Opbouw van de code
 
 - `index.html` en `style.css`: de pagina en het uiterlijk. Elk spel heeft zijn kleuren in een `[data-look=...]`-regel.
+- `fonts/`: de lettertypes (Figtree en Londrina Solid), zodat de app geen andere site nodig heeft.
+- `pas()` in `js/kern.js`: laat tekst krimpen tot elk woord en elk kaartje past, ook met lange namen of grotere tekst op de gsm.
 - `js/woorden.js`: alle woorden, woordparen, locaties, kaartjes en vragen. Hier pas je de inhoud aan.
 - `js/kern.js`: gedeelde schermen (hoofdscherm, afdelingen, uitleg en spelers, aftellen), scores en klok.
 - `js/plaatjes.js`: de prent van elk spel en de gezichten van de spelers.

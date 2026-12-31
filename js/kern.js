@@ -167,7 +167,7 @@ function ask(q, text, yes, fn) {
   const y = document.getElementById('ask-yes');
   y.textContent = yes;
   y.onclick = () => { dlg.close(); fn(); };
-  dlg.showModal();
+  dlg.showModal(); pas();
 }
 // Mededeling met alleen een knop om verder te gaan
 const tell = (q, text, fn = () => {}) => { ask(q, text, 'Begrepen', fn); document.getElementById('ask-no').hidden = true; };
@@ -202,7 +202,7 @@ const DO = {
   },
   rules() {
     document.getElementById('rules-in').innerHTML = `<h2>${game().name}: ${how(game()).toLowerCase()}</h2>${steps(game())}`;
-    const d = document.getElementById('rules'); d.showModal(); d.scrollTop = 0;
+    const d = document.getElementById('rules'); d.showModal(); pas(); d.scrollTop = 0;
   },
   stop() {
     if (app.querySelector('[data-a="home"]')) return leave(); // een eindscherm: er is niets meer te verliezen
@@ -234,6 +234,46 @@ window.addEventListener('popstate', () => {
   render(); trap();
 });
 
+// ---------- Tekst die altijd past ----------
+// Tekst krimpt tot het langste woord op één regel past, en een kaartje tot alles erop staat.
+// Zo klopt het ook met lange namen, met grotere tekst (een instelling van de gsm) of met een ander lettertype.
+const binnen = e => { const c = getComputedStyle(e); return e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); };
+function pas() {
+  const bereik = document.createRange(), vak = [];
+  document.body.classList.add('meet'); // scheve en bewegende blokken staan recht tijdens het meten
+  for (const e of document.querySelectorAll('#app *,dialog[open] *')) {
+    const tekst = [...e.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
+    if (!tekst.length || e.closest('svg') || /^(INPUT|TEXTAREA)$/.test(e.tagName)) continue;
+    let blok = e; while (getComputedStyle(blok).display === 'inline') blok = blok.parentElement;
+    if (blok.clientWidth) vak.push({ e, tekst, blok });
+  }
+  for (const { e } of vak) { e.dataset.vol ??= e.style.fontSize; e.style.fontSize = e.dataset.vol; e.style.overflowWrap = 'normal'; }
+  for (let i = 0; i < 4; i++) {
+    const krap = [];
+    for (const { e, tekst, blok } of vak) {
+      const plek = Math.min(binnen(blok), binnen(blok.parentElement)), px = parseFloat(getComputedStyle(e).fontSize);
+      if (px <= 12) continue;
+      const breed = Math.max(...tekst.flatMap(n => { bereik.selectNodeContents(n); return [...bereik.getClientRects()].map(r => r.width); }));
+      if (breed > plek - .5) krap.push([e, Math.max(12, Math.floor(px * (plek - .5) / breed * 10 - 2) / 10)]);
+    }
+    if (!krap.length) break;
+    for (const [e, px] of krap) e.style.fontSize = px + 'px';
+  }
+  for (const { e } of vak) e.style.overflowWrap = '';
+  for (const e of app.querySelectorAll('.card')) {
+    const vel = e.firstElementChild, h = e.querySelector('h1'), vol = () => vel.scrollHeight > vel.clientHeight + 1;
+    e.classList.remove('ruim');
+    let px = parseFloat(getComputedStyle(h).fontSize);
+    while (vol() && px > 26) h.style.fontSize = (px = Math.max(26, px * .94)) + 'px';
+    if (vol()) e.classList.add('ruim'); // dan groeit het kaartje zelf
+  }
+  document.body.classList.remove('meet');
+}
+let pasBreed = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== pasBreed) { pasBreed = innerWidth; pas(); } });
+app.addEventListener('toggle', pas, true);
+document.fonts?.ready.then(pas); document.fonts?.addEventListener?.('loadingdone', pas);
+
 // ---------- Tekenen op het scherm ----------
 let shown = '', lockedUntil = 0;
 const locked = () => performance.now() < lockedUntil;
@@ -246,6 +286,7 @@ function render() {
   // Blijft er onderaan ruimte over, dan komt daar de prent van het spel.
   const room = app.querySelector('.stage[style*="flex:1"]');
   if (room) room.insertAdjacentHTML('beforeend', `<div class="prop">${game().prop?.() ?? poster(S.game)}</div>`);
+  pas();
   save();
   if (key !== shown) {
     // Kort slot: een dubbele tik mag de kaart van de volgende speler niet openen.

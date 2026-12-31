@@ -154,8 +154,8 @@ ${p.groups.map(([id, title]) => { const gs = GAMES.filter(g => g.group === id); 
     const g = game(), n = S.players.length;
     return `<div class="stage hero"><div class="in"><button class="link back" data-a="menu">‹ ${partOf(g).name}</button><h1 style="--n:${longest(g.name)}" tabindex="-1">${g.name}</h1><p>${g.pitch}</p></div>${poster(g.id)}</div>
 <div class="body"><div class="in"><section><details id="how" ${S.known[g.id] ? '' : 'open'}><summary>${how(g)}</summary>${steps(g)}</details></section></div></div>
-<div class="stage"><div class="in"><h2>Wie speelt er mee?</h2><p>Vul de namen in, in de volgorde waarin jullie zitten.</p>
-<ul class="cast">${S.players.map((p, i) => `<li>${fig(p)}<input id="name-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Speler ${i + 1}" aria-label="Naam van speler ${i + 1}" maxlength="14" autocomplete="off" enterkeyhint="next">${n > MIN ? `<button class="x" data-a="del" data-v="${p.id}" aria-label="${esc(nameOf(p))} verwijderen"><span>×</span></button>` : ''}</li>`).join('')}
+<div class="stage"><div class="in"><h2>Wie speelt er mee?</h2><p>Vul de namen in, in de volgorde waarin jullie zitten. Zit iemand ergens anders? Houd het gezicht even vast en sleep het naar de juiste plaats.</p>
+<ul class="cast">${S.players.map((p, i) => `<li><button class="pak" data-id="${p.id}" aria-label="${esc(nameOf(p))}, plaats ${i + 1} van ${n}. Verplaats met de pijltjes.">${fig(p)}</button><input id="name-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Speler ${i + 1}" aria-label="Naam van speler ${i + 1}" maxlength="14" autocomplete="off" enterkeyhint="next">${n > MIN ? `<button class="x" data-a="del" data-v="${p.id}" aria-label="${esc(nameOf(p))} verwijderen"><span>×</span></button>` : ''}</li>`).join('')}
 ${n < MAX ? '<li><button class="add" data-a="add">Speler toevoegen</button></li>' : ''}</ul></div></div>
 <div class="body"><div class="in">${g.options()}
 ${S.players.some(p => scoreOf(p.id)) ? `<section><h2>Scorebord</h2>${ranking()}<button class="link" data-a="reset">Scores wissen</button></section>` : ''}</div></div>

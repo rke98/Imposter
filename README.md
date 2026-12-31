@@ -51,7 +51,7 @@ Vermaak voor een avond met 2 tot 16 volwassenen, op één gsm. Open `index.html`
 
 De volledige uitleg staat in de app: op de startpagina van elk spel en tijdens het spelen achter "Uitleg".
 
-Namen vul je één keer in en gelden voor alle spellen. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor bewaarde verhalen en monsters, en voor geheime missies die nog lopen. Er gaat niets naar een server, er zijn geen cookies en er wordt niets gemeten.
+Namen vul je één keer in en gelden voor alle spellen. Zit iemand op een andere plaats, sleep dan het gezicht naar de juiste plek. Namen, instellingen en scores blijven bewaard in de browser van het toestel. Dat geldt ook voor bewaarde verhalen en monsters, en voor geheime missies die nog lopen. Er gaat niets naar een server, er zijn geen cookies en er wordt niets gemeten.
 
 Zet de pagina op het beginscherm van je gsm en ze opent als een app. Na één keer laden werkt alles ook zonder internet. De inhoud is bedoeld voor wie 18 of ouder is.
 
@@ -73,6 +73,7 @@ Zet de pagina op het beginscherm van je gsm en ze opent als een app. Na één ke
 - `js/<spel>.js`: één bestand per onderdeel. De nieuwere bevatten ook hun eigen teksten en prent.
 - `js/moordzaken.js` en `js/moordzaken2.js`: de verhalen van het Moordmysterie.
 - `js/rechtzaken.js`: de zaken, karaktertrekken en straffen van De rechtbank.
+- `js/schuif.js`: spelers op de startpagina verslepen naar de plaats waar ze zitten.
 - `js/start.js`: koppelt de knoppen en laadt wat bewaard is.
 
 ## Een spel toevoegen
